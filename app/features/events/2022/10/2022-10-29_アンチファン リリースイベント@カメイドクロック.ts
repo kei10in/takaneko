@@ -22,11 +22,11 @@ export const meta: EventMetaDescriptor = {
       types: ["LIVE"],
       setlist: [
         "衣装:アンチファン衣装",
-        "アンチファン",
-        "ユメムスビ",
+        "[撮影可能]アンチファン",
+        "[撮影可能]ユメムスビ",
         "MC",
-        "女の子は強い",
-        "誇り高きアイドル",
+        "[撮影可能]女の子は強い",
+        "[撮影可能]誇り高きアイドル",
       ],
       url: "https://x.com/Mikuru_hositani/status/1586212571916271616",
     },
@@ -35,11 +35,11 @@ export const meta: EventMetaDescriptor = {
       types: ["LIVE"],
       setlist: [
         "衣装:アンチファン衣装",
-        "アンチファン",
-        "ユメムスビ",
+        "[撮影可能]アンチファン",
+        "[撮影可能]ユメムスビ",
         "MC",
-        "乙女どもよ。",
-        "ファンサ",
+        "[撮影可能]乙女どもよ。",
+        "[撮影可能]ファンサ",
       ],
       url: "https://x.com/Mikuru_hositani/status/1586268205525237760",
     },
@@ -50,5 +50,6 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## リンク
 
+  - [まもなく開催 - 公式 X](https://x.com/takanenofficial/status/1586189352865918977)
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=521)
 `;

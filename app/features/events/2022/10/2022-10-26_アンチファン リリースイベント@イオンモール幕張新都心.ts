@@ -18,7 +18,14 @@ export const meta: EventMetaDescriptor = {
   ],
   acts: {
     types: ["LIVE"],
-    setlist: ["衣装:アンチファン衣装", "アンチファン", "ユメムスビ", "MC", "ファンサ", "MC"],
+    setlist: [
+      "衣装:アンチファン衣装",
+      "[撮影可能]アンチファン",
+      "[撮影可能]ユメムスビ",
+      "MC",
+      "[撮影可能]ファンサ",
+      "MC",
+    ],
     url: "https://x.com/Mikuru_hositani/status/1585229252081102848",
   },
   updatedAt: "2024-11-04",
