@@ -20,7 +20,7 @@ export const meta: EventMetaDescriptor = {
     types: ["LIVE"],
     setlist: [
       "衣装:ハロウィンコスプレ🎃",
-      "[Cover: AKB48]ハロウィン・ナイト",
+      "[撮影可能][Cover: AKB48]ハロウィン・ナイト",
       "企画:ハロウィン企画 いたずら顔 GP",
       "ユメムスビ",
       "MC",
@@ -40,7 +40,7 @@ export const meta: EventMetaDescriptor = {
       "[初披露]美しく生きろ",
       "アンコール",
       "衣装: T シャツ (メンバー個別名前入り)",
-      "女の子は強い",
+      "[撮影可能]女の子は強い",
       "ファンサ",
     ],
     url: "https://x.com/Mikuru_hositani/status/1587062951353032705",
