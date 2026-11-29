@@ -22,8 +22,8 @@ export const meta: EventMetaDescriptor = {
       setlist: [
         "セクション: 楽曲交換",
         "衣装:全国お招きツアー衣装",
-        "可愛くてごめん (LinQ)",
-        "HANABI!! (高嶺のなでしこ)",
+        "[撮影可能]可愛くてごめん (LinQ)",
+        "[撮影可能][Cover: LinQ]HANABI!!",
         "セクション: 高嶺のなでしこ",
         "衣装:全国お招きツアー衣装",
         "Overture",
@@ -47,8 +47,8 @@ export const meta: EventMetaDescriptor = {
       setlist: [
         "セクション: 楽曲交換",
         "衣装:全国お招きツアー衣装",
-        "可愛くてごめん (LinQ)",
-        "HANABI!! (高嶺のなでしこ)",
+        "[撮影可能]可愛くてごめん (LinQ)",
+        "[撮影可能][Cover: LinQ]HANABI!!",
         "セクション: 高嶺のなでしこ",
         "衣装:全国お招きツアー衣装",
         "Overture",
