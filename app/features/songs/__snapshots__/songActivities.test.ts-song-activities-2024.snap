@@ -3933,7 +3933,7 @@
         },
         "segments": [
           {
-            "actTitle": "2 部",
+            "actTitle": "1 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
@@ -6607,7 +6607,7 @@
         },
         "segments": [
           {
-            "actTitle": "1 部",
+            "actTitle": "2 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
@@ -8545,6 +8545,10 @@
         "count": 1,
       },
       {
+        "costumeName": "高嶺のなでしこ 2024 衣装",
+        "count": 1,
+      },
+      {
         "costumeName": "僕は君になれない衣装",
         "count": 1,
       },
@@ -8557,7 +8561,7 @@
         "count": 1,
       },
     ],
-    "count": 19,
+    "count": 20,
     "lives": [
       {
         "event": {
@@ -8639,6 +8643,29 @@
       },
       {
         "event": {
+          "date": "2024-10-26",
+          "image": undefined,
+          "liveType": "SOLO",
+          "location": "SHIBUYA PLEASURE PLEASURE",
+          "region": "東京",
+          "slug": "2024-10-26_たかねこの秋祭り2024",
+          "summary": "たかねこの秋祭り2024 〜FC limited〜",
+          "title": "たかねこの秋祭り2024 〜FC limited〜",
+        },
+        "segments": [
+          {
+            "actTitle": "第一部",
+            "costumeNames": [
+              "高嶺のなでしこ 2024 衣装",
+            ],
+            "index": 1,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
           "date": "2024-09-29",
           "image": {
             "path": "/events/2024/2024-09-15_Zepp TOUR 2024 「瞬きさえ忘れる。」.jpg",
@@ -8679,7 +8706,7 @@
         },
         "segments": [
           {
-            "actTitle": "1 部",
+            "actTitle": "2 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
@@ -9315,7 +9342,7 @@
         },
         "segments": [
           {
-            "actTitle": "2 部",
+            "actTitle": "1 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
@@ -15533,7 +15560,7 @@
         },
         "segments": [
           {
-            "actTitle": "2 部",
+            "actTitle": "1 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
@@ -18891,7 +18918,7 @@
         },
         "segments": [
           {
-            "actTitle": "2 部",
+            "actTitle": "1 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
@@ -21331,7 +21358,7 @@
         },
         "segments": [
           {
-            "actTitle": "1 部",
+            "actTitle": "2 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
@@ -24658,6 +24685,10 @@
         "count": 2,
       },
       {
+        "costumeName": "高嶺のなでしこ 2024 衣装",
+        "count": 1,
+      },
+      {
         "costumeName": "美しく生きろ衣装",
         "count": 1,
       },
@@ -24670,7 +24701,7 @@
         "count": 1,
       },
     ],
-    "count": 25,
+    "count": 26,
     "lives": [
       {
         "event": {
@@ -24717,6 +24748,29 @@
             "actTitle": "1 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
+            ],
+            "index": 2,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
+          "date": "2024-10-26",
+          "image": undefined,
+          "liveType": "SOLO",
+          "location": "SHIBUYA PLEASURE PLEASURE",
+          "region": "東京",
+          "slug": "2024-10-26_たかねこの秋祭り2024",
+          "summary": "たかねこの秋祭り2024 〜FC limited〜",
+          "title": "たかねこの秋祭り2024 〜FC limited〜",
+        },
+        "segments": [
+          {
+            "actTitle": "第一部",
+            "costumeNames": [
+              "高嶺のなでしこ 2024 衣装",
             ],
             "index": 2,
             "members": undefined,
@@ -24896,7 +24950,7 @@
         },
         "segments": [
           {
-            "actTitle": "1 部",
+            "actTitle": "2 部",
             "costumeNames": [
               "I’M YOUR IDOL 衣装",
             ],
