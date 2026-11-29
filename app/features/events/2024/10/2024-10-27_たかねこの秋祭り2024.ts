@@ -55,6 +55,10 @@ export const content = /* md */ `
 
   たかねこカラオケパーティー
 
+  #### カラオケ
+
+  [@\\_MARIC さん ポスト](https://x.com/_MARIC/status/1850502230647976378)
+
   ## リンク
 
   - [公式ニュース](https://takanenonadeshiko.jp/10月252627日「たかねこの秋祭り2024〜fc-limited〜」開催決定！/)

@@ -12,7 +12,13 @@ export const meta: EventMetaDescriptor = {
     {
       title: "第一部",
       types: ["LIVE"],
-      setlist: ["衣装:高嶺のなでしこ 2024 衣装"],
+      setlist: [
+        "衣装:高嶺のなでしこ 2024 衣装",
+        "不明",
+        "[撮影可能]メイド☆至上主義", // https://x.com/plum__panda/status/1850161827113742710
+        "[撮影可能]私より好きでいて", // https://x.com/plum__panda/status/1850163015141749063
+        "不明",
+      ],
       url: "",
     },
     {
@@ -23,7 +29,7 @@ export const meta: EventMetaDescriptor = {
         "革命の女王",
         "アドレナリンゲーム",
         "MC",
-        "推しの魔法",
+        "[撮影可能]推しの魔法",
         "MC",
         "ヒロインは平均以下。",
         "#超絶かわいい",
