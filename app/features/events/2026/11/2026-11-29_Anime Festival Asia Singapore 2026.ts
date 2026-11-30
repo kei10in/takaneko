@@ -33,7 +33,7 @@ export const meta: EventMetaDescriptor = {
     url: undefined,
   },
   acts: [],
-  updatedAt: "2026-10-05",
+  updatedAt: "2026-11-30",
 };
 
 export const content = /* md */ `
@@ -43,7 +43,9 @@ export const content = /* md */ `
 
   ## リンク
 
-  - [告知 - 公式 X](https://x.com/takanenofficial/status/2106348538431205514)
+  - [出演報告 - 公式 X](https://x.com/takanenofficial/status/2127017229870944702)
+  - [#あしたのたかねこ](https://x.com/takanenofficial/status/2126677491917939113)
   - [出演者一覧 - Anime Festival Asia X](https://x.com/animefestasia/status/2106731062046883925)
+  - [告知 - 公式 X](https://x.com/takanenofficial/status/2106348538431205514)
   - [イベント公式サイト](https://animefestival.asia/afasg26/)
 `;
