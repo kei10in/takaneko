@@ -17,6 +17,13 @@ export const Ogp2026: OgpMediaDescriptor[] = [
     officialTwitter: "https://x.com/takanenofficial/status/2124367274123604092",
   },
   {
+    mediaUrl: "https://beeeem.com/article/973367497804",
+    siteName: "BEEEEM",
+    publishedAt: "2026-11-22",
+    category: "article",
+    presents: ["松本ももな"],
+  },
+  {
     mediaUrl: "https://skream.jp/news/2026/11/takanenonadeshiko_interview.php",
     publishedAt: "2026-11-20",
     category: "article",

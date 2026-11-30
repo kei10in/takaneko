@@ -27,6 +27,19 @@ export const metadata2026: MediaDetails[] = [
     presents: ["涼海すう", "日向端ひな", "籾山ひめり"],
   },
   {
+    kind: "ogp",
+    key: "https://beeeem.com/article/973367497804",
+    title:
+      "高嶺のなでしこ 松本ももな、アパレルブランド『mimilait』1stコレクションのモデルに-BEEEEM",
+    authorName: "BEEEEM",
+    publishedAt: "2026-11-22",
+    mediaUrl: "https://beeeem.com/article/973367497804",
+    imageUrl:
+      "https://imagedelivery.net/GAZ6B7nYxar6-1ZqFjo_3w/d78cf70d-4d90-4a66-4fc4-ce77f6fb1900/medium",
+    category: "article",
+    presents: ["松本ももな"],
+  },
+  {
     kind: "youtube",
     key: "U61MHiku1kI",
     title:
