@@ -3,6 +3,18 @@ import { MediaDetails } from "~/features/media/types.ts";
 export const metadata2026: MediaDetails[] = [
   {
     kind: "ogp",
+    key: "https://www.tvlife.jp/pickup/kizukinao/821176",
+    title:
+      "ホラー大好き城月菜央の「ホラー、ほら、おもろい」第18回『サンクスギビング』 | TV LIFE web",
+    authorName: "TV LIFE web",
+    publishedAt: "2026-11-30",
+    mediaUrl: "https://www.tvlife.jp/pickup/kizukinao/821176",
+    imageUrl: "https://www.tvlife.jp/wps/wp-content/uploads/2026/11/821176_01.jpg",
+    category: "article",
+    presents: ["城月菜央"],
+  },
+  {
+    kind: "ogp",
     key: "https://beeeem.com/article/takaneko11",
     title:
       "高嶺のなでしこ 涼海すう×日向端ひな×籾山ひめり【インタビュー】“また明日ね”が愛おしくなる——歌に託した感謝と、これからへの「約束」-BEEEEM",
@@ -1213,7 +1225,7 @@ export const metadata2026: MediaDetails[] = [
     publishedAt: "2026-03-16",
     mediaUrl: "https://mdpr.jp/news/4747179",
     imageUrl:
-      "https://img-mdpr.freetls.fastly.net/article/B1nU/wm/B1nUfzx7ulPqWjxalXLAPSsbKLa9yzy1hA2PZwWbV3k.jpg?width=700&disable=upscale&auto=webp&quality=80",
+      "https://img-mdpr.freetls.fastly.net/article/B1nU/wm/B1nUfzx7ulPqWjxalXLAPSsbKLa9yzy1hA2PZwWbV3k.jpg?width=700&disable=upscale&format=auto&quality=80",
     category: "article",
     presents: ["橋本桃呼"],
   },

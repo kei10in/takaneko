@@ -2,6 +2,13 @@ import { OgpMediaDescriptor } from "../types.ts";
 
 export const Ogp2026: OgpMediaDescriptor[] = [
   {
+    mediaUrl: "https://www.tvlife.jp/pickup/kizukinao/821176",
+    publishedAt: "2026-11-30",
+    category: "article",
+    presents: ["城月菜央"],
+    officialTwitter: "https://x.com/takanenofficial/status/2127390942386962482",
+  },
+  {
     mediaUrl: "https://beeeem.com/article/takaneko11",
     siteName: "BEEEEM",
     publishedAt: "2026-11-22",
