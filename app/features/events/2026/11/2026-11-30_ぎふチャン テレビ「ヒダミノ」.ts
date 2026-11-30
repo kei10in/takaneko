@@ -10,6 +10,14 @@ export const meta: EventMetaDescriptor = {
   present: ["葉月紗蘭", "東山恵里沙"],
   images: [
     {
+      path: "/events/2026/2026-11-30_ぎふチャン テレビ「ヒダミノ」.jpg",
+      ref: "https://x.com/takanenofficial/status/2127314186439192665",
+    },
+    {
+      path: "/events/2026/2026-11-30_ぎふチャン テレビ「ヒダミノ」_2.jpg",
+      ref: "https://x.com/hidamino_gbs/status/2127314004708385266",
+    },
+    {
       path: "/events/2026/2026-11-25_2nd アルバム「A World in Our Colors」メディア出演スケジュール.jpg",
       ref: "https://x.com/takanenofficial/status/2125446882910716375",
     },
@@ -30,12 +38,14 @@ export const meta: EventMetaDescriptor = {
     text: "番組ホームページ",
     url: "https://www.zf-web.com/tv/news/hidamino/post.html",
   },
-  updatedAt: "2026-11-25",
+  updatedAt: "2026-11-30",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [本日オンエア - 公式 X](https://x.com/takanenofficial/status/2127314186439192665)
+  - [出演告知 - ヒダミノ X](https://x.com/hidamino_gbs/status/2127314004708385266)
   - [出演スケジュール更新 - 公式 X](https://x.com/takanenofficial/status/2125446882910716375)
   - [出演スケジュール更新 - 公式 X](https://x.com/takanenofficial/status/2122321289478382070)
   - [出演スケジュール更新 - 公式 X](https://x.com/takanenofficial/status/2120890609619615842)
