@@ -656,6 +656,42 @@ export const いつか私がママになったら制服衣装 = {
       path: "/takaneko/costumes/mv/いつか私がママになったら制服.jpg",
       ref: "https://x.com/takanekomanager/status/1736030695271899326",
     },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_城月菜央.jpg",
+      ref: "https://x.com/nao_kizuki/status/1736021012423246134",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_涼海すう.jpg",
+      ref: "https://x.com/su_suzumi_/status/1736308460357337527",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_橋本桃呼.jpg",
+      ref: "https://x.com/MomokoHashimoto/status/1736012010494795923",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_葉月紗蘭.jpg",
+      ref: "https://x.com/saara_hazuki/status/1775713060185072039",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_東山恵里沙.jpg",
+      ref: "https://x.com/erisahigasiyama/status/1736008950422896983",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_日向端ひな.jpg",
+      ref: "https://x.com/hina_hinahata/status/1736018538052382806",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_星谷美来.jpg",
+      ref: "https://x.com/Mikuru_hositani/status/1736035871630168567",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_松本ももな.jpg",
+      ref: "https://x.com/momonamatsumoto/status/1736159272789287410",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったら制服_籾山ひめり.jpg",
+      ref: "https://x.com/himeri_momiyama/status/1736024614906778003",
+    },
   ],
 } satisfies MvCostume;
 
