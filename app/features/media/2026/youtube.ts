@@ -7,6 +7,16 @@ export const YouTube2026 = [
     presents: ["涼海すう"],
   },
   {
+    videoId: "jCIjNIH0tvA",
+    publishedAt: "2026-11-26",
+    presents: ["橋本桃呼", "葉月紗蘭", "日向端ひな", "籾山ひめり"],
+  },
+  {
+    videoId: "fXVK_HSkulI",
+    publishedAt: "2026-11-24",
+    presents: ["葉月紗蘭", "日向端ひな"],
+  },
+  {
     videoId: "U61MHiku1kI",
     publishedAt: "2026-11-21",
     presents: ["橋本桃呼", "葉月紗蘭", "日向端ひな", "籾山ひめり"],

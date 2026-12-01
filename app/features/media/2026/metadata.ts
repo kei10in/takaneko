@@ -49,6 +49,42 @@ export const metadata2026: MediaDetails[] = [
     presents: ["城月菜央"],
   },
   {
+    kind: "youtube",
+    key: "jCIjNIH0tvA",
+    title:
+      "【高嶺のなでしこ】HoneyWorksサウンドプロデュース！今注目のアイドル！！〜なでしこドリーマーズ！！〜",
+    authorName: "Vdoing Channel",
+    publishedAt: "2026-11-26",
+    mediaUrl: "https://youtu.be/jCIjNIH0tvA",
+    imageUrl: "https://i.ytimg.com/vi/jCIjNIH0tvA/hqdefault.jpg",
+    category: "youtube",
+    presents: ["橋本桃呼", "葉月紗蘭", "日向端ひな", "籾山ひめり"],
+  },
+  {
+    kind: "youtube",
+    key: "fXVK_HSkulI",
+    title:
+      "昭和の回答がエグい！？昭和・平成・令和答えられますかクイズ！〜なでしこドリーマーズ！！〜",
+    authorName: "Vdoing Channel",
+    publishedAt: "2026-11-24",
+    mediaUrl: "https://youtu.be/fXVK_HSkulI",
+    imageUrl: "https://i.ytimg.com/vi/fXVK_HSkulI/hqdefault.jpg",
+    category: "youtube",
+    presents: ["葉月紗蘭", "日向端ひな"],
+  },
+  {
+    kind: "ogp",
+    key: "https://www.girlstokku.jp/news/20261122225844qtg37/",
+    title: "高嶺のなでしこ──『なでしこドリーマーズ!!』第3回放送レポート｜News｜GIRLS特区!!",
+    authorName: "GIRLS特区!!",
+    publishedAt: "2026-11-23",
+    mediaUrl: "https://www.girlstokku.jp/news/20261122225844qtg37/",
+    imageUrl:
+      "https://images.microcms-assets.io/assets/2713ed75576f494f91996eaff0fe7eba/ec6a24605aba4b4686d4c5ea9c1ab663/S__64610338%202.jpg?w=1200&fm=jpg&q=85",
+    category: "article",
+    presents: ["橋本桃呼", "葉月紗蘭", "日向端ひな", "籾山ひめり"],
+  },
+  {
     kind: "ogp",
     key: "https://beeeem.com/article/takaneko11",
     title:

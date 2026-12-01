@@ -21,6 +21,12 @@ export const Ogp2026: OgpMediaDescriptor[] = [
     officialTwitter: "https://x.com/takanenofficial/status/2127390942386962482",
   },
   {
+    mediaUrl: "https://www.girlstokku.jp/news/20261122225844qtg37/",
+    publishedAt: "2026-11-23",
+    category: "article",
+    presents: ["橋本桃呼", "葉月紗蘭", "日向端ひな", "籾山ひめり"],
+  },
+  {
     mediaUrl: "https://beeeem.com/article/takaneko11",
     siteName: "BEEEEM",
     publishedAt: "2026-11-22",
