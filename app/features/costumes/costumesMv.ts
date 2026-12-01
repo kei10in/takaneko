@@ -705,6 +705,42 @@ export const いつか私がママになったらワンピース衣装 = {
       path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装.jpg",
       ref: "https://x.com/takanekomanager/status/1736201562463391946",
     },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_城月菜央.jpg",
+      ref: "https://x.com/nao_kizuki/status/1736021012423246134",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_涼海すう.jpg",
+      ref: "https://x.com/su_suzumi_/status/1737036325440954821",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_橋本桃呼.jpg",
+      ref: "https://x.com/MomokoHashimoto/status/1736012010494795923",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_葉月紗蘭.jpg",
+      ref: "https://www.instagram.com/saara_hazuki/p/C08mKHELhQH/?img_index=1",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_東山恵里沙.jpg",
+      ref: "https://x.com/erisahigasiyama/status/1736008950422896983",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_日向端ひな.jpg",
+      ref: "https://www.instagram.com/hinatama18/p/C2CVFZnrn5T/?img_index=3",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_星谷美来.jpg",
+      ref: "https://www.instagram.com/mikuru_1106/p/C1Gmd26LuZy/?img_index=2",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_松本ももな.jpg",
+      ref: "https://x.com/momonamatsumoto/status/1736018472088617125",
+    },
+    {
+      path: "/takaneko/costumes/mv/いつか私がママになったらMVワンピース衣装_籾山ひめり.jpg",
+      ref: "https://x.com/himeri_momiyama/status/1736024614906778003",
+    },
   ],
 } satisfies MvCostume;
 
