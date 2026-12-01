@@ -27,6 +27,14 @@ export const Ogp2026: OgpMediaDescriptor[] = [
     presents: ["橋本桃呼", "葉月紗蘭", "日向端ひな", "籾山ひめり"],
   },
   {
+    mediaUrl: "https://www.vanitymix.jp/music/takanenonadeshiko-8/",
+    publishedAt: "2026-11-22",
+    category: "article",
+    presents: ["涼海すう", "橋本桃呼", "東山恵里沙", "日向端ひな"],
+    officialTwitter: "https://x.com/takanenofficial/status/2124805165027123422",
+    links: ["https://x.com/DjTakeMe/status/2125074723239498017"],
+  },
+  {
     mediaUrl: "https://beeeem.com/article/takaneko11",
     siteName: "BEEEEM",
     publishedAt: "2026-11-22",

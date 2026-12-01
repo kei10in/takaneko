@@ -86,6 +86,18 @@ export const metadata2026: MediaDetails[] = [
   },
   {
     kind: "ogp",
+    key: "https://www.vanitymix.jp/music/takanenonadeshiko-8/",
+    title: "高嶺のなでしこ VANITYMIX WEB LIMITED INTERVIEW",
+    authorName: "VANITYMIX マガジン",
+    publishedAt: "2026-11-22",
+    mediaUrl: "https://www.vanitymix.jp/music/takanenonadeshiko-8/",
+    imageUrl:
+      "https://www.vanitymix.jp/wp-content/uploads/2026/11/takanenonadeshiko_a-sya-e1794384642986.jpg",
+    category: "article",
+    presents: ["涼海すう", "橋本桃呼", "東山恵里沙", "日向端ひな"],
+  },
+  {
+    kind: "ogp",
     key: "https://beeeem.com/article/takaneko11",
     title:
       "高嶺のなでしこ 涼海すう×日向端ひな×籾山ひめり【インタビュー】“また明日ね”が愛おしくなる——歌に託した感謝と、これからへの「約束」-BEEEEM",
