@@ -2,6 +2,41 @@ import { MediaDetails } from "~/features/media/types.ts";
 
 export const metadata2026: MediaDetails[] = [
   {
+    kind: "youtube",
+    key: "HCcMDa8RgY8",
+    title: "【表紙密着】クリスマスは〇〇と過ごします…♡1月号表紙撮影に密着！【Popteen】",
+    authorName: "PopteenTV",
+    publishedAt: "2026-12-01",
+    mediaUrl: "https://youtu.be/HCcMDa8RgY8",
+    imageUrl: "https://i.ytimg.com/vi/HCcMDa8RgY8/hqdefault.jpg",
+    category: "youtube",
+    presents: ["涼海すう"],
+  },
+  {
+    kind: "ogp",
+    key: "https://popteen.co.jp/media/91880/",
+    title: "カジュアル×制服っぽが今冬の流行り♡ キャラ別表紙コーデ！",
+    authorName: "Popteen Media",
+    publishedAt: "2026-12-01",
+    mediaUrl: "https://popteen.co.jp/media/91880/",
+    imageUrl:
+      "https://popteen.co.jp/media/wp-content/uploads/sites/2/2026/12/1984d658115afaac7ef5a6d69c9f608b.jpg",
+    category: "article",
+    presents: ["涼海すう"],
+  },
+  {
+    kind: "ogp",
+    key: "https://popteen.co.jp/media/91966/",
+    title: "今年のトレンドを総まとめ！クリスマスSP♡JKが選ぶ、なんでもランキング！！",
+    authorName: "Popteen Media",
+    publishedAt: "2026-12-01",
+    mediaUrl: "https://popteen.co.jp/media/91966/",
+    imageUrl:
+      "https://popteen.co.jp/media/wp-content/uploads/sites/2/2026/12/N_popteen_rankingLP_1201.jpg",
+    category: "article",
+    presents: ["涼海すう"],
+  },
+  {
     kind: "ogp",
     key: "https://www.tvlife.jp/pickup/kizukinao/821176",
     title:

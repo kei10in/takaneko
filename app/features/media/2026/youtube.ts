@@ -2,6 +2,11 @@ import { YouTubeVideoDescriptor } from "../types.ts";
 
 export const YouTube2026 = [
   {
+    videoId: "HCcMDa8RgY8",
+    publishedAt: "2026-12-01",
+    presents: ["涼海すう"],
+  },
+  {
     videoId: "U61MHiku1kI",
     publishedAt: "2026-11-21",
     presents: ["橋本桃呼", "葉月紗蘭", "日向端ひな", "籾山ひめり"],

@@ -2,6 +2,18 @@ import { OgpMediaDescriptor } from "../types.ts";
 
 export const Ogp2026: OgpMediaDescriptor[] = [
   {
+    mediaUrl: "https://popteen.co.jp/media/91880/",
+    publishedAt: "2026-12-01",
+    category: "article",
+    presents: ["涼海すう"],
+  },
+  {
+    mediaUrl: "https://popteen.co.jp/media/91966/",
+    publishedAt: "2026-12-01",
+    category: "article",
+    presents: ["涼海すう"],
+  },
+  {
     mediaUrl: "https://www.tvlife.jp/pickup/kizukinao/821176",
     publishedAt: "2026-11-30",
     category: "article",
