@@ -28,6 +28,14 @@ export const オシグラフVol5: Publication = {
       ref: "https://x.com/oshigraph/status/2120094178046845195",
     },
     {
+      path: "/publications/2026/2026-12-03_オシグラフ Vol.5_橋本桃呼_限定特典.jpg",
+      ref: "https://x.com/oshigraph/status/2120100724982063484",
+    },
+    {
+      path: "/publications/2026/2026-12-03_オシグラフ Vol.5_日向端ひな_限定特典.jpg",
+      ref: "https://x.com/oshigraph/status/2120100536766926963",
+    },
+    {
       path: "/publications/2026/2026-12-03_オシグラフ Vol.5_橋本桃呼1.jpg",
       ref: "https://x.com/oshigraph/status/2120100724982063484",
     },
@@ -36,8 +44,8 @@ export const オシグラフVol5: Publication = {
       ref: "https://x.com/oshigraph/status/2120840977833398555",
     },
     {
-      path: "/publications/2026/2026-12-03_オシグラフ Vol.5_橋本桃呼_限定特典.jpg",
-      ref: "https://x.com/oshigraph/status/2120100724982063484",
+      path: "/publications/2026/2026-12-03_オシグラフ Vol.5_橋本桃呼3.jpg",
+      ref: "https://x.com/oshigraph/status/2125176042570854440",
     },
     {
       path: "/publications/2026/2026-12-03_オシグラフ Vol.5_日向端ひな1.jpg",
@@ -48,8 +56,8 @@ export const オシグラフVol5: Publication = {
       ref: "https://x.com/oshigraph/status/2120840948297146569",
     },
     {
-      path: "/publications/2026/2026-12-03_オシグラフ Vol.5_日向端ひな_限定特典.jpg",
-      ref: "https://x.com/oshigraph/status/2120100536766926963",
+      path: "/publications/2026/2026-12-03_オシグラフ Vol.5_日向端ひな3.jpg",
+      ref: "https://x.com/oshigraph/status/2125177892770558129",
     },
   ],
   bonuses: [
@@ -58,10 +66,32 @@ export const オシグラフVol5: Publication = {
       category: "ヨーロストア限定特典",
       store: "https://styolo0307.official.ec/items/165559584",
     },
+    {
+      name: "直筆サイン入りチェキ（2026年11月30日までの予約購入者から抽選）",
+      category: "ヨーロストア限定特典",
+      store: "https://styolo0307.official.ec/items/165559584",
+    },
   ],
   featuredMembers: ["橋本桃呼", "日向端ひな"],
   officialTwitter: "https://x.com/takanenofficial/status/2120358355700977981",
-  links: [],
+  links: [
+    {
+      text: "橋本桃呼 コメント動画 1 - オシグラフ X",
+      url: "https://x.com/oshigraph/status/2125543281983672702",
+    },
+    {
+      text: "橋本桃呼 コメント動画 2 - オシグラフ X",
+      url: "https://x.com/oshigraph/status/2126627386078998958",
+    },
+    {
+      text: "日向端ひな コメント動画 1 - オシグラフ X",
+      url: "https://x.com/oshigraph/status/2126263156582515122",
+    },
+    {
+      text: "日向端ひな コメント動画 2 - オシグラフ X",
+      url: "https://x.com/oshigraph/status/2126997203432689914",
+    },
+  ],
 };
 
 export const オシグラフVol4: Publication = {
