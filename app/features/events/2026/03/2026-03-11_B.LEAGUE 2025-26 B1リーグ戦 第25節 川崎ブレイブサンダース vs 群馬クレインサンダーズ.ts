@@ -38,8 +38,8 @@ export const meta: EventMetaDescriptor = {
     types: ["LIVE"],
     setlist: [
       "衣装: 高嶺のなでしこ 2024 衣装 + 川崎ブレイブ・サンダース 2025-26 ユニフォーム",
-      "可愛くてごめん",
-      "美しく生きろ",
+      "[撮影可能]可愛くてごめん",
+      "[撮影可能]美しく生きろ",
     ],
     links: ["https://x.com/takanenofficial/status/2031705637386854798"],
   },

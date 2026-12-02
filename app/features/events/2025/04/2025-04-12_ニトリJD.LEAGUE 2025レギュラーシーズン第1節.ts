@@ -25,7 +25,7 @@ export const meta: EventMetaDescriptor = {
   streamings: undefined,
   acts: {
     types: ["LIVE"],
-    setlist: ["衣装: 2025 春衣装", "可愛くてごめん", "美しく生きろ"],
+    setlist: ["衣装: 2025 春衣装", "[撮影可能]可愛くてごめん", "[撮影可能]美しく生きろ"],
     url: "",
   },
   updatedAt: "2025-03-31",

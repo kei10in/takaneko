@@ -41,8 +41,8 @@ export const meta: EventMetaDescriptor = {
     start: "19:45",
     setlist: [
       "衣装: 高嶺のなでしこ 2024 衣装 + 茨城ロボッツ ユニフォーム",
-      "決戦スピリット",
-      "ファンサ",
+      "[撮影可能]決戦スピリット",
+      "[撮影可能]ファンサ",
     ],
     url: "https://x.com/takanenofficial/status/2044417202963791892",
   },

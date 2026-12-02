@@ -39,8 +39,8 @@ export const meta: EventMetaDescriptor = {
     types: ["LIVE"],
     setlist: [
       "衣装: 高嶺のなでしこ 2024 衣装 + 茨城ロボッツ ユニフォーム",
-      "決戦スピリット",
-      "美しく生きろ",
+      "[撮影可能]決戦スピリット",
+      "[撮影可能]美しく生きろ",
     ],
     url: "https://x.com/Mikuru_hositani/status/1903374701667524788",
   },

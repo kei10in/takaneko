@@ -19,7 +19,12 @@ export const meta: EventMetaDescriptor = {
   },
   acts: {
     types: ["LIVE"],
-    setlist: ["衣装:読売ジャイアンツ ユニフォーム", "可愛くてごめん", "MC", "モテチェン！"],
+    setlist: [
+      "衣装:読売ジャイアンツ ユニフォーム",
+      "[撮影可能]可愛くてごめん",
+      "MC",
+      "[撮影可能]モテチェン！",
+    ],
   },
   updatedAt: "2025-06-15",
 };
