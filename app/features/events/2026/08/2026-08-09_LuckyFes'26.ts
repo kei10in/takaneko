@@ -64,6 +64,7 @@ export const meta: EventMetaDescriptor = {
     end: "13:55",
     setlist: [
       "衣装: 2026 夏衣装",
+      // "[リハーサル][撮影可能]可愛くてごめん",
       "初恋のこたえ。",
       "初恋のひと。",
       "ハートブーケ",
