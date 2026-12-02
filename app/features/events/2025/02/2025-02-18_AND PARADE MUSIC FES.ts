@@ -52,7 +52,7 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## 詳細
 
-  - 19:45 〜 20:20 「夜のひと笑い」の枠でコラボ出演。「可愛くてごめん」を披露。
+  - 19:45 〜 20:20 「夜のひと笑い」の枠でコラボ出演。「可愛くてごめん」を披露 (撮影可能)。
 
   ## リンク
 

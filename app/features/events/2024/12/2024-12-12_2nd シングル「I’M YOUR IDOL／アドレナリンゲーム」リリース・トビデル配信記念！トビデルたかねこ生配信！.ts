@@ -35,7 +35,7 @@ export const meta: EventMetaDescriptor = {
       "美しく生きろ",
       "恋を知った世界",
       "MC",
-      "初恋のひと。",
+      "[撮影可能]初恋のひと。",
       "MC",
       "可愛くてごめん",
       "MC:クロージング",
