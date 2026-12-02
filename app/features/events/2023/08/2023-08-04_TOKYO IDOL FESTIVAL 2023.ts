@@ -37,10 +37,10 @@ export const meta: EventMetaDescriptor = {
       types: ["LIVE"],
       setlist: [
         "衣装:全国お招きツアー衣装",
-        "ころころガール",
+        "[Cover: iLiFE!]ころころガール",
         "ファンサ (iLiFE!)",
-        "可愛くてごめん (iLiFE! コラボ)",
-        "アイドルライフスターターパック (iLiFE! コラボ)",
+        "[撮影可能][コラボ: iLiFE!]可愛くてごめん (iLiFE! コラボ)",
+        "[撮影可能][コラボ: iLiFE!]アイドルライフスターターパック",
       ],
     },
     {
