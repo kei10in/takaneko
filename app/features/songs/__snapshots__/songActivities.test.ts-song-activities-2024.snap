@@ -1,5 +1,6 @@
 [
   {
+    "cameraCaptureAllowedCount": 4,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -463,6 +464,7 @@
     "slug": "超絶かわいい",
   },
   {
+    "cameraCaptureAllowedCount": 4,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装 (ジャケットなし)",
@@ -811,6 +813,7 @@
     "slug": "17歳",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -1670,6 +1673,7 @@
     "slug": "IM YOUR IDOL",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -2153,6 +2157,7 @@
     "slug": "LOVE ANTHEM",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -2305,6 +2310,7 @@
     "slug": "いつか私がママになったら",
   },
   {
+    "cameraCaptureAllowedCount": 7,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -3047,6 +3053,7 @@
     "slug": "すきっちゅーの！",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -3142,6 +3149,7 @@
     "slug": "アイのウイルス",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -3841,6 +3849,7 @@
     "slug": "アドレナリンゲーム",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -4112,6 +4121,7 @@
     "slug": "アンチファン",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装 (ジャケットなし)",
@@ -4151,6 +4161,7 @@
     "slug": "シス×ラブ",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "T シャツ (わたし色に染まれ ver.)",
@@ -4726,6 +4737,7 @@
     "slug": "センパイ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "クリスマス 2024 衣装",
@@ -4774,6 +4786,7 @@
     "slug": "ハッピークリスマスパーティ",
   },
   {
+    "cameraCaptureAllowedCount": 8,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -5640,6 +5653,7 @@
     "slug": "ヒロインは平均以下",
   },
   {
+    "cameraCaptureAllowedCount": 3,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -8531,6 +8545,7 @@
     "slug": "ファンサ",
   },
   {
+    "cameraCaptureAllowedCount": 13,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -8973,6 +8988,7 @@
     "slug": "メイド☆至上主義",
   },
   {
+    "cameraCaptureAllowedCount": 19,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -9827,6 +9843,7 @@
     "slug": "モテチェン！",
   },
   {
+    "cameraCaptureAllowedCount": 4,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -10130,6 +10147,7 @@
     "slug": "ユメムスビ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -10351,6 +10369,7 @@
     "slug": "ラブホイッスル",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -10449,6 +10468,7 @@
     "slug": "世界は恋に落ちている",
   },
   {
+    "cameraCaptureAllowedCount": 3,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -11131,6 +11151,7 @@
     "slug": "乙女どもよ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装 (ジャケットなし)",
@@ -11227,6 +11248,7 @@
     "slug": "今好きになる",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -11988,6 +12010,7 @@
     "slug": "僕は君になれない",
   },
   {
+    "cameraCaptureAllowedCount": 9,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -14164,6 +14187,7 @@
     "slug": "初恋のひと",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -14649,6 +14673,7 @@
     "slug": "可愛いって言われたい",
   },
   {
+    "cameraCaptureAllowedCount": 16,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -17160,6 +17185,7 @@
     "slug": "可愛くてごめん",
   },
   {
+    "cameraCaptureAllowedCount": 10,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -18291,6 +18317,7 @@
     "slug": "女の子は強い",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -18506,6 +18533,7 @@
     "slug": "小悪魔だってかまわない！",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -19854,6 +19882,7 @@
     "slug": "恋を知った世界",
   },
   {
+    "cameraCaptureAllowedCount": 7,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -20985,6 +21014,7 @@
     "slug": "推しの魔法",
   },
   {
+    "cameraCaptureAllowedCount": 3,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -21799,6 +21829,7 @@
     "slug": "月曜日の憂鬱",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -21980,6 +22011,7 @@
     "slug": "死ぬまでダーリン",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -23731,6 +23763,7 @@
     "slug": "決戦スピリット",
   },
   {
+    "cameraCaptureAllowedCount": 4,
     "costumeStats": [
       {
         "costumeName": "僕は君になれない衣装",
@@ -24223,6 +24256,7 @@
     "slug": "男の子の目的は何",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -24671,6 +24705,7 @@
     "slug": "私は怪物",
   },
   {
+    "cameraCaptureAllowedCount": 16,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",
@@ -25269,6 +25304,7 @@
     "slug": "私より好きでいて",
   },
   {
+    "cameraCaptureAllowedCount": 3,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -27978,6 +28014,7 @@
     "slug": "美しく生きろ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -28508,6 +28545,7 @@
     "slug": "誇り高きアイドル",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -28549,6 +28587,7 @@
     "slug": "醜い生き物",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "わたし色に染まれ衣装",

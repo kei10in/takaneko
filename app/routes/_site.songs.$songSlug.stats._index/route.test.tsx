@@ -28,6 +28,7 @@ const performances: LivesForSong = {
   slug: "test",
   name: "テスト楽曲",
   count: 5,
+  cameraCaptureAllowedCount: 3,
   costumeStats: [],
   performanceRanking: { rank: 2, songCount: 60 },
   recentPerformanceRate: { performedCount: 1, eventCount: 2 },
@@ -82,43 +83,60 @@ describe("楽曲の統計ページ", () => {
     expect(section.queryByText("ゲスト出演")).toBeNull();
   });
 
-  it("累計回数と公演数、最初の披露公演とブラウザの今日からの経過日数を表示する", () => {
+  it("サマリーに累計回数、公演数、順位、披露率、撮影可能数を表示する", () => {
     renderPage();
     const summary = within(screen.getByRole("region", { name: "サマリー" }));
     expect(summary.getAllByRole("term").map((term) => term.textContent)).toEqual([
-      "最近の披露",
-      "初披露",
       "累計披露回数",
       "累計披露公演数",
       "披露回数順位",
       "直近の披露率",
+      "撮影可能数",
     ]);
     expect(summary.getByText("5").textContent).toBe("5回");
+    expect(summary.getByText("4").textContent).toBe("4公演");
     expect(summary.getByText("披露回数順位")).toBeTruthy();
     expect(summary.getByText("2").textContent).toBe("2位");
     expect(summary.getByText("全 60 曲")).toBeTruthy();
-    expect(summary.getByText("4").textContent).toBe("4公演");
-    expect(summary.getByText("2026年01月01日")).toBeTruthy();
-    expect(summary.getByText("2026年01月10日")).toBeTruthy();
-    expect(summary.queryByText("2022年08月07日")).toBeNull();
-    expect(summary.getByText("0 年 303 日前 / 303日前")).toBeTruthy();
-    const firstLink = summary.getByRole("link", { name: /初披露/u });
-    expect(firstLink.getAttribute("href")).toBe("/events/day");
-    expect(summary.getAllByRole("link")).toHaveLength(2);
-    expect(summary.getByText("294 日前")).toBeTruthy();
-    expect(summary.getByRole("link", { name: /最近の披露/u }).getAttribute("href")).toBe(
-      "/events/last",
-    );
-    expect(summary.queryByText(/昼公演|夜公演|最新公演/u)).toBeNull();
+    expect(summary.getByText("3").textContent).toBe("3回");
     expect(summary.getByText("50.0").textContent).toBe("50.0%");
     expect(summary.getByText("1 / 2 公演")).toBeTruthy();
   });
 
-  it("順位を含まない旧データでもサマリーを表示する", () => {
-    renderPage({ performances: { ...performances, performanceRanking: undefined } });
+  it("ページ末尾の披露日セクションに日付、経過日数、公演へのリンクを表示する", () => {
+    renderPage();
+    expect(screen.getAllByRole("heading", { level: 2 }).at(-1)?.textContent).toBe("披露日");
+    const dates = within(screen.getByRole("region", { name: "披露日" }));
+    expect(dates.getAllByRole("term").map((term) => term.textContent)).toEqual([
+      "最近の披露",
+      "初披露",
+    ]);
+    expect(dates.getByText("2026年01月01日")).toBeTruthy();
+    expect(dates.getByText("2026年01月10日")).toBeTruthy();
+    expect(dates.queryByText("2022年08月07日")).toBeNull();
+    expect(dates.getByText("0 年 303 日前 / 303日前")).toBeTruthy();
+    const firstLink = dates.getByRole("link", { name: /初披露/u });
+    expect(firstLink.getAttribute("href")).toBe("/events/day");
+    expect(dates.getAllByRole("link")).toHaveLength(2);
+    expect(dates.getByText("294 日前")).toBeTruthy();
+    expect(dates.getByRole("link", { name: /最近の披露/u }).getAttribute("href")).toBe(
+      "/events/last",
+    );
+    expect(dates.queryByText(/昼公演|夜公演|最新公演/u)).toBeNull();
+  });
+
+  it("旧データに順位と撮影可能数がない場合はダッシュを表示する", () => {
+    renderPage({
+      performances: {
+        ...performances,
+        performanceRanking: undefined,
+        cameraCaptureAllowedCount: undefined,
+      },
+    });
     const summary = within(screen.getByRole("region", { name: "サマリー" }));
     expect(summary.getByText("披露回数順位")).toBeTruthy();
-    expect(summary.getByText("—")).toBeTruthy();
+    expect(summary.getByText("撮影可能数")).toBeTruthy();
+    expect(summary.getAllByText("—")).toHaveLength(2);
     expect(summary.getByText("集計データがありません。")).toBeTruthy();
     expect(summary.getByText("5").textContent).toBe("5回");
   });
@@ -126,7 +144,7 @@ describe("楽曲の統計ページ", () => {
   it("初披露日が未設定なら記録上の初日を表示する", () => {
     renderPage({ track: { ...ALL_SONGS[0], liveDebut: undefined } });
     expect(
-      within(screen.getByRole("region", { name: "サマリー" })).getByText("2026年01月01日"),
+      within(screen.getByRole("region", { name: "披露日" })).getByText("2026年01月01日"),
     ).toBeTruthy();
   });
 
@@ -285,14 +303,20 @@ describe("楽曲の統計ページ", () => {
       performances: {
         ...performances,
         count: 0,
+        cameraCaptureAllowedCount: 0,
         lives: [],
         recentPerformanceRate: { performedCount: 0, eventCount: 0 },
       },
     });
     const summary = within(screen.getByRole("region", { name: "サマリー" }));
-    expect(summary.getAllByText("0").map((value) => value.textContent)).toEqual(["0回", "0公演"]);
-    expect(screen.getAllByText("記録なし")).toHaveLength(2);
-    expect(within(screen.getByRole("region", { name: "サマリー" })).queryByRole("link")).toBeNull();
+    expect(summary.getAllByText("0").map((value) => value.textContent)).toEqual([
+      "0回",
+      "0公演",
+      "0回",
+    ]);
+    const dates = within(screen.getByRole("region", { name: "披露日" }));
+    expect(dates.getAllByText("記録なし")).toHaveLength(2);
+    expect(dates.queryByRole("link")).toBeNull();
     expect(
       within(screen.getByRole("region", { name: "披露間隔" })).getByText(
         "この楽曲を披露したライブが見つかりませんでした。",

@@ -32,6 +32,26 @@ const rateFor = (events: EventModule[]) =>
   buildLivesForSongs(events, new NaiveDate(2026, 2, 1)).find((song) => song.name === "ファンサ")
     ?.recentPerformanceRate;
 
+it("同じ公演内でも撮影可能な披露を曲ごとに1回ずつ数える", () => {
+  const songs = buildLivesForSongs(
+    [
+      event("first", "2026-01-01", [
+        liveAct(["[撮影可能]ファンサ", "ファンサ", "[撮影可能]ファンサ", "ユメムスビ"]),
+      ]),
+      event("second", "2026-01-02", [liveAct(["ファンサ", "[撮影可能]可愛くてごめん"])]),
+    ],
+    new NaiveDate(2026, 2, 1),
+  );
+
+  const countFor = (name: string) =>
+    LivesForSong.parse(songs.find((song) => song.name === name)).cameraCaptureAllowedCount;
+
+  expect(countFor("ファンサ")).toBe(2);
+  expect(countFor("可愛くてごめん")).toBe(1);
+  expect(countFor("ユメムスビ")).toBe(0);
+  expect(countFor("誇り高きアイドル")).toBe(0);
+});
+
 describe("楽曲別ライブデータの披露回数順位", () => {
   it("累計披露回数で順位を付け、同数は同順位として次の順位を飛ばす", () => {
     const songs = buildLivesForSongs(

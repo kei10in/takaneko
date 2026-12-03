@@ -1,5 +1,6 @@
 [
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -910,6 +911,7 @@
     "slug": "超絶かわいい",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "僕は君になれない衣装",
@@ -1138,6 +1140,7 @@
     "slug": "17歳",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "美しく生きろ衣装",
@@ -1278,6 +1281,7 @@
     "slug": "いつか私がママになったら",
   },
   {
+    "cameraCaptureAllowedCount": 3,
     "costumeStats": [
       {
         "costumeName": "僕は君になれない衣装",
@@ -1840,6 +1844,7 @@
     "slug": "すきっちゅーの！",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -2727,6 +2732,7 @@
     "slug": "アンチファン",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "僕は君になれない衣装",
@@ -2766,6 +2772,7 @@
     "slug": "シス×ラブ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "ホワイトサンタ 2023 衣装",
@@ -2805,6 +2812,7 @@
     "slug": "ハッピークリスマスパーティ",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -3344,6 +3352,7 @@
     "slug": "ヒロインは平均以下",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -5400,6 +5409,7 @@
     "slug": "ファンサ",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -5906,6 +5916,7 @@
     "slug": "ユメムスビ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "僕は君になれない衣装",
@@ -5946,6 +5957,7 @@
     "slug": "世界は恋に落ちている",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -6650,6 +6662,7 @@
     "slug": "乙女どもよ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "僕は君になれない衣装",
@@ -6688,6 +6701,7 @@
     "slug": "今好きになる",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -7136,6 +7150,7 @@
     "slug": "僕は君になれない",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -8152,6 +8167,7 @@
     "slug": "初恋のひと",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "ホワイトサンタ 2023 衣装",
@@ -8260,6 +8276,7 @@
     "slug": "可愛いって言われたい",
   },
   {
+    "cameraCaptureAllowedCount": 4,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -10236,6 +10253,7 @@
     "slug": "可愛くてごめん",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -11418,6 +11436,7 @@
     "slug": "女の子は強い",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "ホワイトサンタ 2023 衣装",
@@ -11463,6 +11482,7 @@
     "slug": "恋を知った世界",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -11760,6 +11780,7 @@
     "slug": "月曜日の憂鬱",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -12593,6 +12614,7 @@
     "slug": "決戦スピリット",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -13329,6 +13351,7 @@
     "slug": "男の子の目的は何",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "ホワイトサンタ 2023 衣装",
@@ -13367,6 +13390,7 @@
     "slug": "私が恋を知る日",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "ホワイトサンタ 2023 衣装",
@@ -13475,6 +13499,7 @@
     "slug": "私は怪物",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -13990,6 +14015,7 @@
     "slug": "美しく生きろ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",
@@ -14721,6 +14747,7 @@
     "slug": "誇り高きアイドル",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "僕は君になれない衣装",
@@ -14762,6 +14789,7 @@
     "slug": "醜い生き物",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "全国お招きツアー衣装",

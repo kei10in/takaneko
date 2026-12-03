@@ -1,5 +1,6 @@
 [
   {
+    "cameraCaptureAllowedCount": 5,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -711,6 +712,7 @@
     "slug": "アンチファン",
   },
   {
+    "cameraCaptureAllowedCount": 4,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -1379,6 +1381,7 @@
     "slug": "ファンサ",
   },
   {
+    "cameraCaptureAllowedCount": 5,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -1914,6 +1917,7 @@
     "slug": "ユメムスビ",
   },
   {
+    "cameraCaptureAllowedCount": 1,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -2291,6 +2295,7 @@
     "slug": "乙女どもよ",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "2022 サンタ衣装",
@@ -2366,6 +2371,7 @@
     "slug": "可愛いって言われたい",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -2557,6 +2563,7 @@
     "slug": "可愛くてごめん",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -2922,6 +2929,7 @@
     "slug": "女の子は強い",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",
@@ -2997,6 +3005,7 @@
     "slug": "私は怪物",
   },
   {
+    "cameraCaptureAllowedCount": 0,
     "costumeStats": [
       {
         "costumeName": "「乙女どもよ。」制服衣装",
@@ -3033,6 +3042,7 @@
     "slug": "美しく生きろ",
   },
   {
+    "cameraCaptureAllowedCount": 2,
     "costumeStats": [
       {
         "costumeName": "アンチファン衣装",

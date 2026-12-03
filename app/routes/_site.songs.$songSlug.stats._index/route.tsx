@@ -1,3 +1,4 @@
+import { clsx } from "clsx";
 import { ReactNode } from "react";
 import { BsBarChartLineFill } from "react-icons/bs";
 import { HiArrowUpRight } from "react-icons/hi2";
@@ -78,48 +79,20 @@ export default function Component() {
   const latestEvent = latest?.events.at(0);
   const rate = performances.recentPerformanceRate;
   const ranking = performances.performanceRanking;
+  const cameraCaptureAllowedCount = performances.cameraCaptureAllowedCount;
   const intervals = statistics.intervals;
 
   return (
     <div className="mt-8 space-y-12 px-4">
       <section aria-label="サマリー">
         <h2 className={sectionHeading("mb-4 py-2")}>サマリー</h2>
-        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          <div className="col-span-2 sm:col-span-1">
-            <Statistic
-              label="最近の披露"
-              to={latestEvent == undefined ? undefined : `/events/${latestEvent.slug}`}
-              value={
-                latest == undefined ? (
-                  "記録なし"
-                ) : (
-                  <time dateTime={latest.date}>{displayDate(latest.date)}</time>
-                )
-              }
-              detail={latest == undefined ? undefined : relativeDay(latest.date, today)}
-            />
-          </div>
-          <div className="col-span-2 sm:col-span-1">
-            <Statistic
-              label="初披露"
-              to={firstEvent == undefined ? undefined : `/events/${firstEvent.slug}`}
-              value={
-                first == undefined ? (
-                  "記録なし"
-                ) : (
-                  <time dateTime={first.date}>{displayDate(first.date)}</time>
-                )
-              }
-              detail={
-                elapsed == undefined
-                  ? undefined
-                  : elapsed.totalDays < 0
-                    ? `初披露まであと${number(-elapsed.totalDays)}日`
-                    : `${elapsed.years} 年 ${elapsed.days} 日前 / ${number(elapsed.totalDays)}日前`
-              }
-            />
-          </div>
-          <Statistic label="累計披露回数" value={number(statistics.performanceCount)} unit="回" />
+        <dl className="grid grid-cols-2 gap-3 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-2">
+          <Statistic
+            className="col-span-full lg:col-span-1 lg:row-span-2"
+            label="累計披露回数"
+            value={number(statistics.performanceCount)}
+            unit="回"
+          />
           <Statistic label="累計披露公演数" value={number(statistics.eventCount)} unit="公演" />
           <Statistic
             label="披露回数順位"
@@ -146,6 +119,11 @@ export default function Component() {
                   ? "集計対象の公演がありません。"
                   : `${rate.performedCount} / ${rate.eventCount} 公演`
             }
+          />
+          <Statistic
+            label="撮影可能数"
+            value={cameraCaptureAllowedCount == undefined ? "—" : number(cameraCaptureAllowedCount)}
+            unit={cameraCaptureAllowedCount == undefined ? undefined : "回"}
           />
         </dl>
       </section>
@@ -220,17 +198,59 @@ export default function Component() {
           </dl>
         )}
       </section>
+
+      <section aria-label="披露日">
+        <h2 className={sectionHeading("mb-4")}>披露日</h2>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <Statistic
+              label="最近の披露"
+              to={latestEvent == undefined ? undefined : `/events/${latestEvent.slug}`}
+              value={
+                latest == undefined ? (
+                  "記録なし"
+                ) : (
+                  <time dateTime={latest.date}>{displayDate(latest.date)}</time>
+                )
+              }
+              detail={latest == undefined ? undefined : relativeDay(latest.date, today)}
+            />
+          </div>
+          <div>
+            <Statistic
+              label="初披露"
+              to={firstEvent == undefined ? undefined : `/events/${firstEvent.slug}`}
+              value={
+                first == undefined ? (
+                  "記録なし"
+                ) : (
+                  <time dateTime={first.date}>{displayDate(first.date)}</time>
+                )
+              }
+              detail={
+                elapsed == undefined
+                  ? undefined
+                  : elapsed.totalDays < 0
+                    ? `初披露まであと${number(-elapsed.totalDays)}日`
+                    : `${elapsed.years} 年 ${elapsed.days} 日前 / ${number(elapsed.totalDays)}日前`
+              }
+            />
+          </div>
+        </dl>
+      </section>
     </div>
   );
 }
 
 const Statistic = ({
+  className,
   label,
   value,
   unit,
   detail,
   to,
 }: {
+  className?: string;
   label: string;
   value: ReactNode;
   unit?: string;
@@ -238,7 +258,12 @@ const Statistic = ({
   to?: string;
 }) => {
   const card = (
-    <div className="relative space-y-1 rounded-2xl bg-zinc-50 p-4 in-[a:hover]:bg-zinc-100">
+    <div
+      className={clsx(
+        "relative space-y-1 rounded-2xl bg-zinc-50 p-4 in-[a:hover]:bg-zinc-100",
+        className,
+      )}
+    >
       <dt className="text-xs text-zinc-500">{label}</dt>
       <dd className="mt-2 line-clamp-1 text-2xl font-semibold text-zinc-800 tabular-nums">
         {value}

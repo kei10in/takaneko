@@ -96,6 +96,11 @@ export const makeLivesForSongMap = (events: EventModule[]): LivesForSong[] => {
       slug: activitySummary.song.slug,
       name: activitySummary.song.name,
       count: activitySummary.count,
+      cameraCaptureAllowedCount: activitySummary.events.reduce(
+        (count, { segments }) =>
+          count + segments.filter(({ segment }) => segment.isCameraCaptureAllowed).length,
+        0,
+      ),
       costumeStats: Object.entries(costumeCount)
         .map(([costumeName, count]) => ({
           costumeName,

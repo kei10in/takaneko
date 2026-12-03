@@ -103,6 +103,7 @@ export const LivesForSong = z.object({
   ),
   lives: z.array(SimpleSongActivity),
   // キャッシュ済みの旧 JSON も読み込めるよう、追加の集計値は任意にします。
+  cameraCaptureAllowedCount: z.int().min(0).optional(),
   performanceRanking: z
     .object({
       rank: z.int().min(1),
