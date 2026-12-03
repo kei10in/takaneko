@@ -17,6 +17,11 @@ export const meta: EventMetaDescriptor = {
       path: "/events/2026/2026-12-15_DRAMATIC POP DX.jpg",
       ref: "https://x.com/takanenofficial/status/2122650959117435037",
     },
+    {
+      path: "/events/2026/2026-12-15_DRAMATIC POP DX_タイムテーブル.jpg",
+      ref: "https://x.com/takanenofficial/status/2128451687706972305",
+      tags: ["timetable"],
+    },
   ],
   link: {
     text: "",
@@ -25,16 +30,23 @@ export const meta: EventMetaDescriptor = {
   ticket: "https://t-dv.com/dramaticpop_1215",
   streamings: undefined,
   goods: {
-    time: undefined,
+    time: ["21:00", "22:30"],
     lineup: undefined,
-    url: undefined,
+    url: "https://x.com/takanenofficial/status/2128451687706972305",
   },
-  acts: [],
-  updatedAt: "2026-11-17",
+  acts: [
+    {
+      types: ["LIVE"],
+      start: "20:00",
+      end: "20:25",
+    },
+  ],
+  updatedAt: "2026-12-03",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [タイムテーブル公開 - 公式 X](https://x.com/takanenofficial/status/2128451687706972305)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2122650959117435037)
 `;
