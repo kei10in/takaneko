@@ -45,7 +45,7 @@ export const meta: EventMetaDescriptor = {
       types: ["LIVE"],
       setlist: [
         "衣装: LARME Fes'25 衣装",
-        "可愛くてごめん", // TVsize
+        "[撮影可能]可愛くてごめん", // TVsize
         "初恋のひと。", // 1half
         "美しく生きろ",
         "MC",
