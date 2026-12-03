@@ -35,5 +35,6 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## リンク
 
+  - [まもなく出演 - 公式 X](https://x.com/takanenofficial/status/1710568339440128509)
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=1363)
 `;

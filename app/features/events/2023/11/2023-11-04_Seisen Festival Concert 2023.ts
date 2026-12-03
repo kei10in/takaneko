@@ -43,6 +43,7 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## リンク
 
+  - [まもなく出演 - 公式 X](https://x.com/takanenofficial/status/1720682162465411138)
   - [葉月紗蘭のインフルエンザ感染に関するご報告](https://takanenonadeshiko.jp/?p=1473)
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=1422)
 `;
