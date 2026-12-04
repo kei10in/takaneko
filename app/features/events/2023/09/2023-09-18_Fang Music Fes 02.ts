@@ -18,7 +18,7 @@ export const meta: EventMetaDescriptor = {
     types: ["LIVE"],
     setlist: [
       "衣装:全国お招きツアー衣装",
-      "初恋のひと。",
+      "[撮影可能]初恋のひと。",
       "可愛くてごめん",
       "#超絶かわいい",
       "MC",
