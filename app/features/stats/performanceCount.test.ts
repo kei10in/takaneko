@@ -8,7 +8,7 @@ const snapshotFor = (name: string) => `./__snapshots__/performanceCount.test.ts-
 
 describe("calculatePerformanceCount", async () => {
   const events = await Events.importAllEventModules();
-  const stats = makeSongPerformedList(events, ALL_SONGS);
+  const stats = makeSongPerformedList(events, ALL_SONGS, new NaiveDate(2026, 1, 2));
 
   it("should calculate performance counts of 2022", async () => {
     const result = calculatePerformanceCount(

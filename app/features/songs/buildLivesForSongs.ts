@@ -19,7 +19,7 @@ export const buildLivesForSongs = (events: EventModule[], buildDate: NaiveDate) 
     .slice(0, 20)
     .map(({ songsByAct }) => new Set(songsByAct.flat()));
 
-  const livesForSongs = makeLivesForSongMap(events);
+  const livesForSongs = makeLivesForSongMap(events, buildDate);
   return livesForSongs.map((song) => {
     return {
       ...song,

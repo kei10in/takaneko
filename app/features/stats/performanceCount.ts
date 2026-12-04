@@ -1,11 +1,13 @@
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { EventModule } from "../events/eventModule.ts";
+import { getPerformedLiveActs } from "../events/performedActs.ts";
 import { SongMetaDescriptor } from "../songs/types.ts";
 import { SongPerformanceStats, SongPerformed } from "./types.ts";
 
 export const makeSongPerformedList = (
   events: EventModule[],
   songs: SongMetaDescriptor[],
+  today: NaiveDate,
 ): SongPerformanceStats => {
   const result: Record<string, SongPerformed> = {};
   songs.forEach((song) => {
@@ -17,11 +19,12 @@ export const makeSongPerformedList = (
     };
   });
 
+  const todayDate = today.toString();
   events.forEach((event) => {
     const { meta } = event;
     const date = meta.date;
 
-    meta.acts.forEach((act) => {
+    getPerformedLiveActs(meta, todayDate).forEach((act) => {
       act.setlist
         .filter((p) => p.kind == "song")
         .filter((p) => !p.isCover)

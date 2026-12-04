@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import { EventModule } from "~/features/events/eventModule.ts";
 import { parseSetlist } from "~/features/events/setlist.ts";
 import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
+import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "../../../scripts/lib/events.ts";
 import { makeLivesForSongMap } from "./songActivities.ts";
 import { LivesForSong } from "./types.ts";
 
 const snapshotFor = (name: string) => `./__snapshots__/songActivities.test.ts-${name}.snap`;
+const today = new NaiveDate(2026, 11, 1);
 
 describe("makeLivesForSongMap", () => {
   it.each([
@@ -29,7 +31,7 @@ describe("makeLivesForSongMap", () => {
       }),
     };
 
-    const result = makeLivesForSongMap([event]).find((song) => song.name == "ファンサ");
+    const result = makeLivesForSongMap([event], today).find((song) => song.name == "ファンサ");
     const image = images[0];
     const expectedImage = image == undefined ? undefined : { path: image.path, ref: image.ref };
     expect(result?.lives[0].event.image).toEqual(expectedImage);
@@ -42,7 +44,7 @@ describe("makeLivesForSongMap", () => {
     const events = await Events.importAllEventModules();
     const events2022 = events.filter((event) => event.meta.date.startsWith("2022"));
 
-    const result = makeLivesForSongMap(events2022)
+    const result = makeLivesForSongMap(events2022, today)
       .filter((x) => x.count > 0)
       .toSorted((a, b) => (a.name === b.name ? 0 : a.name < b.name ? -1 : 1));
     await expect(result).toMatchFileSnapshot(snapshotFor("song-activities-2022"));
@@ -52,7 +54,7 @@ describe("makeLivesForSongMap", () => {
     const events = await Events.importAllEventModules();
     const events2023 = events.filter((event) => event.meta.date.startsWith("2023"));
 
-    const result = makeLivesForSongMap(events2023)
+    const result = makeLivesForSongMap(events2023, today)
       .filter((x) => x.count > 0)
       .toSorted((a, b) => (a.name === b.name ? 0 : a.name < b.name ? -1 : 1));
     await expect(result).toMatchFileSnapshot(snapshotFor("song-activities-2023"));
@@ -62,7 +64,7 @@ describe("makeLivesForSongMap", () => {
     const events = await Events.importAllEventModules();
     const events2024 = events.filter((event) => event.meta.date.startsWith("2024"));
 
-    const result = makeLivesForSongMap(events2024)
+    const result = makeLivesForSongMap(events2024, today)
       .filter((x) => x.count > 0)
       .toSorted((a, b) => (a.name === b.name ? 0 : a.name < b.name ? -1 : 1));
     await expect(result).toMatchFileSnapshot(snapshotFor("song-activities-2024"));
@@ -72,7 +74,7 @@ describe("makeLivesForSongMap", () => {
     const events = await Events.importAllEventModules();
     const events2025 = events.filter((event) => event.meta.date.startsWith("2025"));
 
-    const result = makeLivesForSongMap(events2025)
+    const result = makeLivesForSongMap(events2025, today)
       .filter((x) => x.count > 0)
       .toSorted((a, b) => (a.name === b.name ? 0 : a.name < b.name ? -1 : 1));
     await expect(result).toMatchFileSnapshot(snapshotFor("song-activities-2025"));
