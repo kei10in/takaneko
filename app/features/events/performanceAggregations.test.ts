@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { makeLivesForCostumes } from "~/features/costumes/costumeActivities.ts";
+import { buildSetlistEvents } from "~/features/setlists/buildSetlistEvents.ts";
 import { buildLivesForSongs } from "~/features/songs/buildLivesForSongs.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { makeSongPerformedList } from "~/features/stats/performanceCount.ts";
+import { aggregatePrefectureStats } from "~/features/stats/pref.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import type { ActDescription } from "./act.ts";
 import { validateEventMeta, type EventMetaDescriptor } from "./eventMeta.ts";
@@ -108,5 +110,37 @@ describe("イベントから生成する披露実績", () => {
       result?.lives.map(({ event, acts }) => [event.slug, acts.map((a) => a.actTitle)]),
     ).toEqual([["held", ["昼", "夜"]]]);
     expect(result?.meetAndGreets.map(({ event }) => event.slug)).toEqual(["meet-and-greet"]);
+  });
+});
+
+describe("開催されたライブの集計", () => {
+  it("都道府県ごとにライブを開催したイベントを数え、セットリストが不明な公演も含める", () => {
+    const result = aggregatePrefectureStats(
+      [...events, sourceEvent("tokyo", { region: "東京" })],
+      today,
+    );
+
+    expect(result.filter(({ count }) => count > 0)).toEqual([
+      { name: "愛知", count: 1 },
+      { name: "大阪", count: 1 },
+    ]);
+    expect(result.find(({ name }) => name === "京都")?.count).toBe(0);
+    expect(result.some(({ name }) => name === "東京")).toBe(false);
+  });
+
+  it("セットリスト検索に実施したステージと枠未登録のライブを掲載する", () => {
+    const result = buildSetlistEvents(events, today);
+
+    expect(
+      result.map(({ slug, actCount, acts }) => [
+        slug,
+        actCount,
+        acts.map(({ songCount }) => songCount),
+      ]),
+    ).toEqual([
+      ["unknown-setlist", 1, [0]],
+      ["unknown-stages", 0, [0]],
+      ["held", 2, [1, 2]],
+    ]);
   });
 });

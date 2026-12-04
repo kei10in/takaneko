@@ -1,29 +1,27 @@
 import { Act } from "~/features/events/act.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
+import { getPerformedLiveActs, wasEventHeldBefore } from "~/features/events/performedActs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { isNonEmptyString, normalizeSearchText, withSearchVariants } from "./searchText.ts";
 import { SetlistAct, SetlistEvent } from "./types.ts";
 
 export const buildSetlistEvents = (events: EventModule[], today: NaiveDate): SetlistEvent[] => {
+  const date = today.toString();
   return events
     .flatMap((event): SetlistEvent[] => {
       const { meta } = event;
 
-      if (meta.liveType == undefined || meta.status != undefined) {
+      if (meta.liveType == undefined) {
         return [];
       }
 
-      const date = NaiveDate.parseUnsafe(meta.date);
-      if (date.compareTo(today) >= 0) {
+      const liveActs = getPerformedLiveActs(meta, date);
+      const missingActs = meta.acts.length === 0 && wasEventHeldBefore(meta, date);
+      if (liveActs.length === 0 && !missingActs) {
         return [];
       }
 
-      const acts =
-        meta.acts.length == 0
-          ? [emptySetlistAct()]
-          : meta.acts
-              .filter((act) => act.types.includes("LIVE") && act.status == undefined)
-              .map(makeSetlistAct);
+      const acts = missingActs ? [emptySetlistAct()] : liveActs.map(makeSetlistAct);
       const title = meta.title || meta.summary;
       const eventSearchText = normalizeSearchText(
         withSearchVariants([
@@ -48,7 +46,7 @@ export const buildSetlistEvents = (events: EventModule[], today: NaiveDate): Set
           location: meta.location,
           image: meta.images[0],
           acts,
-          actCount: acts.length,
+          actCount: liveActs.length,
           eventSearchText,
         },
       ];

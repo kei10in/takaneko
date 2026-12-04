@@ -8,6 +8,7 @@ import { BarChart } from "~/components/charts/BarChart.tsx";
 import { pageBox, pageHeading } from "~/components/styles.ts";
 import { Events } from "~/features/events/events.ts";
 import { aggregatePrefectureStats } from "~/features/stats/pref.ts";
+import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
 Chart.register(ChartDataLabels);
@@ -27,7 +28,7 @@ export default function Component() {
   const { data, error, isLoading } = useSWR("prefectureStats", async () => {
     const modules = await Events.importAllEventModules();
 
-    const concertCountsByPrefecture = aggregatePrefectureStats(modules);
+    const concertCountsByPrefecture = aggregatePrefectureStats(modules, NaiveDate.todayInJapan());
 
     const prefectureData = concertCountsByPrefecture.map((pref) => ({
       key: pref.name,
