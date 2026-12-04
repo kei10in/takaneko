@@ -1,54 +1,42 @@
 import { DebutDate } from "~/constants.ts";
-import type { Act } from "~/features/events/act.ts";
 import type { EventMeta } from "~/features/events/eventMeta.ts";
-import { getLiveCategory } from "~/features/events/LiveCategory.ts";
+import { getLiveCategory, type LiveCategory } from "~/features/events/LiveCategory.ts";
+import { getPerformedLiveActs } from "~/features/events/performedActs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { emptyLiveCounts } from "./liveCounts.ts";
 import type { LiveCounts, LiveStatsData } from "./liveStatsData.ts";
 import { buildLiveStatsSummary } from "./liveStatsSummary.ts";
 
-const isPerformedLiveAct = (act: Act) => act.types.includes("LIVE") && act.status == undefined;
-
-const performedLiveEvents = (events: EventMeta[], today: string) =>
-  // 当日は公演が終了しているとは限らないため、前日までの出演を集計する。
-  events.filter(
-    (event) =>
-      event.date < today &&
-      event.liveType != undefined &&
-      event.status == undefined &&
-      event.acts.some(isPerformedLiveAct),
-  );
+interface PerformedLiveEvent {
+  date: string;
+  category: LiveCategory;
+  stageCount: number;
+}
 
 const aggregatePeriod = (
-  events: EventMeta[],
+  events: PerformedLiveEvent[],
 ): { eventCounts: LiveCounts; stageCounts: LiveCounts } => {
-  const stages = events.map((event) => ({
-    category: event.liveType == undefined ? undefined : getLiveCategory(event.liveType),
-    count: event.acts.filter(isPerformedLiveAct).length,
-  }));
-  const eventCounts = stages.reduce(
-    (counts, stage) =>
-      stage.category == undefined
-        ? counts
-        : { ...counts, total: counts.total + 1, [stage.category]: counts[stage.category] + 1 },
+  const eventCounts = events.reduce(
+    (counts, { category }) => ({
+      ...counts,
+      total: counts.total + 1,
+      [category]: counts[category] + 1,
+    }),
     emptyLiveCounts(),
   );
-  const stageCounts = stages.reduce(
-    (counts, stage) =>
-      stage.category == undefined
-        ? counts
-        : {
-            ...counts,
-            total: counts.total + stage.count,
-            [stage.category]: counts[stage.category] + stage.count,
-          },
+  const stageCounts = events.reduce(
+    (counts, { category, stageCount }) => ({
+      ...counts,
+      total: counts.total + stageCount,
+      [category]: counts[category] + stageCount,
+    }),
     emptyLiveCounts(),
   );
   return { eventCounts, stageCounts };
 };
 
 const aggregateLiveHistory = (
-  liveEvents: EventMeta[],
+  liveEvents: PerformedLiveEvent[],
   today: string,
 ): Pick<
   LiveStatsData,
@@ -88,7 +76,13 @@ const aggregateLiveHistory = (
 };
 
 export const buildLiveStatsData = (events: EventMeta[], today: string): LiveStatsData => {
-  const liveEvents = performedLiveEvents(events, today);
+  const liveEvents = events.flatMap((event): PerformedLiveEvent[] => {
+    const stageCount = getPerformedLiveActs(event, today).length;
+    if (event.liveType == undefined || stageCount === 0) {
+      return [];
+    }
+    return [{ date: event.date, category: getLiveCategory(event.liveType), stageCount }];
+  });
   const history = aggregateLiveHistory(liveEvents, today);
   const days = new Set(liveEvents.map((event) => event.date)).size;
   return {

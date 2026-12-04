@@ -1,33 +1,23 @@
 import { EventModule } from "~/features/events/eventModule.ts";
+import { getPerformedLiveActs } from "~/features/events/performedActs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { makeLivesForSongMap } from "./songActivities.ts";
 
-const activeLiveActs = (event: EventModule) =>
-  event.meta.acts.filter((act) => act.types.includes("LIVE") && act.status == undefined);
-
 export const buildLivesForSongs = (events: EventModule[], buildDate: NaiveDate) => {
+  const today = buildDate.toString();
   const recentSetlists = events
-    .filter((event) => {
-      const { meta } = event;
-      if (meta.status != undefined || meta.date >= buildDate.toString()) {
-        return false;
-      }
-      const liveActs = activeLiveActs(event);
-      return (
-        liveActs.length > 0 &&
-        liveActs.every((act) => act.setlist.some((segment) => segment.kind === "song"))
+    .flatMap(({ meta, slug }) => {
+      const songsByAct = getPerformedLiveActs(meta, today).map((act) =>
+        act.setlist.filter((segment) => segment.kind === "song").map((song) => song.songTitle),
       );
+      if (songsByAct.length === 0 || songsByAct.some((songs) => songs.length === 0)) {
+        return [];
+      }
+      return [{ date: meta.date, slug, songsByAct }];
     })
-    .toSorted((a, b) => b.meta.date.localeCompare(a.meta.date) || b.slug.localeCompare(a.slug))
+    .toSorted((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))
     .slice(0, 20)
-    .map(
-      (event) =>
-        new Set(
-          activeLiveActs(event).flatMap((act) =>
-            act.setlist.flatMap((segment) => (segment.kind === "song" ? [segment.songTitle] : [])),
-          ),
-        ),
-    );
+    .map(({ songsByAct }) => new Set(songsByAct.flat()));
 
   const livesForSongs = makeLivesForSongMap(events);
   return livesForSongs.map((song) => {
