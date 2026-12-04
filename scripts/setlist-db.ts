@@ -1,47 +1,19 @@
 import * as csv from "@fast-csv/format";
 import fs, { writeFileSync } from "node:fs";
 import { register } from "node:module";
-import { SongSegment } from "~/features/events/setlist.ts";
+import {
+  buildSetlistRecords,
+  type SetlistRecord,
+} from "~/features/setlists/buildSetlistRecords.ts";
+import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
 
 register("@mdx-js/node-loader", import.meta.url);
 
-interface Record {
-  section: string;
-  order: number;
-  song: string;
-  costume: string;
-  date: string;
-  event: string;
-  act: string;
-  region: string;
-  location: string;
-}
-
 const main = async () => {
+  const today = NaiveDate.todayInJapan();
   const events = await Events.importAllEventModules();
-
-  const records = events
-    .toSorted((a, b) => a.slug.localeCompare(b.slug))
-    .flatMap((event) => {
-      return event.meta.acts.flatMap((act) => {
-        return act.setlist
-          .filter((p): p is SongSegment => p.kind == "song")
-          .map((segment) => {
-            return {
-              section: segment.section,
-              order: segment.index + 1,
-              song: segment.songTitle,
-              costume: segment.costumeNames?.join(", ") ?? "",
-              date: event.meta.date,
-              event: event.meta.summary,
-              act: act.title ?? "",
-              region: event.meta.region ?? "",
-              location: event.meta.location ?? "",
-            } satisfies Record;
-          });
-      });
-    });
+  const records = buildSetlistRecords(events, today);
 
   fs.mkdirSync("public/data", { recursive: true });
 
@@ -68,7 +40,7 @@ const main = async () => {
 /**
  * writeAsCsv は指定したファイルに CSV 形式でレコードを出力します。
  */
-const writeAsCsv = async (filepath: string, records: Record[]): Promise<number> => {
+const writeAsCsv = async (filepath: string, records: SetlistRecord[]): Promise<number> => {
   const buffer = await writeCsv(records);
   const size = buffer.byteLength;
 
@@ -79,7 +51,7 @@ const writeAsCsv = async (filepath: string, records: Record[]): Promise<number> 
 /**
  * writeAsCsv は指定したファイルに CSV 形式でレコードを出力します。
  */
-const writeAsCsvUtf8WithBOM = async (filepath: string, records: Record[]) => {
+const writeAsCsvUtf8WithBOM = async (filepath: string, records: SetlistRecord[]) => {
   const bom = Buffer.from([0xef, 0xbb, 0xbf]); // UTF-8 BOM
   const buffer = await writeCsv(records);
   const resultBuffer = Buffer.concat([bom, buffer]);
@@ -89,11 +61,11 @@ const writeAsCsvUtf8WithBOM = async (filepath: string, records: Record[]) => {
   return size;
 };
 
-const writeCsv = async (records: Record[]): Promise<Buffer> => {
+const writeCsv = async (records: SetlistRecord[]): Promise<Buffer> => {
   return await csv.writeToBuffer(records, { headers: true });
 };
 
-const writeAsJson = async (filepath: string, records: Record[]): Promise<number> => {
+const writeAsJson = async (filepath: string, records: SetlistRecord[]): Promise<number> => {
   const json = JSON.stringify(records, null, 2);
   const buffer = Buffer.from(json);
   const size = buffer.byteLength;
