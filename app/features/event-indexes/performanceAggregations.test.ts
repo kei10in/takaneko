@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
-import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
-import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
-import { buildSetlistEvents } from "~/features/setlists/buildSetlistEvents.ts";
+import type { ActDescription } from "~/features/events/act.ts";
+import { validateEventMeta, type EventMetaDescriptor } from "~/features/events/eventMeta.ts";
+import type { EventModule } from "~/features/events/eventModule.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { aggregatePrefectureStats } from "~/features/stats/pref.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
-import type { ActDescription } from "./act.ts";
-import { validateEventMeta, type EventMetaDescriptor } from "./eventMeta.ts";
-import type { EventModule } from "./eventModule.ts";
+import { buildLivesForSongs } from "./buildLivesForSongs.ts";
+import { buildSetlistEvents } from "./buildSetlistEvents.ts";
+import { makeLivesForCostumes } from "./costumeActivities.ts";
+import { makeSongPerformedList } from "./songPerformanceStats.ts";
 
 const today = new NaiveDate(2026, 2, 1);
 const songName = "ファンサ";

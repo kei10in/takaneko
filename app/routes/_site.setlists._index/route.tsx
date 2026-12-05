@@ -23,6 +23,7 @@ import { XMarkButton } from "~/components/XMarkButton.tsx";
 import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
 import type { LiveCategory } from "~/features/events/LiveCategory.ts";
 import { filterSetlistEvents } from "~/features/setlists/filterSetlistEvents.ts";
+import { SetlistEvents } from "~/features/setlists/searchData.ts";
 import {
   defaultSetlistSearchFilters,
   SetlistLiveFilters,
@@ -33,7 +34,6 @@ import {
   readSetlistSearchParams,
   writeSetlistSearchParams,
 } from "~/features/setlists/searchParams.ts";
-import { SetlistEvents } from "~/features/setlists/types.ts";
 import { PerformedSongs } from "~/features/songs/songsFiltered.ts";
 import { useLocationState } from "~/hooks/useLocationState.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";

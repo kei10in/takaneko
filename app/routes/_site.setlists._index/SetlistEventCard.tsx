@@ -5,7 +5,7 @@ import { LiveCategoryBadge, TextBadge } from "~/components/SmallBadges.tsx";
 import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
 import { getLiveCategory } from "~/features/events/LiveCategory.ts";
 import { hasCameraCaptureAllowedSong } from "~/features/events/setlist.ts";
-import { SetlistEvent } from "~/features/setlists/types.ts";
+import { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 

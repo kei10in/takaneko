@@ -2,9 +2,10 @@ import { liveCategories, type LiveCategory } from "~/features/events/LiveCategor
 import { hasCameraCaptureAllowedSong } from "~/features/events/setlist.ts";
 import { AllStageCostumes } from "../costumes/costumesStage.ts";
 import { ALL_SONGS } from "../songs/songs.ts";
+import type { SetlistAct, SetlistEvent } from "./searchData.ts";
 import type { SetlistSearchFilters } from "./searchFilters.ts";
 import { containsAllTokens, searchTokens } from "./searchText.ts";
-import { SetlistAct, SetlistEvent, SetlistSearchResult } from "./types.ts";
+import type { SetlistSearchResult } from "./types.ts";
 
 export const filterSetlistEvents = (
   events: SetlistEvent[],

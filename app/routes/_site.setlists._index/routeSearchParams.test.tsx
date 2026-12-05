@@ -3,7 +3,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
 import { parseSetlist } from "~/features/events/setlist.ts";
-import { SetlistEvents } from "~/features/setlists/types.ts";
+import { SetlistEvents } from "~/features/setlists/searchData.ts";
 import { PerformedSongs } from "~/features/songs/songsFiltered.ts";
 import Component, { shouldRevalidate } from "./route.tsx";
 
