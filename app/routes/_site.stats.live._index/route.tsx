@@ -3,7 +3,7 @@ import { useLoaderData } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { OgpSiteName } from "~/constants.ts";
 import { liveCategories } from "~/features/events/LiveCategory.ts";
-import { LiveStatsData } from "~/features/live-stats/liveStatsData.ts";
+import { LiveStatsData } from "~/features/stats/lives/liveStatsData.ts";
 import { canonicalUrl } from "~/metadata/canonicalUrl.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import type { Route } from "./+types/route.ts";

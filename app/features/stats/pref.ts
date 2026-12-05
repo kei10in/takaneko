@@ -1,4 +1,6 @@
+import type { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import type { EventModule } from "../events/eventModule.ts";
+import { getPerformedLiveActs } from "../events/performedActs.ts";
 
 export const JAPAN_PREFECTURES = [
   "北海道",
@@ -56,19 +58,21 @@ export const JAPAN_PREFECTURES = [
  */
 export const aggregatePrefectureStats = (
   events: EventModule[],
+  today: NaiveDate,
 ): { name: string; count: number }[] => {
   const result: Record<string, { name: string; count: number }> = {};
   JAPAN_PREFECTURES.forEach((prefecture) => {
     result[prefecture] = { name: prefecture, count: 0 };
   });
 
-  events.forEach((event) => {
-    const stats = result[event.meta.region ?? ""];
-    if (stats == undefined) {
+  const date = today.toString();
+  events.forEach(({ meta }) => {
+    const stats = result[meta.region ?? ""];
+    if (stats == undefined || meta.liveType == undefined) {
       return;
     }
 
-    stats.count += event.meta.acts.length > 0 ? 1 : 0;
+    stats.count += getPerformedLiveActs(meta, date).length > 0 ? 1 : 0;
   });
 
   const stats = JAPAN_PREFECTURES.map(

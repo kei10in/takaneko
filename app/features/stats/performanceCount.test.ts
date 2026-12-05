@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "../events/events.ts";
 import { ALL_SONGS } from "../songs/songs.ts";
-import { calculatePerformanceCount, makeSongPerformedList } from "./performanceCount.ts";
+import { calculatePerformanceCount } from "./performanceCount.ts";
 
 const snapshotFor = (name: string) => `./__snapshots__/performanceCount.test.ts-${name}.snap`;
 
 describe("calculatePerformanceCount", async () => {
   const events = await Events.importAllEventModules();
-  const stats = makeSongPerformedList(events, ALL_SONGS);
+  const stats = makeSongPerformedList(events, ALL_SONGS, new NaiveDate(2026, 1, 2));
 
   it("should calculate performance counts of 2022", async () => {
     const result = calculatePerformanceCount(

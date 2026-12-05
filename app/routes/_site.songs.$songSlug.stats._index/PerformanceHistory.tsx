@@ -8,7 +8,7 @@ import {
   monthlyPerformanceCounts,
   yearlyPerformanceCounts,
 } from "~/features/songs/statistics.ts";
-import { SimpleSongActivity } from "~/features/songs/types.ts";
+import { SimpleSongActivity } from "~/features/stats/songs/lives.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import {
   monthlyPerformanceChartData,

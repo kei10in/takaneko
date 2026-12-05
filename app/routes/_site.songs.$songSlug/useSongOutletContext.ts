@@ -1,5 +1,6 @@
 import { useOutletContext } from "react-router";
-import { LivesForSong, SongMetaDescriptor } from "~/features/songs/types.ts";
+import { SongMetaDescriptor } from "~/features/songs/types.ts";
+import { LivesForSong } from "~/features/stats/songs/lives.ts";
 
 export interface SongOutletContext {
   track: SongMetaDescriptor;

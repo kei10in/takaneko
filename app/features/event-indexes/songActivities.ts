@@ -1,8 +1,11 @@
+import { ALL_SONGS } from "~/features/songs/songs.ts";
+import type { SongMetaDescriptor } from "~/features/songs/types.ts";
+import type { LivesForSong, SimpleSongActivity } from "~/features/stats/songs/lives.ts";
+import type { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Act } from "../events/act.ts";
 import { EventModule } from "../events/eventModule.ts";
+import { getPerformedLiveActs } from "../events/performedActs.ts";
 import { SongSegment } from "../events/setlist.ts";
-import { ALL_SONGS } from "./songs.ts";
-import { LivesForSong, SimpleSongActivity, SongMetaDescriptor } from "./types.ts";
 
 export interface SongActivitySummary {
   name: string;
@@ -14,18 +17,21 @@ export interface SongActivitySummary {
   }[];
 }
 
-export const makeSongToLiveMap = (events: EventModule[], songs: SongMetaDescriptor[]) => {
+export const makeSongToLiveMap = (
+  events: EventModule[],
+  songs: SongMetaDescriptor[],
+  today: NaiveDate,
+) => {
   const result: Record<string, SongActivitySummary> = {};
   songs.forEach((song) => {
     result[song.name] = { name: song.name, count: 0, song, events: [] };
   });
 
+  const date = today.toString();
   events.forEach((event) => {
-    const { meta } = event;
-
     const actMap: Record<string, { act: Act; segment: SongSegment }[]> = {};
 
-    meta.acts.forEach((act) => {
+    getPerformedLiveActs(event.meta, date).forEach((act) => {
       act.setlist
         .filter((p) => p.kind == "song")
         .forEach((segment) => {
@@ -50,8 +56,8 @@ export const makeSongToLiveMap = (events: EventModule[], songs: SongMetaDescript
   return result;
 };
 
-export const makeLivesForSongMap = (events: EventModule[]): LivesForSong[] => {
-  const songToLiveMap = makeSongToLiveMap(events, ALL_SONGS);
+export const makeLivesForSongMap = (events: EventModule[], today: NaiveDate): LivesForSong[] => {
+  const songToLiveMap = makeSongToLiveMap(events, ALL_SONGS, today);
 
   const result = Object.values(songToLiveMap).map((activitySummary) => {
     const performedLives: SimpleSongActivity[] = activitySummary.events.map((e) => {

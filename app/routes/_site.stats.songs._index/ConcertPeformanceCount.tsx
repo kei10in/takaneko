@@ -4,7 +4,7 @@ import { BsBarChartLineFill, BsXCircleFill } from "react-icons/bs";
 import useSWR from "swr";
 import { SongBarChart } from "~/components/charts/SongBarChart.tsx";
 import { calculatePerformanceCount } from "~/features/stats/performanceCount.ts";
-import { SongPerformanceStats } from "~/features/stats/types.ts";
+import { SongPerformanceStats } from "~/features/stats/songs/performances.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 
 Chart.register(ChartDataLabels);

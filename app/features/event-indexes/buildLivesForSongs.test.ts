@@ -3,10 +3,10 @@ import { Act } from "~/features/events/act.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
 import { parseSetlist } from "~/features/events/setlist.ts";
 import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
+import { ALL_SONGS } from "~/features/songs/songs.ts";
+import { LivesForSong } from "~/features/stats/songs/lives.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { buildLivesForSongs } from "./buildLivesForSongs.ts";
-import { ALL_SONGS } from "./songs.ts";
-import { LivesForSong } from "./types.ts";
 
 const liveAct = (songs: string[], overrides: Partial<Act> = {}): Act => ({
   types: ["LIVE"],

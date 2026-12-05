@@ -5,7 +5,7 @@ import { LiveCategoryBadge } from "~/components/SmallBadges.tsx";
 import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
 import { getLiveCategory } from "~/features/events/LiveCategory.ts";
 import { memberNameToEmoji } from "~/features/profile/memberNameToEmoji.ts";
-import { SimpleSongActivity } from "~/features/songs/types.ts";
+import { SimpleSongActivity } from "~/features/stats/songs/lives.ts";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 
 interface Props {

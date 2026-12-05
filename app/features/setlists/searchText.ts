@@ -27,20 +27,3 @@ const containsToken = (text: string, token: string): boolean => {
 const escapeRegExp = (value: string): string => {
   return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 };
-
-export const withSearchVariants = (values: (string | undefined)[]): string[] => {
-  return values.filter(isNonEmptyString).flatMap((value) => [value, englishAcronym(value)]);
-};
-
-export const isNonEmptyString = (value: string | undefined): value is string => {
-  return value != undefined && value != "";
-};
-
-const englishAcronym = (value: string): string => {
-  const words = value.match(/[A-Za-z0-9]+/gu) ?? [];
-  if (words.length < 2) {
-    return "";
-  }
-
-  return words.map((word) => word[0] ?? "").join("");
-};

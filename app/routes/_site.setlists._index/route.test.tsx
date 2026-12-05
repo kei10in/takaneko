@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { createMemoryRouter, createRoutesStub, RouterProvider, useNavigate } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { parseSetlist } from "~/features/events/setlist.ts";
-import { SetlistEvent } from "~/features/setlists/types.ts";
+import { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { PerformedSongs } from "~/features/songs/songsFiltered.ts";
 import SetlistsPage from "./route.tsx";
 

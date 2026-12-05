@@ -1,29 +1,30 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { register } from "node:module";
 import { dirname } from "node:path";
-import { makeLivesForCostumes } from "~/features/costumes/costumeActivities.ts";
+import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
+import { buildSetlistEvents } from "~/features/event-indexes/buildSetlistEvents.ts";
+import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
+import { buildLiveStatsData } from "~/features/event-indexes/liveStats.ts";
+import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
-import { buildLiveStatsData } from "~/features/live-stats/liveStats.ts";
-import { buildSetlistEvents } from "~/features/setlists/buildSetlistEvents.ts";
-import { buildLivesForSongs } from "~/features/songs/buildLivesForSongs.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
-import { makeSongPerformedList } from "~/features/stats/performanceCount.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
 
 register("@mdx-js/node-loader", import.meta.url);
 
 const main = async () => {
+  const today = NaiveDate.todayInJapan();
   const events = await Events.importAllEventModules();
-  buildSongToLiveMap(events);
-  buildSongPerformedList(events);
-  buildCostumeToLiveIndex(events);
-  buildSetlistEventIndex(events);
-  buildLiveStats(events);
+  buildSongToLiveMap(events, today);
+  buildSongPerformedList(events, today);
+  buildCostumeToLiveIndex(events, today);
+  buildSetlistEventIndex(events, today);
+  buildLiveStats(events, today);
 };
 
-const buildSongToLiveMap = (events: EventModule[]) => {
-  const livesForSongs = buildLivesForSongs(events, NaiveDate.todayInJapan());
+const buildSongToLiveMap = (events: EventModule[], today: NaiveDate) => {
+  const livesForSongs = buildLivesForSongs(events, today);
 
   livesForSongs.forEach((livesToSong) => {
     const slug = livesToSong.slug;
@@ -35,8 +36,8 @@ const buildSongToLiveMap = (events: EventModule[]) => {
   });
 };
 
-const buildSongPerformedList = (events: EventModule[]) => {
-  const list = makeSongPerformedList(events, ALL_SONGS);
+const buildSongPerformedList = (events: EventModule[], today: NaiveDate) => {
+  const list = makeSongPerformedList(events, ALL_SONGS, today);
 
   const outputPath = `./public/data/stats/songs.json`;
   const json = JSON.stringify(list);
@@ -44,8 +45,8 @@ const buildSongPerformedList = (events: EventModule[]) => {
   writeFileSync(outputPath, json);
 };
 
-const buildCostumeToLiveIndex = (events: EventModule[]) => {
-  const livesForCostumes = makeLivesForCostumes(events);
+const buildCostumeToLiveIndex = (events: EventModule[], today: NaiveDate) => {
+  const livesForCostumes = makeLivesForCostumes(events, today);
 
   livesForCostumes.forEach((livesForCostume) => {
     const slug = livesForCostume.costumeSlug;
@@ -57,8 +58,8 @@ const buildCostumeToLiveIndex = (events: EventModule[]) => {
   });
 };
 
-const buildSetlistEventIndex = (events: EventModule[]) => {
-  const setlistEvents = buildSetlistEvents(events, NaiveDate.todayInJapan());
+const buildSetlistEventIndex = (events: EventModule[], today: NaiveDate) => {
+  const setlistEvents = buildSetlistEvents(events, today);
 
   const outputPath = "./public/data/setlists/lives.json";
   const json = JSON.stringify(setlistEvents);
@@ -66,11 +67,10 @@ const buildSetlistEventIndex = (events: EventModule[]) => {
   writeFileSync(outputPath, json);
 };
 
-const buildLiveStats = (events: EventModule[]) => {
-  const aggregatedOn = NaiveDate.todayInJapan().toString();
+const buildLiveStats = (events: EventModule[], today: NaiveDate) => {
   const stats = buildLiveStatsData(
     events.map((event) => event.meta),
-    aggregatedOn,
+    today.toString(),
   );
   const outputPath = "./public/data/stats/lives.json";
   mkdirSync(dirname(outputPath), { recursive: true });

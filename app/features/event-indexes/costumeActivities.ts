@@ -1,10 +1,15 @@
+import { AllCostumes } from "~/features/costumes/costumes.ts";
+import type { LivesForCostume } from "~/features/stats/costumes/lives.ts";
+import type { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Act } from "../events/act.ts";
 import { EventModule } from "../events/eventModule.ts";
 import { EventType, LiveType } from "../events/EventType.ts";
-import { AllCostumes } from "./costumes.ts";
-import { LivesForCostume } from "./types.ts";
+import { getPerformedLiveActs } from "../events/performedActs.ts";
 
-export const makeLivesForCostumes = (events: EventModule[]): LivesForCostume[] => {
+export const makeLivesForCostumes = (
+  events: EventModule[],
+  today: NaiveDate,
+): LivesForCostume[] => {
   // Key は costume name
   const result: Record<string, LivesForCostume> = {};
   AllCostumes.forEach((costume) => {
@@ -17,12 +22,11 @@ export const makeLivesForCostumes = (events: EventModule[]): LivesForCostume[] =
     };
   });
 
+  const date = today.toString();
   events.forEach((event) => {
-    const { meta } = event;
-
     const costumeToActsMap: Record<string, { act: Act }[]> = {};
 
-    meta.acts.forEach((act) => {
+    getPerformedLiveActs(event.meta, date).forEach((act) => {
       act.setlist
         .filter((p) => p.kind == "costume")
         .forEach((segment) => {

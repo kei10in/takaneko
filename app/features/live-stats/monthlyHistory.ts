@@ -1,7 +1,11 @@
 import { DebutDate } from "~/constants.ts";
+import type {
+  LiveCounts,
+  LiveStatsData,
+  MonthlyLiveCounts,
+} from "~/features/stats/lives/liveStatsData.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { aggregateLiveCounts } from "./liveCounts.ts";
-import type { LiveCounts, LiveStatsData, MonthlyLiveCounts } from "./liveStatsData.ts";
 
 export type MonthlyHistoryData = Pick<
   LiveStatsData,
