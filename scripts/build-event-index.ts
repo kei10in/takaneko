@@ -5,6 +5,7 @@ import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.
 import { buildSetlistEvents } from "~/features/event-indexes/buildSetlistEvents.ts";
 import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
 import { buildLiveStatsData } from "~/features/event-indexes/liveStats.ts";
+import { buildPrefectureStatsData } from "~/features/event-indexes/prefectureStats.ts";
 import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
@@ -21,6 +22,7 @@ const main = async () => {
   buildCostumeToLiveIndex(events, today);
   buildSetlistEventIndex(events, today);
   buildLiveStats(events, today);
+  buildPrefectureStats(events, today);
 };
 
 const buildSongToLiveMap = (events: EventModule[], today: NaiveDate) => {
@@ -73,6 +75,16 @@ const buildLiveStats = (events: EventModule[], today: NaiveDate) => {
     today.toString(),
   );
   const outputPath = "./public/data/stats/lives.json";
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, JSON.stringify(stats));
+};
+
+const buildPrefectureStats = (events: EventModule[], today: NaiveDate) => {
+  const stats = buildPrefectureStatsData(
+    events.map((event) => event.meta),
+    today.toString(),
+  );
+  const outputPath = "./public/data/stats/prefectures.json";
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, JSON.stringify(stats));
 };
