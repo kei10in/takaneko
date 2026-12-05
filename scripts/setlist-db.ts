@@ -1,10 +1,7 @@
 import * as csv from "@fast-csv/format";
 import fs, { writeFileSync } from "node:fs";
 import { register } from "node:module";
-import {
-  buildSetlistRecords,
-  type SetlistRecord,
-} from "~/features/setlists/buildSetlistRecords.ts";
+import { buildSetlistRecords, type SetlistRecord } from "~/features/datasets/setlistRecords.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
 

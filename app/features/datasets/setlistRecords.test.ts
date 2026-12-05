@@ -4,7 +4,7 @@ import type { EventMeta } from "~/features/events/eventMeta.ts";
 import type { EventModule } from "~/features/events/eventModule.ts";
 import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
-import { buildSetlistRecords } from "./buildSetlistRecords.ts";
+import { buildSetlistRecords } from "./setlistRecords.ts";
 
 const today = new NaiveDate(2026, 2, 1);
 const song = "ファンサ";
