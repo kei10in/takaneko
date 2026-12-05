@@ -3,7 +3,8 @@ import { createMemoryRouter, RouterProvider, useLoaderData } from "react-router"
 import { SWRConfig } from "swr";
 import { afterEach, assert, describe, expect, it } from "vitest";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
-import { LivesForSong, SongMetaDescriptor } from "~/features/songs/types.ts";
+import { SongMetaDescriptor } from "~/features/songs/types.ts";
+import { LivesForSong } from "~/features/stats/songs/lives.ts";
 import Overview from "../_site.songs.$songSlug._index/route.tsx";
 import Lives from "../_site.songs.$songSlug.lives._index/route.tsx";
 import Stats from "../_site.songs.$songSlug.stats._index/route.tsx";

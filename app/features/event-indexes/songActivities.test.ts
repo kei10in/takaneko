@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { EventModule } from "~/features/events/eventModule.ts";
 import { parseSetlist } from "~/features/events/setlist.ts";
 import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
+import { LivesForSong } from "~/features/stats/songs/lives.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "../../../scripts/lib/events.ts";
 import { makeLivesForSongMap } from "./songActivities.ts";
-import { LivesForSong } from "./types.ts";
 
 const snapshotFor = (name: string) => `./__snapshots__/songActivities.test.ts-${name}.snap`;
 const today = new NaiveDate(2026, 11, 1);

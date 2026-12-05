@@ -1,5 +1,5 @@
 import useSWR from "swr";
-import { LivesForSong } from "./types.ts";
+import { LivesForSong } from "~/features/stats/songs/lives.ts";
 
 export const useSongLives = (songSlug: string) => {
   return useSWR(`songs/${songSlug}/lives.json`, async () => {

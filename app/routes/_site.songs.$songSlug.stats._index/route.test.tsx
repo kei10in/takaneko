@@ -3,7 +3,7 @@ import { MemoryRouter, Outlet, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LiveType } from "~/features/events/EventType.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
-import { LivesForSong, SimpleSongActivity } from "~/features/songs/types.ts";
+import { LivesForSong, SimpleSongActivity } from "~/features/stats/songs/lives.ts";
 import { SongOutletContext } from "~/routes/_site.songs.$songSlug/useSongOutletContext.ts";
 import Component from "./route.tsx";
 

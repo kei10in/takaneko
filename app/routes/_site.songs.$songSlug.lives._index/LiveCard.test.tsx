@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { LiveType } from "~/features/events/EventType.ts";
-import { SimpleSongActivity } from "~/features/songs/types.ts";
+import { SimpleSongActivity } from "~/features/stats/songs/lives.ts";
 import { LiveCard } from "./LiveCard.tsx";
 
 afterEach(cleanup);

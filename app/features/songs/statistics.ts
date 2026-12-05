@@ -4,8 +4,8 @@ import {
   liveCategories,
   type LiveCategory,
 } from "~/features/events/LiveCategory.ts";
+import { LivesForSong, SimpleSongActivity } from "~/features/stats/songs/lives.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
-import { LivesForSong, SimpleSongActivity } from "./types.ts";
 
 export interface PerformanceDay {
   date: string;

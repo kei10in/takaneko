@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LiveType } from "~/features/events/EventType.ts";
+import { LivesForSong, SimpleSongActivity } from "~/features/stats/songs/lives.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import {
   calculateSongStatistics,
@@ -8,7 +9,6 @@ import {
   monthlyPerformanceCounts,
   yearlyPerformanceCounts,
 } from "./statistics.ts";
-import { LivesForSong, SimpleSongActivity } from "./types.ts";
 
 const activity = (date: string, slug: string, count = 1): SimpleSongActivity => ({
   event: { slug, title: slug, date, liveType: "SOLO" },

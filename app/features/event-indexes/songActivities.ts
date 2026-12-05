@@ -1,10 +1,11 @@
+import { ALL_SONGS } from "~/features/songs/songs.ts";
+import type { SongMetaDescriptor } from "~/features/songs/types.ts";
+import type { LivesForSong, SimpleSongActivity } from "~/features/stats/songs/lives.ts";
 import type { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Act } from "../events/act.ts";
 import { EventModule } from "../events/eventModule.ts";
 import { getPerformedLiveActs } from "../events/performedActs.ts";
 import { SongSegment } from "../events/setlist.ts";
-import { ALL_SONGS } from "./songs.ts";
-import { LivesForSong, SimpleSongActivity, SongMetaDescriptor } from "./types.ts";
 
 export interface SongActivitySummary {
   name: string;

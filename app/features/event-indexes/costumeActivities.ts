@@ -1,10 +1,10 @@
+import { AllCostumes } from "~/features/costumes/costumes.ts";
+import type { LivesForCostume } from "~/features/stats/costumes/lives.ts";
 import type { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Act } from "../events/act.ts";
 import { EventModule } from "../events/eventModule.ts";
 import { EventType, LiveType } from "../events/EventType.ts";
 import { getPerformedLiveActs } from "../events/performedActs.ts";
-import { AllCostumes } from "./costumes.ts";
-import { LivesForCostume } from "./types.ts";
 
 export const makeLivesForCostumes = (
   events: EventModule[],

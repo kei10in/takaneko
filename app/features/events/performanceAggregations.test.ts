@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { makeLivesForCostumes } from "~/features/costumes/costumeActivities.ts";
+import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
+import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
 import { buildSetlistEvents } from "~/features/setlists/buildSetlistEvents.ts";
-import { buildLivesForSongs } from "~/features/songs/buildLivesForSongs.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { makeSongPerformedList } from "~/features/stats/performanceCount.ts";
 import { aggregatePrefectureStats } from "~/features/stats/pref.ts";
