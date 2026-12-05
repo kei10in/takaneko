@@ -3,11 +3,11 @@ import { register } from "node:module";
 import { dirname } from "node:path";
 import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
 import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
+import { buildLiveStatsData } from "~/features/event-indexes/liveStats.ts";
+import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
-import { buildLiveStatsData } from "~/features/live-stats/liveStats.ts";
 import { buildSetlistEvents } from "~/features/setlists/buildSetlistEvents.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
-import { makeSongPerformedList } from "~/features/stats/performanceCount.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
 

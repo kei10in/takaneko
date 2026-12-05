@@ -1,6 +1,6 @@
 import { Statistic } from "~/components/Statistic.tsx";
 import { liveCategories } from "~/features/events/LiveCategory.ts";
-import type { LiveStatsSummary as SummaryData } from "~/features/live-stats/liveStatsSummary.ts";
+import type { LiveStatsSummary as SummaryData } from "~/features/stats/lives/liveStatsData.ts";
 
 export const LiveStatsSummary = ({
   summary,

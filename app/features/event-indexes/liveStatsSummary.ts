@@ -1,7 +1,5 @@
-import { aggregateLiveCounts } from "./liveCounts.ts";
-import type { LiveStatsData, MonthlyLiveCounts } from "./liveStatsData.ts";
-
-export type LiveStatsSummary = LiveStatsData["summary"];
+import { aggregateLiveCounts } from "~/features/live-stats/liveCounts.ts";
+import type { LiveStatsSummary, MonthlyLiveCounts } from "~/features/stats/lives/liveStatsData.ts";
 
 export const buildLiveStatsSummary = (
   monthlyEvents: MonthlyLiveCounts[],

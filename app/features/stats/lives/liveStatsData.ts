@@ -37,3 +37,4 @@ export const LiveStatsData = z.object({
 });
 
 export type LiveStatsData = z.infer<typeof LiveStatsData>;
+export type LiveStatsSummary = LiveStatsData["summary"];

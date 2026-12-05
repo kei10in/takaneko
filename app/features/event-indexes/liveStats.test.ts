@@ -6,11 +6,11 @@ import {
   type EventMeta,
   type EventMetaDescriptor,
 } from "~/features/events/eventMeta.ts";
-import { buildEventHistory } from "./eventHistory.ts";
+import { buildEventHistory } from "~/features/live-stats/eventHistory.ts";
+import { buildMonthlyHistory } from "~/features/live-stats/monthlyHistory.ts";
+import { buildStageHistory } from "~/features/live-stats/stageHistory.ts";
+import { LiveStatsData } from "~/features/stats/lives/liveStatsData.ts";
 import { buildLiveStatsData } from "./liveStats.ts";
-import { LiveStatsData } from "./liveStatsData.ts";
-import { buildMonthlyHistory } from "./monthlyHistory.ts";
-import { buildStageHistory } from "./stageHistory.ts";
 
 const event = (overrides: Partial<EventMetaDescriptor> = {}) => {
   const meta = validateEventMeta({

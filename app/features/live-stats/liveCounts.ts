@@ -1,5 +1,5 @@
 import { LiveCategoryEnum } from "~/features/events/LiveCategory.ts";
-import type { LiveCounts } from "./liveStatsData.ts";
+import type { LiveCounts } from "~/features/stats/lives/liveStatsData.ts";
 
 export const emptyLiveCounts = (): LiveCounts => ({
   total: 0,

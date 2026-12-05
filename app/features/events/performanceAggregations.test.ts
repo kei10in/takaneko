@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
 import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
+import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { buildSetlistEvents } from "~/features/setlists/buildSetlistEvents.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
-import { makeSongPerformedList } from "~/features/stats/performanceCount.ts";
 import { aggregatePrefectureStats } from "~/features/stats/pref.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import type { ActDescription } from "./act.ts";

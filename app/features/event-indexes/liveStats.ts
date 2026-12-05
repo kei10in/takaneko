@@ -2,9 +2,9 @@ import { DebutDate } from "~/constants.ts";
 import type { EventMeta } from "~/features/events/eventMeta.ts";
 import { getLiveCategory, type LiveCategory } from "~/features/events/LiveCategory.ts";
 import { getPerformedLiveActs } from "~/features/events/performedActs.ts";
+import { emptyLiveCounts } from "~/features/live-stats/liveCounts.ts";
+import type { LiveCounts, LiveStatsData } from "~/features/stats/lives/liveStatsData.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
-import { emptyLiveCounts } from "./liveCounts.ts";
-import type { LiveCounts, LiveStatsData } from "./liveStatsData.ts";
 import { buildLiveStatsSummary } from "./liveStatsSummary.ts";
 
 interface PerformedLiveEvent {

@@ -1,7 +1,7 @@
 import { DebutDate } from "~/constants.ts";
+import type { LiveCounts, LiveStatsData } from "~/features/stats/lives/liveStatsData.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { aggregateLiveCounts } from "./liveCounts.ts";
-import type { LiveCounts, LiveStatsData } from "./liveStatsData.ts";
 
 export interface StageHistoryPeriod {
   label: string;

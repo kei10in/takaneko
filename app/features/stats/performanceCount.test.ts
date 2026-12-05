@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "../events/events.ts";
 import { ALL_SONGS } from "../songs/songs.ts";
-import { calculatePerformanceCount, makeSongPerformedList } from "./performanceCount.ts";
+import { calculatePerformanceCount } from "./performanceCount.ts";
 
 const snapshotFor = (name: string) => `./__snapshots__/performanceCount.test.ts-${name}.snap`;
 
