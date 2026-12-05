@@ -17,6 +17,7 @@ describe("makeSongPerformedList", () => {
             makeAct(["Song A", "[Cover: Original Artist]Song A"]),
             { ...makeAct(["Song A"]), status: "CANCELED" },
             { ...makeAct(["Song A"]), types: ["MUSIC SESSION"] },
+            { ...makeAct(["Song A"]), types: ["COLLABORATION LIVE"] },
           ],
         }),
         sourceEvent({

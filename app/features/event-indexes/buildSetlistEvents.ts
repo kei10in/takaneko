@@ -1,6 +1,6 @@
-import { Act } from "~/features/events/act.ts";
+import { ActType, type Act } from "~/features/events/act.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
-import { getPerformedLiveActs, wasEventHeldBefore } from "~/features/events/performedActs.ts";
+import { wasEventHeldBefore } from "~/features/events/performedActs.ts";
 import type { SetlistAct, SetlistEvent } from "~/features/setlists/searchData.ts";
 import { normalizeSearchText } from "~/features/setlists/searchText.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
@@ -11,17 +11,21 @@ export const buildSetlistEvents = (events: EventModule[], today: NaiveDate): Set
     .flatMap((event): SetlistEvent[] => {
       const { meta } = event;
 
-      if (meta.liveType == undefined) {
+      if (meta.liveType == undefined || !wasEventHeldBefore(meta, date)) {
         return [];
       }
 
-      const liveActs = getPerformedLiveActs(meta, date);
-      const missingActs = meta.acts.length === 0 && wasEventHeldBefore(meta, date);
-      if (liveActs.length === 0 && !missingActs) {
+      const liveActs = meta.acts.filter(
+        (act) =>
+          act.status == undefined &&
+          (act.types.includes(ActType.LIVE) || act.types.includes(ActType["COLLABORATION LIVE"])),
+      );
+      const hasRegisteredActs = meta.acts.length > 0;
+      if (hasRegisteredActs && liveActs.length === 0) {
         return [];
       }
 
-      const acts = missingActs ? [emptySetlistAct()] : liveActs.map(makeSetlistAct);
+      const acts = hasRegisteredActs ? liveActs.map(makeSetlistAct) : [emptySetlistAct()];
       const title = meta.title || meta.summary;
       const eventSearchText = normalizeSearchText(
         withSearchVariants([

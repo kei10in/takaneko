@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EventStatus } from "~/features/events/eventMeta.ts";
+import { filterSetlistEvents } from "~/features/setlists/filterSetlistEvents.ts";
+import { defaultSetlistSearchFilters } from "~/features/setlists/searchFilters.ts";
 import { makeAct, sourceEvent } from "~/features/setlists/testFixtures.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { buildSetlistEvents } from "./buildSetlistEvents.ts";
@@ -111,6 +113,67 @@ describe("buildSetlistEvents", () => {
           { title: "2 部 ミニライブ", songCount: 2 },
         ],
       },
+    ]);
+  });
+
+  it("includes performed live and collaboration acts in setlist search and stage counts", () => {
+    const events = buildSetlistEvents(
+      [
+        sourceEvent({
+          slug: "2026-01-01_mixed",
+          date: "2026-01-01",
+          liveType: "FESTIVAL",
+          acts: [
+            makeAct(["Live Song"]),
+            { ...makeAct(["Collaboration Song"]), types: ["COLLABORATION LIVE"] },
+            {
+              ...makeAct(["Canceled Song"]),
+              types: ["COLLABORATION LIVE"],
+              status: "CANCELED",
+            },
+          ],
+        }),
+        sourceEvent({
+          slug: "2026-01-02_collaboration_only",
+          date: "2026-01-02",
+          liveType: "FESTIVAL",
+          acts: [{ ...makeAct(["Collaboration Song"]), types: ["COLLABORATION LIVE"] }],
+        }),
+        sourceEvent({
+          slug: "2026-01-03_both_types",
+          date: "2026-01-03",
+          liveType: "FESTIVAL",
+          acts: [{ ...makeAct(["Collaboration Song"]), types: ["LIVE", "COLLABORATION LIVE"] }],
+        }),
+      ],
+      today,
+    );
+
+    expect(events).toMatchObject([
+      {
+        slug: "2026-01-03_both_types",
+        actCount: 1,
+        acts: [{ songTitles: ["Collaboration Song"] }],
+      },
+      {
+        slug: "2026-01-02_collaboration_only",
+        actCount: 1,
+        acts: [{ songTitles: ["Collaboration Song"] }],
+      },
+      {
+        slug: "2026-01-01_mixed",
+        actCount: 2,
+        acts: [{ songTitles: ["Live Song"] }, { songTitles: ["Collaboration Song"] }],
+      },
+    ]);
+    const filters = defaultSetlistSearchFilters();
+    expect(filterSetlistEvents(events, { ...filters, q: "Live Song" })).toMatchObject([
+      { event: { slug: "2026-01-01_mixed" }, matchedActIndexes: [0] },
+    ]);
+    expect(filterSetlistEvents(events, { ...filters, q: "Collaboration Song" })).toMatchObject([
+      { event: { slug: "2026-01-03_both_types" }, matchedActIndexes: [0] },
+      { event: { slug: "2026-01-02_collaboration_only" }, matchedActIndexes: [0] },
+      { event: { slug: "2026-01-01_mixed" }, matchedActIndexes: [1] },
     ]);
   });
 
