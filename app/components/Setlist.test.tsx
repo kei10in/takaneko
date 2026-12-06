@@ -7,6 +7,18 @@ import { Setlist } from "./Setlist.tsx";
 afterEach(cleanup);
 
 describe("Setlist", () => {
+  it("曲行に指定されたメンバーを既存の順番で表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist setlist={parseSetlist(["Song A: 葉月紗蘭、東山恵里沙", "Song B"])} links={[]} />
+      </MemoryRouter>,
+    );
+
+    const [withMembers, withoutMembers] = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(within(withMembers).getByText("🤍🧡")).toBeTruthy();
+    expect(within(withoutMembers).queryByText("🤍🧡")).toBeNull();
+  });
+
   it("セクションを曲番のない見出しとして表示し、後続の曲番をリセットして曲数を維持する", () => {
     render(
       <MemoryRouter>

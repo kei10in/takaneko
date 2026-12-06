@@ -134,7 +134,7 @@ describe("parseSetlist", () => {
         isFirstPerformance: true,
         isCover: true,
         originalArtist: "Original Artist",
-        members: ["葉月紗蘭", "東山恵里沙"],
+        performers: { kind: "takaneko", members: ["葉月紗蘭", "東山恵里沙"] },
       },
     ]);
   });
@@ -173,7 +173,7 @@ describe("parseSetlist", () => {
         isCameraCaptureAllowed: true,
         isCover: true,
         originalArtist: "Original Artist",
-        members: ["葉月紗蘭"],
+        performers: { kind: "takaneko", members: ["葉月紗蘭"] },
       },
       { kind: "song", section: "main", index: 3, songTitle: "Song D [撮影可能]" },
     ]);
@@ -218,6 +218,26 @@ describe("Segment", () => {
       index: 0,
       songTitle: "Song A",
       isCameraCaptureAllowed: true,
+    };
+
+    expect(Segment.parse(song)).toEqual(song);
+  });
+
+  it("曲の出演者一覧にグループ、個人、たかねこメンバーを記録できる", () => {
+    const song = {
+      kind: "song",
+      section: "main",
+      index: 0,
+      songTitle: "Song A",
+      performers: {
+        kind: "lineup",
+        performers: [
+          { kind: "group", name: "TEAM SHACHI" },
+          { kind: "person", name: "Hanon", group: "ハコニワリリィ" },
+          { kind: "person", name: "Kotoha" },
+          { kind: "takaneko", name: "葉月紗蘭" },
+        ],
+      },
     };
 
     expect(Segment.parse(song)).toEqual(song);

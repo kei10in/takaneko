@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EventStatus } from "~/features/events/eventMeta.ts";
 import { filterSetlistEvents } from "~/features/setlists/filterSetlistEvents.ts";
+import { SetlistEvents } from "~/features/setlists/searchData.ts";
 import { defaultSetlistSearchFilters } from "~/features/setlists/searchFilters.ts";
 import { makeAct, sourceEvent } from "~/features/setlists/testFixtures.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
@@ -9,6 +10,31 @@ import { buildSetlistEvents } from "./buildSetlistEvents.ts";
 const today = new NaiveDate(2026, 1, 10);
 
 describe("buildSetlistEvents", () => {
+  it("検索用のセットリストに曲ごとの出演メンバーを保持する", () => {
+    const events = buildSetlistEvents(
+      [
+        sourceEvent({
+          slug: "2026-01-01_live",
+          date: "2026-01-01",
+          liveType: "SOLO",
+          acts: [makeAct(["Song A: 葉月紗蘭、東山恵里沙", "Song B"])],
+        }),
+      ],
+      today,
+    );
+
+    const [event] = SetlistEvents.parse(JSON.parse(JSON.stringify(events)));
+    expect(event.acts[0].setlist).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "Song A",
+        performers: { kind: "takaneko", members: ["葉月紗蘭", "東山恵里沙"] },
+      },
+      { kind: "song", songTitle: "Song B" },
+    ]);
+    expect(event.acts[0].setlist[1]).not.toHaveProperty("performers");
+  });
+
   it("keeps past live events and excludes future and non-live events", () => {
     const events = buildSetlistEvents(
       [

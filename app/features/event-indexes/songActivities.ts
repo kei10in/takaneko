@@ -5,7 +5,7 @@ import type { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Act } from "../events/act.ts";
 import { EventModule } from "../events/eventModule.ts";
 import { getPerformedLiveActs } from "../events/performedActs.ts";
-import { SongSegment } from "../events/setlist.ts";
+import { getTakanekoMembers, SongSegment } from "../events/setlist.ts";
 
 export interface SongActivitySummary {
   name: string;
@@ -80,7 +80,7 @@ export const makeLivesForSongMap = (events: EventModule[], today: NaiveDate): Li
           section: segment.section,
           costumeNames: segment.costumeNames,
           index: segment.index,
-          members: segment.members,
+          members: getTakanekoMembers(segment),
         })),
       };
     });

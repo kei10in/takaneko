@@ -1,6 +1,17 @@
 import { z } from "zod/v4";
 import { parseMemberName } from "../profile/parseMemberName.ts";
-import { MemberIdEnum } from "../profile/types.ts";
+import { type MemberId, MemberIdEnum } from "../profile/types.ts";
+
+const Performer = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("group"), name: z.string() }),
+  z.object({ kind: z.literal("person"), name: z.string(), group: z.string().optional() }),
+  z.object({ kind: z.literal("takaneko"), name: MemberIdEnum }),
+]);
+
+const SongPerformers = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("takaneko"), members: z.array(MemberIdEnum).optional() }),
+  z.object({ kind: z.literal("lineup"), performers: z.array(Performer) }),
+]);
 
 export const Segment = z.discriminatedUnion("kind", [
   z.object({
@@ -21,7 +32,7 @@ export const Segment = z.discriminatedUnion("kind", [
     section: z.enum(["main", "encore"]),
     songTitle: z.string(),
     costumeNames: z.array(z.string()).optional(),
-    members: z.array(MemberIdEnum).optional(),
+    performers: SongPerformers.optional(),
     isFirstPerformance: z.boolean().optional(),
     isCameraCaptureAllowed: z.boolean().optional(),
     isCover: z.boolean().optional(),
@@ -52,6 +63,16 @@ export const Segment = z.discriminatedUnion("kind", [
 
 export type Segment = z.infer<typeof Segment>;
 export type SongSegment = Extract<Segment, { kind: "song" }>;
+
+export const getTakanekoMembers = (song: SongSegment): MemberId[] | undefined => {
+  const { performers } = song;
+  if (performers?.kind == "lineup") {
+    return performers.performers
+      .filter((performer) => performer.kind == "takaneko")
+      .map((performer) => performer.name);
+  }
+  return performers?.members;
+};
 
 export const hasCameraCaptureAllowedSong = (setlist: Segment[]): boolean =>
   setlist.some((segment) => segment.kind == "song" && segment.isCameraCaptureAllowed);
@@ -195,7 +216,7 @@ const parseSongSegment = (
       costumeNames: state.costumeNames,
       index: state.index,
       songTitle: title.trim(),
-      members,
+      performers: members == undefined ? undefined : { kind: "takaneko", members },
       isFirstPerformance: tags.includes("初披露") ? true : undefined,
       isCameraCaptureAllowed: tags.includes("撮影可能"),
       isCover: coverTags.length > 0 ? true : undefined,

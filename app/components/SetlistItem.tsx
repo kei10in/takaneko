@@ -14,7 +14,7 @@ import {
   CoverBadge,
   FirstPerformanceBadge,
 } from "~/components/IconChip.tsx";
-import { Segment } from "~/features/events/setlist.ts";
+import { getTakanekoMembers, Segment } from "~/features/events/setlist.ts";
 import { memberNameToEmoji } from "~/features/profile/memberNameToEmoji.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { ThumbnailImage } from "./thumbnail-image/ThumbnailImage.tsx";
@@ -63,7 +63,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
 
   const n = `${part.index + 1}`;
   const name = part.songTitle;
-  const members = part.members?.map((m) => memberNameToEmoji(m)).join("") ?? "";
+  const members = getTakanekoMembers(part)?.map(memberNameToEmoji).join("") ?? "";
   const costume = part.costumeNames?.join("、") || "衣装不明";
   const track = ALL_SONGS.find((song) => song.name === name);
   const slug = track?.slug;
