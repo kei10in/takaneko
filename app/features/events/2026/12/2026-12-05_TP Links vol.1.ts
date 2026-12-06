@@ -21,6 +21,14 @@ export const meta: EventMetaDescriptor = {
       ref: "https://x.com/takanenofficial/status/2128445062061428747",
       tags: ["timetable"],
     },
+    {
+      path: "/takaneko/goods/2026/2026-11-05_ミニフォトカード「A World in Our Colors」.jpg",
+      ref: "https://x.com/takanenofficial/status/2128869434140061743",
+    },
+    {
+      path: "/events/2026/2026-12-05_TP Links vol.1_本日のおチェキ.jpg",
+      ref: "https://x.com/takanekomanager/status/2129159086319268190",
+    },
   ],
   link: {
     text: "",
@@ -30,14 +38,16 @@ export const meta: EventMetaDescriptor = {
   streamings: undefined,
   goods: {
     time: ["19:20"],
-    lineup: undefined,
-    url: "https://x.com/takanenofficial/status/2128445062061428747",
+    lineup: ["ミニフォトカード「A World in Our Colors」 / チェキ"],
+    url: "https://x.com/takanenofficial/status/2128869434140061743",
   },
   acts: [
     {
       types: ["LIVE"],
       start: "14:20",
       end: "14:30",
+      setlist: ["衣装: A World in Our Colors 衣装", "革命の女王", "我武者羅"],
+      links: ["https://x.com/takanenofficial/status/2129089765853323566"],
     },
     {
       title: "トークタイム①",
@@ -49,6 +59,16 @@ export const meta: EventMetaDescriptor = {
       types: ["LIVE"],
       start: "18:30",
       end: "19:00",
+      setlist: [
+        "衣装: A World in Our Colors 衣装",
+        "初恋のひと。",
+        "初恋のこたえ。",
+        "アイドル衣装",
+        "決戦スピリット",
+        "ファンサ",
+        "美しく生きろ",
+      ],
+      links: ["https://x.com/takanenofficial/status/2129180233169551434"],
     },
     {
       title: "フィナーレ",
@@ -57,12 +77,16 @@ export const meta: EventMetaDescriptor = {
       end: "19:10",
     },
   ],
-  updatedAt: "2026-12-03",
+  updatedAt: "2026-12-06",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [本日のおチェキ](https://x.com/takanekomanager/status/2129159086319268190)
+  - [2 ステージ目 出演報告 - 公式 X](https://x.com/takanenofficial/status/2129180233169551434)
+  - [1 ステージ目 出演報告 - 公式 X](https://x.com/takanenofficial/status/2129089765853323566)
+  - [#あしたのたかねこ](https://x.com/takanenofficial/status/2128869434140061743)
   - [タイムテーブル - 公式 X](https://x.com/takanenofficial/status/2128445062061428747)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2122298645781315975)
 `;
