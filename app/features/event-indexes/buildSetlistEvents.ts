@@ -1,6 +1,7 @@
 import { ActType, type Act } from "~/features/events/act.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
 import { wasEventHeldBefore } from "~/features/events/performedActs.ts";
+import type { SongSegment } from "~/features/events/setlist.ts";
 import type { SetlistAct, SetlistEvent } from "~/features/setlists/searchData.ts";
 import { normalizeSearchText } from "~/features/setlists/searchText.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
@@ -62,6 +63,11 @@ const makeSetlistAct = (act: Act): SetlistAct => {
   const songTitles = act.setlist.flatMap((segment) =>
     segment.kind == "song" ? [segment.songTitle] : [],
   );
+  const performerTerms = new Set(
+    act.setlist.flatMap((segment) =>
+      segment.kind == "song" ? getPerformerSearchTerms(segment.performers) : [],
+    ),
+  );
   const costumeNames = [
     ...new Set(
       act.setlist.flatMap((segment) => {
@@ -83,6 +89,7 @@ const makeSetlistAct = (act: Act): SetlistAct => {
     act.title,
     act.start,
     ...songTitles,
+    ...performerTerms,
     ...costumeNames,
     ...act.links.flatMap((link) => [link.text, link.url]),
   ]);
@@ -98,6 +105,22 @@ const makeSetlistAct = (act: Act): SetlistAct => {
     hasFirstPerformance: hasFirstPerformance ? true : undefined,
     searchText: normalizeSearchText(searchableItems.filter(isNonEmptyString).join(" ")),
   };
+};
+
+const getPerformerSearchTerms = (performers: SongSegment["performers"]): string[] => {
+  if (performers?.kind !== "lineup") {
+    return performers?.members ?? [];
+  }
+
+  return performers.performers.flatMap((performer) => {
+    if (performer.kind === "group" && performer.name === "高嶺のなでしこ") {
+      return [];
+    }
+    if (performer.kind === "person" && performer.group && performer.group !== "高嶺のなでしこ") {
+      return [performer.name, performer.group];
+    }
+    return [performer.name];
+  });
 };
 
 const emptySetlistAct = (): SetlistAct => {

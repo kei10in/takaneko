@@ -35,6 +35,77 @@ describe("buildSetlistEvents", () => {
     expect(event.acts[0].setlist[1]).not.toHaveProperty("performers");
   });
 
+  it("曲の出演者名と所属を、その曲がある枠の検索に使う", () => {
+    const events = buildSetlistEvents(
+      [
+        sourceEvent({
+          slug: "mixed",
+          date: "2026-01-02",
+          summary: "合同公演",
+          liveType: "FESTIVAL",
+          acts: [
+            makeAct(["通常曲 (鈴木花)", "ユニット曲: 東山恵里沙"]),
+            {
+              ...makeAct([]),
+              setlist: [
+                {
+                  kind: "song",
+                  index: 0,
+                  section: "main",
+                  songTitle: "共演曲",
+                  performers: {
+                    kind: "lineup",
+                    performers: [
+                      { kind: "group", name: "TEAM SHACHI" },
+                      { kind: "person", name: "Hanon", group: "ハコニワリリィ" },
+                      { kind: "person", name: "Kotoha" },
+                      { kind: "person", name: "城月菜央", group: "高嶺のなでしこ" },
+                      { kind: "takaneko", name: "葉月紗蘭" },
+                      { kind: "group", name: "高嶺のなでしこ" },
+                    ],
+                  },
+                },
+              ],
+            },
+            makeAct(["別枠曲"]),
+          ],
+        }),
+        sourceEvent({
+          slug: "event-name",
+          date: "2026-01-01",
+          summary: "高嶺のなでしこ定期公演",
+          liveType: "SOLO",
+          acts: [makeAct(["通常曲"])],
+        }),
+      ],
+      today,
+    );
+    const [mixed] = events;
+    expect(mixed.acts[1].searchText).toContain("hanon");
+    expect(mixed.acts[1].searchText).not.toContain("高嶺のなでしこ");
+
+    const search = (q: string) =>
+      filterSetlistEvents(events, { ...defaultSetlistSearchFilters(), q });
+    ["鈴木花", "東山恵里沙", "東山恵里沙 ユニット曲"].forEach((q) => {
+      expect(search(q)).toMatchObject([{ event: { slug: "mixed" }, matchedActIndexes: [0] }]);
+    });
+    [
+      "ｈａｎｏｎ",
+      "Kotoha",
+      "ハコニワリリィ",
+      "team shachi",
+      "TS",
+      "城月菜央",
+      "葉月紗蘭 共演曲",
+    ].forEach((q) => {
+      expect(search(q)).toMatchObject([{ event: { slug: "mixed" }, matchedActIndexes: [1] }]);
+    });
+    expect(search("葉月紗蘭 別枠曲")).toEqual([]);
+    expect(search("高嶺のなでしこ")).toMatchObject([
+      { event: { slug: "event-name" }, matchedActIndexes: [0] },
+    ]);
+  });
+
   it("keeps past live events and excludes future and non-live events", () => {
     const events = buildSetlistEvents(
       [
