@@ -64,6 +64,9 @@ export const Segment = z.discriminatedUnion("kind", [
 export type Segment = z.infer<typeof Segment>;
 export type SongSegment = Extract<Segment, { kind: "song" }>;
 
+export const isTakanekoSoloPerformance = (song: SongSegment): boolean =>
+  (song.performers?.kind ?? "takaneko") === "takaneko";
+
 export const getTakanekoMembers = (song: SongSegment): MemberId[] | undefined => {
   const { performers } = song;
   if (performers?.kind == "lineup") {

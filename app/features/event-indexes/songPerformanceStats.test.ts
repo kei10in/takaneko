@@ -4,7 +4,7 @@ import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { makeSongPerformedList } from "./songPerformanceStats.ts";
 
 describe("makeSongPerformedList", () => {
-  it("実施されたライブ枠でのカバー以外の披露日を1曲の披露ごとに記録する", () => {
+  it("実施されたライブ枠でのカバー以外の単独披露日を1曲の披露ごとに記録する", () => {
     const song = { slug: "song-a", name: "Song A", lyricsBy: "", composedBy: "", arrangedBy: "" };
     const result = makeSongPerformedList(
       [
@@ -14,7 +14,25 @@ describe("makeSongPerformedList", () => {
           liveType: "SOLO",
           acts: [
             makeAct(["Song A"]),
-            makeAct(["Song A", "[Cover: Original Artist]Song A"]),
+            makeAct(["Song A: 葉月紗蘭", "[Cover: Original Artist]Song A"]),
+            {
+              ...makeAct([]),
+              setlist: [
+                {
+                  kind: "song",
+                  index: 0,
+                  section: "main",
+                  songTitle: "Song A",
+                  performers: {
+                    kind: "lineup",
+                    performers: [
+                      { kind: "takaneko", name: "葉月紗蘭" },
+                      { kind: "group", name: "TEAM SHACHI" },
+                    ],
+                  },
+                },
+              ],
+            },
             { ...makeAct(["Song A"]), status: "CANCELED" },
             { ...makeAct(["Song A"]), types: ["MUSIC SESSION"] },
             { ...makeAct(["Song A"]), types: ["COLLABORATION LIVE"] },

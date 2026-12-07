@@ -1,5 +1,6 @@
 import { EventModule } from "~/features/events/eventModule.ts";
 import { getPerformedLiveActs } from "~/features/events/performedActs.ts";
+import { isTakanekoSoloPerformance } from "~/features/events/setlist.ts";
 import { SongMetaDescriptor } from "~/features/songs/types.ts";
 import { SongPerformanceStats, SongPerformed } from "~/features/stats/songs/performances.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
@@ -26,8 +27,8 @@ export const makeSongPerformedList = (
 
     getPerformedLiveActs(meta, todayDate).forEach((act) => {
       act.setlist
-        .filter((p) => p.kind == "song")
-        .filter((p) => !p.isCover)
+        .filter((segment) => segment.kind === "song")
+        .filter((song) => isTakanekoSoloPerformance(song) && !song.isCover)
         .forEach((segment) => {
           if (result[segment.songTitle] == undefined) {
             return;
