@@ -38,13 +38,10 @@ const collaboration: SongSegment = {
   index: 0,
   section: "main",
   songTitle: "ファンサ",
-  performers: {
-    kind: "lineup",
-    performers: [
-      { kind: "takaneko", name: "葉月紗蘭" },
-      { kind: "group", name: "TEAM SHACHI" },
-    ],
-  },
+  performers: [
+    { kind: "takaneko", member: "葉月紗蘭" },
+    { kind: "artist", name: "TEAM SHACHI" },
+  ],
   costumeNames: ["コラボ衣装"],
   isCameraCaptureAllowed: true,
 };
@@ -101,25 +98,27 @@ describe("buildLivesForSongs", () => {
         event("solo", "2026-01-01", [
           liveAct(["衣装: 単独衣装", "ファンサ", "[撮影可能]ファンサ: 葉月紗蘭"]),
         ]),
-        event("lineup", "2026-01-02", [
+        event("mixed", "2026-01-02", [
           liveAct([], {
             setlist: [
               collaboration,
               {
                 ...collaboration,
                 index: 1,
-                performers: {
-                  kind: "lineup",
-                  performers: [{ kind: "takaneko", name: "葉月紗蘭" }],
-                },
+                performers: [{ kind: "takaneko", member: "葉月紗蘭" }],
+                costumeNames: ["ユニット衣装"],
               },
               {
                 ...collaboration,
                 index: 2,
-                performers: {
-                  kind: "lineup",
-                  performers: [{ kind: "group", name: "TEAM SHACHI" }],
-                },
+                performers: [{ kind: "artist", name: "TEAM SHACHI" }],
+              },
+              {
+                ...collaboration,
+                index: 3,
+                performers: [{ kind: "takaneko" }],
+                costumeNames: ["単独衣装"],
+                isCameraCaptureAllowed: false,
               },
             ],
           }),
@@ -129,10 +128,22 @@ describe("buildLivesForSongs", () => {
     );
 
     expect(songs.find(({ name }) => name === "ファンサ")).toMatchObject({
-      count: 2,
-      cameraCaptureAllowedCount: 1,
-      costumeStats: [{ costumeName: "単独衣装", count: 2 }],
-      lives: [{ event: { slug: "solo" }, segments: [{ index: 0 }, { members: ["葉月紗蘭"] }] }],
+      count: 4,
+      cameraCaptureAllowedCount: 2,
+      costumeStats: [
+        { costumeName: "単独衣装", count: 3 },
+        { costumeName: "ユニット衣装", count: 1 },
+      ],
+      lives: [
+        { event: { slug: "solo" }, segments: [{ index: 0 }, { members: ["葉月紗蘭"] }] },
+        {
+          event: { slug: "mixed" },
+          segments: [
+            { index: 1, members: ["葉月紗蘭"] },
+            { index: 3, members: undefined },
+          ],
+        },
+      ],
     });
   });
 

@@ -108,19 +108,20 @@ const makeSetlistAct = (act: Act): SetlistAct => {
 };
 
 const getPerformerSearchTerms = (performers: SongSegment["performers"]): string[] => {
-  if (performers?.kind !== "lineup") {
-    return performers?.members ?? [];
-  }
-
-  return performers.performers.flatMap((performer) => {
-    if (performer.kind === "group" && performer.name === "高嶺のなでしこ") {
-      return [];
-    }
-    if (performer.kind === "person" && performer.group && performer.group !== "高嶺のなでしこ") {
-      return [performer.name, performer.group];
-    }
-    return [performer.name];
-  });
+  return (
+    performers?.flatMap((performer) => {
+      if (performer.kind === "takaneko") {
+        return performer.member == undefined ? [] : [performer.member];
+      }
+      if (performer.kind === "artist" && performer.name === "高嶺のなでしこ") {
+        return [];
+      }
+      if (performer.kind === "member" && performer.group !== "高嶺のなでしこ") {
+        return [performer.name, performer.group];
+      }
+      return [performer.name];
+    }) ?? []
+  );
 };
 
 const emptySetlistAct = (): SetlistAct => {

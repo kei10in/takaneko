@@ -134,8 +134,18 @@ describe("parseSetlist", () => {
         isFirstPerformance: true,
         isCover: true,
         originalArtist: "Original Artist",
-        performers: { kind: "takaneko", members: ["葉月紗蘭", "東山恵里沙"] },
+        performers: [
+          { kind: "takaneko", member: "葉月紗蘭" },
+          { kind: "takaneko", member: "東山恵里沙" },
+        ],
       },
+    ]);
+  });
+
+  it("有効なメンバー名がなければ出演者指定を省略する", () => {
+    expect(parseSetlist(["Song A: 不明、", "Song B"])).toMatchObject([
+      { kind: "song", songTitle: "Song A", performers: undefined },
+      { kind: "song", songTitle: "Song B", performers: undefined },
     ]);
   });
 
@@ -173,7 +183,7 @@ describe("parseSetlist", () => {
         isCameraCaptureAllowed: true,
         isCover: true,
         originalArtist: "Original Artist",
-        performers: { kind: "takaneko", members: ["葉月紗蘭"] },
+        performers: [{ kind: "takaneko", member: "葉月紗蘭" }],
       },
       { kind: "song", section: "main", index: 3, songTitle: "Song D [撮影可能]" },
     ]);
@@ -223,24 +233,46 @@ describe("Segment", () => {
     expect(Segment.parse(song)).toEqual(song);
   });
 
-  it("曲の出演者一覧にグループ、個人、たかねこメンバーを記録できる", () => {
+  it("曲の出演者一覧にアーティスト名義、所属グループ付きの個人、たかねこを記録できる", () => {
     const song = {
       kind: "song",
       section: "main",
       index: 0,
       songTitle: "Song A",
-      performers: {
-        kind: "lineup",
-        performers: [
-          { kind: "group", name: "TEAM SHACHI" },
-          { kind: "person", name: "Hanon", group: "ハコニワリリィ" },
-          { kind: "person", name: "Kotoha" },
-          { kind: "takaneko", name: "葉月紗蘭" },
-        ],
-      },
+      performers: [
+        { kind: "artist", name: "TEAM SHACHI" },
+        { kind: "member", name: "Hanon", group: "ハコニワリリィ" },
+        { kind: "artist", name: "Kotoha" },
+        { kind: "takaneko" },
+        { kind: "takaneko", member: "葉月紗蘭" },
+      ],
     };
 
     expect(Segment.parse(song)).toEqual(song);
+  });
+
+  it("グループメンバーの出演を記録する場合は所属グループを必須とする", () => {
+    const result = Segment.safeParse({
+      kind: "song",
+      section: "main",
+      index: 0,
+      songTitle: "Song A",
+      performers: [{ kind: "member", name: "Hanon" }],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  it("曲に出演者を明示する場合は空の一覧を受け付けない", () => {
+    const result = Segment.safeParse({
+      kind: "song",
+      section: "main",
+      index: 0,
+      songTitle: "Song A",
+      performers: [],
+    });
+
+    expect(result.success).toBe(false);
   });
 });
 

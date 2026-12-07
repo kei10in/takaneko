@@ -28,7 +28,10 @@ describe("buildSetlistEvents", () => {
       {
         kind: "song",
         songTitle: "Song A",
-        performers: { kind: "takaneko", members: ["葉月紗蘭", "東山恵里沙"] },
+        performers: [
+          { kind: "takaneko", member: "葉月紗蘭" },
+          { kind: "takaneko", member: "東山恵里沙" },
+        ],
       },
       { kind: "song", songTitle: "Song B" },
     ]);
@@ -53,17 +56,15 @@ describe("buildSetlistEvents", () => {
                   index: 0,
                   section: "main",
                   songTitle: "共演曲",
-                  performers: {
-                    kind: "lineup",
-                    performers: [
-                      { kind: "group", name: "TEAM SHACHI" },
-                      { kind: "person", name: "Hanon", group: "ハコニワリリィ" },
-                      { kind: "person", name: "Kotoha" },
-                      { kind: "person", name: "城月菜央", group: "高嶺のなでしこ" },
-                      { kind: "takaneko", name: "葉月紗蘭" },
-                      { kind: "group", name: "高嶺のなでしこ" },
-                    ],
-                  },
+                  performers: [
+                    { kind: "artist", name: "TEAM SHACHI" },
+                    { kind: "member", name: "Hanon", group: "ハコニワリリィ" },
+                    { kind: "artist", name: "Kotoha" },
+                    { kind: "member", name: "城月菜央", group: "高嶺のなでしこ" },
+                    { kind: "takaneko" },
+                    { kind: "takaneko", member: "葉月紗蘭" },
+                    { kind: "artist", name: "高嶺のなでしこ" },
+                  ],
                 },
               ],
             },

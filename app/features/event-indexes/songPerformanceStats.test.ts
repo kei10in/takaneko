@@ -23,13 +23,10 @@ describe("makeSongPerformedList", () => {
                   index: 0,
                   section: "main",
                   songTitle: "Song A",
-                  performers: {
-                    kind: "lineup",
-                    performers: [
-                      { kind: "takaneko", name: "葉月紗蘭" },
-                      { kind: "group", name: "TEAM SHACHI" },
-                    ],
-                  },
+                  performers: [
+                    { kind: "takaneko", member: "葉月紗蘭" },
+                    { kind: "artist", name: "TEAM SHACHI" },
+                  ],
                 },
               ],
             },

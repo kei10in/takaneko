@@ -3,15 +3,11 @@ import { parseMemberName } from "../profile/parseMemberName.ts";
 import { type MemberId, MemberIdEnum } from "../profile/types.ts";
 
 const Performer = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("group"), name: z.string() }),
-  z.object({ kind: z.literal("person"), name: z.string(), group: z.string().optional() }),
-  z.object({ kind: z.literal("takaneko"), name: MemberIdEnum }),
+  z.object({ kind: z.literal("takaneko"), member: MemberIdEnum.optional() }),
+  z.object({ kind: z.literal("artist"), name: z.string() }),
+  z.object({ kind: z.literal("member"), name: z.string(), group: z.string() }),
 ]);
-
-const SongPerformers = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("takaneko"), members: z.array(MemberIdEnum).optional() }),
-  z.object({ kind: z.literal("lineup"), performers: z.array(Performer) }),
-]);
+type Performer = z.infer<typeof Performer>;
 
 export const Segment = z.discriminatedUnion("kind", [
   z.object({
@@ -32,7 +28,7 @@ export const Segment = z.discriminatedUnion("kind", [
     section: z.enum(["main", "encore"]),
     songTitle: z.string(),
     costumeNames: z.array(z.string()).optional(),
-    performers: SongPerformers.optional(),
+    performers: z.array(Performer).min(1).optional(),
     isFirstPerformance: z.boolean().optional(),
     isCameraCaptureAllowed: z.boolean().optional(),
     isCover: z.boolean().optional(),
@@ -65,16 +61,13 @@ export type Segment = z.infer<typeof Segment>;
 export type SongSegment = Extract<Segment, { kind: "song" }>;
 
 export const isTakanekoSoloPerformance = (song: SongSegment): boolean =>
-  (song.performers?.kind ?? "takaneko") === "takaneko";
+  song.performers?.every((performer) => performer.kind === "takaneko") ?? true;
 
 export const getTakanekoMembers = (song: SongSegment): MemberId[] | undefined => {
-  const { performers } = song;
-  if (performers?.kind == "lineup") {
-    return performers.performers
-      .filter((performer) => performer.kind == "takaneko")
-      .map((performer) => performer.name);
-  }
-  return performers?.members;
+  const members = song.performers?.flatMap((performer) =>
+    performer.kind === "takaneko" && performer.member != undefined ? [performer.member] : [],
+  );
+  return members?.length ? members : undefined;
 };
 
 export const hasCameraCaptureAllowedSong = (setlist: Segment[]): boolean =>
@@ -200,15 +193,12 @@ const parseSongSegment = (
   const originalArtist = coverTags.map((tag) => tag[1]?.trim()).findLast(Boolean);
   const [title, membersStr] = song.split(":");
 
-  const members = membersStr
+  const performers = membersStr
     ?.split("、")
     .flatMap((x) => x.split(","))
-    .flatMap((x) => {
-      const memberName = parseMemberName(x.trim());
-      if (memberName == undefined) {
-        return [];
-      }
-      return [memberName];
+    .flatMap<Performer>((x) => {
+      const member = parseMemberName(x.trim());
+      return member == undefined ? [] : [{ kind: "takaneko", member }];
     });
 
   return {
@@ -219,7 +209,7 @@ const parseSongSegment = (
       costumeNames: state.costumeNames,
       index: state.index,
       songTitle: title.trim(),
-      performers: members == undefined ? undefined : { kind: "takaneko", members },
+      performers: performers?.length ? performers : undefined,
       isFirstPerformance: tags.includes("初披露") ? true : undefined,
       isCameraCaptureAllowed: tags.includes("撮影可能"),
       isCover: coverTags.length > 0 ? true : undefined,
