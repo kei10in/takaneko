@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 import { parseMemberName } from "../profile/parseMemberName.ts";
-import { type MemberId, MemberIdEnum } from "../profile/types.ts";
+import { isMemberId, type MemberId, MemberIdEnum } from "../profile/types.ts";
 
 const Performer = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("takaneko"), member: MemberIdEnum.optional() }),
@@ -182,6 +182,34 @@ const parseSongTags = (part: string): { tags: string[]; song: string } => {
   return { tags: matches.map((match) => match[1]), song: part.slice(songStart) };
 };
 
+const parseSongPerformers = (lineup: string): Performer[] | undefined => {
+  // かっこ内の名前は、外側の区切り文字と分けて読み取る。
+  const entries = [...lineup.matchAll(/([^(),、]+)(?:\(([^()]*)\))?\s*(?:[,、]|$)/guy)];
+  const lastEntry = entries.at(-1);
+  if (!lastEntry || lastEntry.index + lastEntry[0].length !== lineup.length) {
+    return undefined;
+  }
+
+  const performers = entries.flatMap<Performer>(([, nameText, memberNames]) => {
+    const name = nameText.trim();
+    if (!name) {
+      return [];
+    }
+
+    if (memberNames !== undefined) {
+      return memberNames
+        .split(/[,、]/u)
+        .map((memberName) => memberName.trim())
+        .filter(Boolean)
+        .map((memberName) => ({ kind: "member", name: memberName, group: name }));
+    }
+
+    return [isMemberId(name) ? { kind: "takaneko", member: name } : { kind: "artist", name }];
+  });
+
+  return performers.length ? performers : undefined;
+};
+
 const parseSongSegment = (
   part: string,
   state: ParsingState,
@@ -191,15 +219,10 @@ const parseSongSegment = (
     .map((tag) => /^(?:Cover|カバー)(?::(.*))?$/su.exec(tag))
     .filter((tag) => tag !== null);
   const originalArtist = coverTags.map((tag) => tag[1]?.trim()).findLast(Boolean);
-  const [title, membersStr] = song.split(":");
-
-  const performers = membersStr
-    ?.split("、")
-    .flatMap((x) => x.split(","))
-    .flatMap<Performer>((x) => {
-      const member = parseMemberName(x.trim());
-      return member == undefined ? [] : [{ kind: "takaneko", member }];
-    });
+  const separator = song.indexOf(":");
+  const title = separator === -1 ? song : song.slice(0, separator);
+  const performers =
+    separator === -1 ? undefined : parseSongPerformers(song.slice(separator + 1).trim());
 
   return {
     nextState: { ...state, index: state.index + 1 },
@@ -209,7 +232,7 @@ const parseSongSegment = (
       costumeNames: state.costumeNames,
       index: state.index,
       songTitle: title.trim(),
-      performers: performers?.length ? performers : undefined,
+      performers,
       isFirstPerformance: tags.includes("初披露") ? true : undefined,
       isCameraCaptureAllowed: tags.includes("撮影可能"),
       isCover: coverTags.length > 0 ? true : undefined,

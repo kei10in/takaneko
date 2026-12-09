@@ -142,16 +142,64 @@ describe("parseSetlist", () => {
     ]);
   });
 
-  it("有効なメンバー名がなければ出演者指定を省略する", () => {
-    expect(parseSetlist(["Song A: 不明、", "Song B"])).toMatchObject([
+  it("曲名の後ろに出演者名がなければ出演者指定を省略する", () => {
+    expect(parseSetlist(["Song A: ", "Song B"])).toMatchObject([
       { kind: "song", songTitle: "Song A", performers: undefined },
       { kind: "song", songTitle: "Song B", performers: undefined },
+    ]);
+  });
+
+  it("曲名の後ろのコロンから所属グループ付きの個人とたかねこのメンバーを読み取る", () => {
+    const result = parseSetlist([
+      "めおと: ハコニワリリィ (Hanon)、可憐なアイボリー (小田桐ななさ、柴咲あかり、土屋玲実、橘美空)、橋本桃呼、葉月紗蘭",
+    ]);
+
+    expect(result).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "めおと",
+        performers: [
+          { kind: "member", name: "Hanon", group: "ハコニワリリィ" },
+          { kind: "member", name: "小田桐ななさ", group: "可憐なアイボリー" },
+          { kind: "member", name: "柴咲あかり", group: "可憐なアイボリー" },
+          { kind: "member", name: "土屋玲実", group: "可憐なアイボリー" },
+          { kind: "member", name: "橘美空", group: "可憐なアイボリー" },
+          { kind: "takaneko", member: "橋本桃呼" },
+          { kind: "takaneko", member: "葉月紗蘭" },
+        ],
+      },
+    ]);
+  });
+
+  it("かっこのない出演者名はメンバー ID と照合し、残りをアーティストとして読み取る", () => {
+    const result = parseSetlist([
+      " [Cover: Original Artist] Song F (Live): TEAM SHACHI, すう、涼海すう ",
+    ]);
+
+    expect(result).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "Song F (Live)",
+        isCover: true,
+        originalArtist: "Original Artist",
+        performers: [
+          { kind: "artist", name: "TEAM SHACHI" },
+          { kind: "artist", name: "すう" },
+          { kind: "takaneko", member: "涼海すう" },
+        ],
+      },
     ]);
   });
 
   it("曲名の前にある未対応のタグを読み飛ばし、曲名の途中にある角括弧を保持する", () => {
     expect(parseSetlist(["[タグ1][タグ2]Song F [Cover]"])).toMatchObject([
       { kind: "song", section: "main", index: 0, songTitle: "Song F [Cover]" },
+    ]);
+  });
+
+  it("曲名の後ろの角括弧を曲名の一部として保持する", () => {
+    expect(parseSetlist(["Song A [TEAM SHACHI]"])).toMatchObject([
+      { kind: "song", songTitle: "Song A [TEAM SHACHI]", performers: undefined },
     ]);
   });
 
