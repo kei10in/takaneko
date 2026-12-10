@@ -266,6 +266,32 @@ describe("parseSetlist", () => {
       },
     ]);
   });
+
+  it.each([
+    ["[コラボ]", "collaboration", undefined],
+    ["[コラボ:  Original: Artist  ]", "collaboration", "Original: Artist"],
+    ["[楽曲交換]", "song-exchange", undefined],
+    ["[楽曲交換: Original Artist]", "song-exchange", "Original Artist"],
+    ["[Cover: Cover Artist][コラボ]", "collaboration", undefined],
+    ["[コラボ: Collaborator][楽曲交換: Exchange Artist]", "song-exchange", "Exchange Artist"],
+  ])("%s から演出タイプと原曲アーティストを読み取る", (tags, performanceType, originalArtist) => {
+    expect(parseSetlist([`${tags} Song F`])).toMatchObject([
+      { kind: "song", songTitle: "Song F", performanceType, originalArtist },
+    ]);
+  });
+
+  it("同じ演出タイプでは、原曲アーティストが書かれた最後のタグを使う", () => {
+    const result = parseSetlist(["[Cover: First Artist][カバー: Second Artist][Cover] Song F"]);
+
+    expect(result).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "Song F",
+        performanceType: "cover",
+        originalArtist: "Second Artist",
+      },
+    ]);
+  });
 });
 
 describe("Segment", () => {

@@ -210,15 +210,29 @@ const parseSongPerformers = (lineup: string): Performer[] | undefined => {
   return performers.length ? performers : undefined;
 };
 
+const performanceTypesByTagName = new Map<string, NonNullable<SongSegment["performanceType"]>>([
+  ["Cover", "cover"],
+  ["カバー", "cover"],
+  ["コラボ", "collaboration"],
+  ["楽曲交換", "song-exchange"],
+]);
+
 const parseSongSegment = (
   part: string,
   state: ParsingState,
 ): { nextState: ParsingState; segment: Segment } => {
   const { tags, song } = parseSongTags(part);
-  const coverTags = tags
-    .map((tag) => /^(?:Cover|カバー)(?::(.*))?$/su.exec(tag))
-    .filter((tag) => tag !== null);
-  const originalArtist = coverTags.map((tag) => tag[1]?.trim()).findLast(Boolean);
+  const performanceTags = tags.flatMap((tag) => {
+    const [name, ...artistParts] = tag.split(":");
+    const performanceType = performanceTypesByTagName.get(name);
+    return performanceType === undefined
+      ? []
+      : [{ performanceType, originalArtist: artistParts.join(":").trim() || undefined }];
+  });
+  const performanceType = performanceTags.at(-1)?.performanceType;
+  const originalArtist = performanceTags.findLast(
+    (tag) => tag.performanceType === performanceType && tag.originalArtist,
+  )?.originalArtist;
   const separator = song.indexOf(":");
   const title = separator === -1 ? song : song.slice(0, separator);
   const performers =
@@ -235,7 +249,7 @@ const parseSongSegment = (
       performers,
       isFirstPerformance: tags.includes("初披露") ? true : undefined,
       isCameraCaptureAllowed: tags.includes("撮影可能"),
-      performanceType: coverTags.length > 0 ? "cover" : undefined,
+      performanceType,
       originalArtist,
     },
   };
