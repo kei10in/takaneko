@@ -28,7 +28,7 @@ export const makeSongPerformedList = (
     getPerformedLiveActs(meta, todayDate).forEach((act) => {
       act.setlist
         .filter((segment) => segment.kind === "song")
-        .filter((song) => isTakanekoSoloPerformance(song) && !song.isCover)
+        .filter((song) => isTakanekoSoloPerformance(song) && song.performanceType !== "cover")
         .forEach((segment) => {
           if (result[segment.songTitle] == undefined) {
             return;

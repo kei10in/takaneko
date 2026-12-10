@@ -63,6 +63,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
 
   const n = `${part.index + 1}`;
   const name = part.songTitle;
+  const isCover = part.performanceType === "cover";
   const members = getTakanekoMembers(part)?.map(memberNameToEmoji).join("") ?? "";
   const costume = part.costumeNames?.join("、") || "衣装不明";
   const track = ALL_SONGS.find((song) => song.name === name);
@@ -93,7 +94,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
               <HiMusicalNote className="size-[40%] flex-none" />
             </div>
           )}
-          {part.isCover && (
+          {isCover && (
             <div className="absolute top-0 left-0 rounded-br-lg bg-zinc-500 px-1 text-xs text-white">
               Cover
             </div>
@@ -106,9 +107,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
         <div className="flex flex-wrap items-center gap-1">
           {part.isFirstPerformance && <FirstPerformanceBadge />}
           {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
-          {part.isCover && part.originalArtist && (
-            <CoverBadge originalArtist={part.originalArtist} />
-          )}
+          {isCover && part.originalArtist && <CoverBadge originalArtist={part.originalArtist} />}
           {members != "" && <div className="text-xs text-nowrap">{members}</div>}
         </div>
       </div>

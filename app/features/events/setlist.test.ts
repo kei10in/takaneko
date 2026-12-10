@@ -132,7 +132,7 @@ describe("parseSetlist", () => {
         index: 0,
         songTitle: "Song F",
         isFirstPerformance: true,
-        isCover: true,
+        performanceType: "cover",
         originalArtist: "Original Artist",
         performers: [
           { kind: "takaneko", member: "葉月紗蘭" },
@@ -180,7 +180,7 @@ describe("parseSetlist", () => {
       {
         kind: "song",
         songTitle: "Song F (Live)",
-        isCover: true,
+        performanceType: "cover",
         originalArtist: "Original Artist",
         performers: [
           { kind: "artist", name: "TEAM SHACHI" },
@@ -229,7 +229,7 @@ describe("parseSetlist", () => {
         songTitle: "Song C",
         isFirstPerformance: true,
         isCameraCaptureAllowed: true,
-        isCover: true,
+        performanceType: "cover",
         originalArtist: "Original Artist",
         performers: [{ kind: "takaneko", member: "葉月紗蘭" }],
       },
@@ -249,7 +249,7 @@ describe("parseSetlist", () => {
         index: 0,
         songTitle: "Song F (Live)",
         originalArtist: "Original Artist",
-        isCover: true,
+        performanceType: "cover",
       },
     ]);
   });
@@ -262,13 +262,43 @@ describe("parseSetlist", () => {
         section: "main",
         index: 0,
         songTitle: "Song F",
-        isCover: true,
+        performanceType: "cover",
       },
     ]);
   });
 });
 
 describe("Segment", () => {
+  it.each(["collaboration", "song-exchange", "cover"])(
+    "曲の演出タイプに %s を記録できる",
+    (performanceType) => {
+      const song = {
+        kind: "song",
+        section: "main",
+        index: 0,
+        songTitle: "Song A",
+        performanceType,
+      };
+
+      expect(Segment.parse(song)).toEqual(song);
+    },
+  );
+
+  it.each([
+    { performanceType: "without-takaneko" },
+    { performanceType: ["collaboration", "cover"] },
+  ])("曲の演出タイプに $performanceType を指定できない", ({ performanceType }) => {
+    const result = Segment.safeParse({
+      kind: "song",
+      section: "main",
+      index: 0,
+      songTitle: "Song A",
+      performanceType,
+    });
+
+    expect(result.success).toBe(false);
+  });
+
   it("曲の撮影可能フラグを読み取れる", () => {
     const song = {
       kind: "song",

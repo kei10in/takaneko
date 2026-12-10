@@ -31,7 +31,7 @@ export const Segment = z.discriminatedUnion("kind", [
     performers: z.array(Performer).min(1).optional(),
     isFirstPerformance: z.boolean().optional(),
     isCameraCaptureAllowed: z.boolean().optional(),
-    isCover: z.boolean().optional(),
+    performanceType: z.enum(["collaboration", "song-exchange", "cover"]).optional(),
     originalArtist: z.string().optional(),
   }),
   z.object({
@@ -235,7 +235,7 @@ const parseSongSegment = (
       performers,
       isFirstPerformance: tags.includes("初披露") ? true : undefined,
       isCameraCaptureAllowed: tags.includes("撮影可能"),
-      isCover: coverTags.length > 0 ? true : undefined,
+      performanceType: coverTags.length > 0 ? "cover" : undefined,
       originalArtist,
     },
   };
