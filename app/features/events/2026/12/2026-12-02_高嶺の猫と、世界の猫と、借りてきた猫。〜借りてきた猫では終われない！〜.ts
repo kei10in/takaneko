@@ -58,12 +58,13 @@ export const meta: EventMetaDescriptor = {
       links: ["https://x.com/takanenofficial/status/2128100619856609434"],
     },
   ],
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-11",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [ダイジェスト動画 - なみだ色の消しごむ X](https://x.com/namikeshi_info/status/2130622252135936125)
   - [開催報告 - なみだ色の消しごむ X](https://x.com/namikeshi_info/status/2128112933570039900)
   - [出演報告 - 公式 X](https://x.com/takanenofficial/status/2128100619856609434)
   - [本日のおチェキ](https://x.com/takanekomanager/status/2128098809762984001)
