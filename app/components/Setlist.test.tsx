@@ -7,6 +7,28 @@ import { Setlist } from "./Setlist.tsx";
 afterEach(cleanup);
 
 describe("Setlist", () => {
+  it("演出タイプに応じたラベルを曲行に表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[Cover] Song A",
+            "[コラボ] Song B",
+            "[楽曲交換] Song C",
+            "Song D",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(within(items[0]).getByText("Cover")).toBeTruthy();
+    expect(within(items[1]).getByText("コラボ")).toBeTruthy();
+    expect(within(items[2]).getByText("楽曲交換")).toBeTruthy();
+    expect(within(items[3]).queryByText(/^(Cover|コラボ|楽曲交換)$/u)).toBeNull();
+  });
+
   it("曲行に指定されたメンバーを既存の順番で表示する", () => {
     render(
       <MemoryRouter>
