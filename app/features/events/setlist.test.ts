@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { GroupIdEnum } from "../profile/types.ts";
 import { formatSetlist, parseSetlist, Segment } from "./setlist.ts";
 
 describe("parseSetlist", () => {
@@ -171,7 +172,14 @@ describe("parseSetlist", () => {
     ]);
   });
 
-  it("かっこのない出演者名はメンバー ID と照合し、残りをアーティストとして読み取る", () => {
+  it.each(GroupIdEnum.options)("単独でも共演でも %s をたかねこ全体として読み取る", (groupId) => {
+    expect(parseSetlist([`Song A: ${groupId}`, `Song B: ${groupId}、TEAM SHACHI`])).toMatchObject([
+      { performers: [{ kind: "takaneko" }] },
+      { performers: [{ kind: "takaneko" }, { kind: "artist", name: "TEAM SHACHI" }] },
+    ]);
+  });
+
+  it("かっこのない出演者名からたかねこのメンバーと他のアーティストを読み取る", () => {
     const result = parseSetlist([
       " [Cover: Original Artist] Song F (Live): TEAM SHACHI, すう、涼海すう ",
     ]);

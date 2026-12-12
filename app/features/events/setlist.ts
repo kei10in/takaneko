@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 import { parseMemberName } from "../profile/parseMemberName.ts";
-import { isMemberId, type MemberId, MemberIdEnum } from "../profile/types.ts";
+import { isGroupId, isMemberId, type MemberId, MemberIdEnum } from "../profile/types.ts";
 
 const Performer = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("takaneko"), member: MemberIdEnum.optional() }),
@@ -202,6 +202,10 @@ const parseSongPerformers = (lineup: string): Performer[] | undefined => {
         .map((memberName) => memberName.trim())
         .filter(Boolean)
         .map((memberName) => ({ kind: "member", name: memberName, group: name }));
+    }
+
+    if (isGroupId(name)) {
+      return [{ kind: "takaneko" }];
     }
 
     return [isMemberId(name) ? { kind: "takaneko", member: name } : { kind: "artist", name }];

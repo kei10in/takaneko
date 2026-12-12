@@ -59,6 +59,7 @@ describe("Setlist", () => {
   });
 
   it.each([
+    ["高嶺のなでしこ", "Song A"],
     ["全員", "Song A (全員)"],
     ["TEAM SHACHI、Kotoha", "Song A (TEAM SHACHI、Kotoha)"],
     ["Kotoha、0 (A)、葉月紗蘭、0 (B)", "Song A (Kotoha、0 (A、B)、葉月紗蘭)"],
