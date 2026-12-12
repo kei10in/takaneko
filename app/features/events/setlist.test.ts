@@ -172,6 +172,37 @@ describe("parseSetlist", () => {
     ]);
   });
 
+  it("二重引用符で囲んだかっこ付きのグループ名を読み取る", () => {
+    expect(parseSetlist(['可愛くてごめん: "アップアップガールズ (2)"'])).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "可愛くてごめん",
+        performers: [{ kind: "artist", name: "アップアップガールズ (2)" }],
+      },
+    ]);
+  });
+
+  it("二重引用符の外側で所属メンバーと共演者を読み取る", () => {
+    expect(
+      parseSetlist(['Song A: 橋本桃呼, "Group (2), Unit、Team" (Alice、Bob)、TEAM SHACHI']),
+    ).toMatchObject([
+      {
+        performers: [
+          { kind: "takaneko", member: "橋本桃呼" },
+          { kind: "member", name: "Alice", group: "Group (2), Unit、Team" },
+          { kind: "member", name: "Bob", group: "Group (2), Unit、Team" },
+          { kind: "artist", name: "TEAM SHACHI" },
+        ],
+      },
+    ]);
+  });
+
+  it("二重引用符が閉じていない出演者指定を省略する", () => {
+    expect(parseSetlist(['Song A: 橋本桃呼、"Group, TEAM SHACHI'])).toMatchObject([
+      { kind: "song", songTitle: "Song A", performers: undefined },
+    ]);
+  });
+
   it.each(GroupIdEnum.options)("単独でも共演でも %s をたかねこ全体として読み取る", (groupId) => {
     expect(parseSetlist([`Song A: ${groupId}`, `Song B: ${groupId}、TEAM SHACHI`])).toMatchObject([
       { performers: [{ kind: "takaneko" }] },

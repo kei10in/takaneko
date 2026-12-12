@@ -183,15 +183,17 @@ const parseSongTags = (part: string): { tags: string[]; song: string } => {
 };
 
 const parseSongPerformers = (lineup: string): Performer[] | undefined => {
-  // かっこ内の名前は、外側の区切り文字と分けて読み取る。
-  const entries = [...lineup.matchAll(/([^(),、]+)(?:\(([^()]*)\))?\s*(?:[,、]|$)/guy)];
+  // 二重引用符内のかっこや区切り文字はグループ名に含める。
+  const entries = [
+    ...lineup.matchAll(/(?:\s*"([^"]+)"\s*|((?!\s*")[^(),、]+))(?:\(([^()]*)\))?\s*(?:[,、]|$)/guy),
+  ];
   const lastEntry = entries.at(-1);
   if (!lastEntry || lastEntry.index + lastEntry[0].length !== lineup.length) {
     return undefined;
   }
 
-  const performers = entries.flatMap<Performer>(([, nameText, memberNames]) => {
-    const name = nameText.trim();
+  const performers = entries.flatMap<Performer>(([, quotedName, unquotedName, memberNames]) => {
+    const name = (quotedName ?? unquotedName).trim();
     if (!name) {
       return [];
     }
