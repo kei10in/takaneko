@@ -29,6 +29,21 @@ describe("Setlist", () => {
     expect(within(items[3]).queryByText(/^(Cover|コラボ|楽曲交換)$/u)).toBeNull();
   });
 
+  it.each(["Cover", "コラボ", "楽曲交換"])("%s の曲行に原曲アーティストを表示する", (tag) => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([`[${tag}: Artist A] Song A`, `[${tag}] Song B`])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const [withArtist, withoutArtist] = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(within(withArtist).getByText("Artist A")).toBeTruthy();
+    expect(within(withoutArtist).queryByText("Artist A")).toBeNull();
+  });
+
   it("曲行に指定されたメンバーを既存の順番で表示する", () => {
     render(
       <MemoryRouter>

@@ -113,9 +113,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
         <div className="flex flex-wrap items-center gap-1">
           {part.isFirstPerformance && <FirstPerformanceBadge />}
           {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
-          {performanceType === "cover" && originalArtist && (
-            <CoverBadge originalArtist={originalArtist} />
-          )}
+          {originalArtist && <CoverBadge originalArtist={originalArtist} />}
           {members != "" && <div className="text-xs text-nowrap">{members}</div>}
         </div>
       </div>
