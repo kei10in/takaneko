@@ -101,9 +101,9 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
         </div>
       </div>
       <div className="w-full min-w-0 flex-1 space-y-1 self-center">
-        <p className={clsx("line-clamp-1", slug && "leading-none text-nadeshiko-900")}>{name}</p>
+        <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>{name}</p>
         <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1">
           {part.isFirstPerformance && <FirstPerformanceBadge />}
           {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
           {part.isCover && part.originalArtist && (
