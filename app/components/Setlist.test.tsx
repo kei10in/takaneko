@@ -52,8 +52,30 @@ describe("Setlist", () => {
     );
 
     const [withMembers, withoutMembers] = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(within(withMembers).getByText("Song A")).toBeTruthy();
+    expect(within(withoutMembers).getByText("Song B")).toBeTruthy();
     expect(within(withMembers).getByText("🤍🧡")).toBeTruthy();
     expect(within(withoutMembers).queryByText("🤍🧡")).toBeNull();
+  });
+
+  it.each([
+    ["全員", "Song A (全員)"],
+    ["TEAM SHACHI、Kotoha", "Song A (TEAM SHACHI、Kotoha)"],
+    ["Kotoha、0 (A)、葉月紗蘭、0 (B)", "Song A (Kotoha、0 (A、B)、葉月紗蘭)"],
+    ["高嶺のなでしこ、TEAM SHACHI", "Song A (高嶺のなでしこ、TEAM SHACHI)"],
+    [
+      "ハコニワリリィ (Hanon)、葉月紗蘭、ハコニワリリィ (Kotoha)",
+      "Song A (ハコニワリリィ (Hanon、Kotoha)、葉月紗蘭)",
+    ],
+  ])("出演者が「%s」のとき曲名を「%s」と表示する", (performers, title) => {
+    render(
+      <MemoryRouter>
+        <Setlist setlist={parseSetlist([`Song A: ${performers}`])} links={[]} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(title)).toBeTruthy();
+    expect(screen.queryByText("🤍")).toBeNull();
   });
 
   it("セクションを曲番のない見出しとして表示し、後続の曲番をリセットして曲数を維持する", () => {

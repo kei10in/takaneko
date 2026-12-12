@@ -14,14 +14,68 @@ import {
   CoverBadge,
   FirstPerformanceBadge,
 } from "~/components/IconChip.tsx";
-import { getTakanekoMembers, type Segment } from "~/features/events/setlist.ts";
+import {
+  getTakanekoMembers,
+  isTakanekoSoloPerformance,
+  type Segment,
+  type SongSegment,
+} from "~/features/events/setlist.ts";
 import { memberNameToEmoji } from "~/features/profile/memberNameToEmoji.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
+import { groupBy } from "~/utils/map/groupBy.ts";
 import { ThumbnailImage } from "./thumbnail-image/ThumbnailImage.tsx";
 
 interface Props {
   part: Segment;
 }
+
+const formatPerformers = (song: SongSegment) => {
+  if (isTakanekoSoloPerformance(song)) {
+    return {
+      titlePerformerText: "",
+      memberEmojis: getTakanekoMembers(song)?.map(memberNameToEmoji).join("") ?? "",
+    };
+  }
+
+  const groups = groupBy(song.performers ?? [], (performer) => {
+    if (performer.kind === "takaneko") {
+      return "高嶺のなでしこ";
+    } else if (performer.kind === "artist") {
+      return performer.name;
+    } else if (performer.kind === "member") {
+      return performer.group;
+    }
+  });
+  const titlePerformerText = [...groups]
+    .map(([artist, performers]) => {
+      if (artist === "高嶺のなでしこ") {
+        const members = performers.flatMap((p) =>
+          p.kind === "takaneko" && p.member != undefined ? [p.member] : [],
+        );
+        if (members.length === 0) {
+          return "高嶺のなでしこ";
+        } else {
+          return members.join("、");
+        }
+      }
+
+      const membersStr = performers
+        .flatMap((p) => (p.kind === "member" ? [p.name] : []))
+        .join("、");
+
+      if (membersStr === "") {
+        return artist;
+      } else {
+        return `${artist} (${membersStr})`;
+      }
+    })
+    .join("、");
+
+  return {
+    titlePerformerText,
+    memberEmojis: "",
+  };
+};
 
 export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   if (part.kind == "costume") {
@@ -64,7 +118,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   const n = `${part.index + 1}`;
   const name = part.songTitle;
   const { performanceType, originalArtist } = part;
-  const members = getTakanekoMembers(part)?.map(memberNameToEmoji).join("") ?? "";
+  const { titlePerformerText, memberEmojis } = formatPerformers(part);
   const costume = part.costumeNames?.join("、") || "衣装不明";
   const track = ALL_SONGS.find((song) => song.name === name);
   const slug = track?.slug;
@@ -108,13 +162,15 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
         </div>
       </div>
       <div className="w-full min-w-0 flex-1 space-y-1 self-center">
-        <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>{name}</p>
+        <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>
+          {titlePerformerText ? `${name} (${titlePerformerText})` : name}
+        </p>
         <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>
         <div className="flex flex-wrap items-center gap-1">
           {part.isFirstPerformance && <FirstPerformanceBadge />}
           {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
           {originalArtist && <CoverBadge originalArtist={originalArtist} />}
-          {members != "" && <div className="text-xs text-nowrap">{members}</div>}
+          {memberEmojis != "" && <div className="text-xs text-nowrap">{memberEmojis}</div>}
         </div>
       </div>
       {slug && (
