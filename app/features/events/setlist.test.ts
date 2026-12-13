@@ -58,7 +58,7 @@ describe("parseSetlist", () => {
           songTitle: "Song A",
           costumeNames: ["アンチファン衣装"],
         },
-        { kind: "section", title: "映画: ゾンビフェス" },
+        { kind: "section-heading", title: "映画: ゾンビフェス" },
         {
           kind: "song",
           section,
@@ -78,11 +78,11 @@ describe("parseSetlist", () => {
 
     expect(setlist).toEqual([
       {
-        kind: "section",
+        kind: "section-heading",
         title: "スペシャルパート [昼]",
         tags: ["コラボ", "出演: グループA"],
       },
-      { kind: "section", title: "高嶺のなでしこ" },
+      { kind: "section-heading", title: "高嶺のなでしこ" },
     ]);
   });
 
@@ -351,7 +351,7 @@ describe("parseSetlist", () => {
 
 describe("Segment", () => {
   it("保存されたセクションを読み込むときにタグを維持する", () => {
-    const section = { kind: "section", title: "スペシャルパート", tags: ["コラボ"] };
+    const section = { kind: "section-heading", title: "スペシャルパート", tags: ["コラボ"] };
     expect(Segment.parse(section)).toEqual(section);
   });
 

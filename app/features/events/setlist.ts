@@ -39,7 +39,7 @@ export const Segment = z.discriminatedUnion("kind", [
     title: z.string().optional(),
   }),
   z.object({
-    kind: z.literal("section"),
+    kind: z.literal("section-heading"),
     title: z.string(),
     tags: z.array(z.string()).optional(),
   }),
@@ -142,7 +142,11 @@ const parseSegment = (
     const { tags, rest } = parseLeadingTags(p.slice("セクション:".length));
     return {
       nextState: { ...state, index: 0 },
-      segment: { kind: "section", title: rest.trim(), tags: tags.length ? tags : undefined },
+      segment: {
+        kind: "section-heading",
+        title: rest.trim(),
+        tags: tags.length ? tags : undefined,
+      },
     };
   }
 
@@ -297,7 +301,7 @@ export const formatSetlist = (
       case "encore":
         items.push(segment.title ? `(アンコール: ${segment.title})` : "(アンコール)");
         break;
-      case "section":
+      case "section-heading":
         items.push(`(${segment.title})`);
         break;
       case "announce":

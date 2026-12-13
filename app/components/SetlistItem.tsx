@@ -111,7 +111,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
     const text = part.title ? `アンコール: ${part.title}` : "アンコール";
     return <SectionListItem text={text} />;
   }
-  if (part.kind == "section") {
+  if (part.kind == "section-heading") {
     return <SectionListItem text={part.title} />;
   }
 
