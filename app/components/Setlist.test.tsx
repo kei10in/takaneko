@@ -49,6 +49,24 @@ describe("Setlist", () => {
     expect(screen.getByText("Song B (葉月紗蘭、ゲスト: ハコニワリリィ (Hanon))")).toBeTruthy();
   });
 
+  it("ゲストと共演したカバー曲に Cover ラベル、原曲アーティスト、ゲスト名を表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[Cover: Original Artist][feat] Song A: 高嶺のなでしこ、Guest Artist",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const item = within(screen.getByRole("listitem"));
+    expect(item.getByText("Cover")).toBeTruthy();
+    expect(item.getByText("Original Artist")).toBeTruthy();
+    expect(item.getByText("Song A (高嶺のなでしこ、ゲスト: Guest Artist)")).toBeTruthy();
+  });
+
   it("ゲスト共演の外部出演者を一つのラベルの後にまとめる", () => {
     render(
       <MemoryRouter>

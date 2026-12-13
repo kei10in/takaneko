@@ -241,9 +241,27 @@ describe("parseSetlist", () => {
       {
         kind: "song",
         songTitle: "Song A",
-        performanceType: "featured",
+        isFeatured: true,
+        performanceType: undefined,
         originalArtist: undefined,
         performers: [{ kind: "artist", name: "Guest Artist" }],
+      },
+    ]);
+  });
+
+  it.each([
+    "[feat][Cover: Original Artist]",
+    "[カバー: Original Artist] [Feat]",
+    "[Cover: Original Artist][feat: Guest Artist]",
+  ])("%s の曲でカバーとゲスト共演を読み取る", (tags) => {
+    expect(parseSetlist([`${tags} Song A: 高嶺のなでしこ、Guest Artist`])).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "Song A",
+        isFeatured: true,
+        performanceType: "cover",
+        originalArtist: "Original Artist",
+        performers: [{ kind: "takaneko" }, { kind: "artist", name: "Guest Artist" }],
       },
     ]);
   });
@@ -377,7 +395,7 @@ describe("Segment", () => {
     expect(Segment.parse(section)).toEqual(section);
   });
 
-  it.each(["collaboration", "song-exchange", "cover", "featured"])(
+  it.each(["collaboration", "song-exchange", "cover"])(
     "曲の演出タイプに %s を記録できる",
     (performanceType) => {
       const song = {
@@ -393,6 +411,7 @@ describe("Segment", () => {
   );
 
   it.each([
+    { performanceType: "featured" },
     { performanceType: "without-takaneko" },
     { performanceType: ["collaboration", "cover"] },
   ])("曲の演出タイプに $performanceType を指定できない", ({ performanceType }) => {
@@ -405,6 +424,19 @@ describe("Segment", () => {
     });
 
     expect(result.success).toBe(false);
+  });
+
+  it("保存されたカバー曲のゲスト共演フラグを維持する", () => {
+    const song = {
+      kind: "song",
+      section: "main",
+      index: 0,
+      songTitle: "Song A",
+      performanceType: "cover",
+      isFeatured: true,
+    };
+
+    expect(Segment.parse(song)).toEqual(song);
   });
 
   it("曲の撮影可能フラグを読み取れる", () => {

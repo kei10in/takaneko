@@ -61,12 +61,12 @@ const formatPerformers = (song: SongSegment) => {
     }
   });
 
-  if (song.performanceType === "featured" && joinAsTakaneko) {
+  if (song.isFeatured && joinAsTakaneko) {
     return {
       titlePerformerText: `高嶺のなでしこ、ゲスト: ${coPerformerTexts.join("、")}`,
       memberEmojis: "",
     };
-  } else if (song.performanceType === "featured") {
+  } else if (song.isFeatured) {
     return {
       titlePerformerText: [...members, `ゲスト: ${coPerformerTexts.join("、")}`].join("、"),
       memberEmojis: "",
@@ -157,7 +157,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
               <HiMusicalNote className="size-[40%] flex-none" />
             </div>
           )}
-          {performanceType && performanceType !== "featured" && (
+          {performanceType && (
             <div className="absolute inset-x-0 bottom-0 bg-zinc-500 px-1 text-center text-xs text-white">
               {PerformanceTypeLabels[performanceType]}
             </div>
