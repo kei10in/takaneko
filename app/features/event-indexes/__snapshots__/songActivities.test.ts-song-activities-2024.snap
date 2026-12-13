@@ -4437,7 +4437,10 @@
       {
         "event": {
           "date": "2024-09-14",
-          "image": undefined,
+          "image": {
+            "path": "/events/2024/2024-09-14_@JAM EXPO 2024 タイムテーブル.jpg",
+            "ref": "https://x.com/at_jam/status/1824370523155112191",
+          },
           "liveType": "FESTIVAL",
           "location": "横浜アリーナ",
           "region": "神奈川",
@@ -4447,7 +4450,7 @@
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "ストロベリーステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -6738,7 +6741,10 @@
       {
         "event": {
           "date": "2024-09-14",
-          "image": undefined,
+          "image": {
+            "path": "/events/2024/2024-09-14_@JAM EXPO 2024 タイムテーブル.jpg",
+            "ref": "https://x.com/at_jam/status/1824370523155112191",
+          },
           "liveType": "FESTIVAL",
           "location": "横浜アリーナ",
           "region": "神奈川",
@@ -6748,7 +6754,7 @@
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "ストロベリーステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -12804,7 +12810,10 @@
       {
         "event": {
           "date": "2024-09-14",
-          "image": undefined,
+          "image": {
+            "path": "/events/2024/2024-09-14_@JAM EXPO 2024 タイムテーブル.jpg",
+            "ref": "https://x.com/at_jam/status/1824370523155112191",
+          },
           "liveType": "FESTIVAL",
           "location": "横浜アリーナ",
           "region": "神奈川",
@@ -12814,7 +12823,7 @@
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "ストロベリーステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -18985,7 +18994,10 @@
       {
         "event": {
           "date": "2024-09-14",
-          "image": undefined,
+          "image": {
+            "path": "/events/2024/2024-09-14_@JAM EXPO 2024 タイムテーブル.jpg",
+            "ref": "https://x.com/at_jam/status/1824370523155112191",
+          },
           "liveType": "FESTIVAL",
           "location": "横浜アリーナ",
           "region": "神奈川",
@@ -18995,7 +19007,7 @@
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "ストロベリーステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -22677,7 +22689,10 @@
       {
         "event": {
           "date": "2024-09-14",
-          "image": undefined,
+          "image": {
+            "path": "/events/2024/2024-09-14_@JAM EXPO 2024 タイムテーブル.jpg",
+            "ref": "https://x.com/at_jam/status/1824370523155112191",
+          },
           "liveType": "FESTIVAL",
           "location": "横浜アリーナ",
           "region": "神奈川",
@@ -22687,7 +22702,7 @@
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "ストロベリーステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -26324,7 +26339,10 @@
       {
         "event": {
           "date": "2024-09-14",
-          "image": undefined,
+          "image": {
+            "path": "/events/2024/2024-09-14_@JAM EXPO 2024 タイムテーブル.jpg",
+            "ref": "https://x.com/at_jam/status/1824370523155112191",
+          },
           "liveType": "FESTIVAL",
           "location": "横浜アリーナ",
           "region": "神奈川",
@@ -26334,7 +26352,7 @@
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "ストロベリーステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],

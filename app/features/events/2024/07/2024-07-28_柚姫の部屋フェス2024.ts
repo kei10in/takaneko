@@ -21,13 +21,21 @@ export const meta: EventMetaDescriptor = {
       "可愛くてごめん",
       "ヒロインは平均以下。",
       "すきっちゅーの！",
-      "男の子の目的は何？",
+      "[feat]男の子の目的は何？: TEAM SHACHI (大黒柚姫)",
       "MC",
       "LOVE ANTHEM",
       "ファンサ",
       "美しく生きろ",
+      "セクション: フィナーレ",
+      "[コラボ: TEAM SHACHI]エンジョイ人生: TEAM SHACHI、高嶺のなでしこ、ももいろクローバーZ (高城れに)",
     ],
     url: "https://x.com/Mikuru_hositani/status/1817544806949892199",
+    links: [
+      {
+        text: "柚姫の部屋フェス2024 公演レポート",
+        url: "https://www.billboard-japan.com/d_news/detail/140141/2",
+      },
+    ],
   },
   updatedAt: "2025-06-14",
 };
