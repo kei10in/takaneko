@@ -35,10 +35,6 @@ export const Segment = z.discriminatedUnion("kind", [
     originalArtist: z.string().optional(),
   }),
   z.object({
-    kind: z.literal("encore"),
-    title: z.string().optional(),
-  }),
-  z.object({
     kind: z.literal("section-heading"),
     title: z.string(),
     tags: z.array(z.string()).optional(),
@@ -128,12 +124,14 @@ const parseSegment = (
     return { nextState: state, segment: { kind: "talk", costumeNames: state.costumeNames } };
   }
 
-  if (/^(?:アンコール|encore)(?::.*)?$/iu.test(p)) {
+  const encore = /^(?:アンコール|encore)(?::(.*))?$/iu.exec(p);
+  if (encore) {
+    const subtitle = encore[1]?.trim();
     return {
       nextState: { section: "encore", index: 0, costumeNames: state.costumeNames },
       segment: {
-        kind: "encore",
-        title: p.includes(":") ? p.slice(p.indexOf(":") + 1).trim() : undefined,
+        kind: "section-heading",
+        title: subtitle ? `アンコール: ${subtitle}` : "アンコール",
       },
     };
   }
@@ -297,9 +295,6 @@ export const formatSetlist = (
         } else {
           items.push(segment.songTitle);
         }
-        break;
-      case "encore":
-        items.push(segment.title ? `(アンコール: ${segment.title})` : "(アンコール)");
         break;
       case "section-heading":
         items.push(`(${segment.title})`);

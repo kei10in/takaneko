@@ -107,10 +107,6 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
     const subtext = part.description != undefined ? "幕間" : "";
     return <SimpleListItem icon="interlude" text={text} subtext={subtext} />;
   }
-  if (part.kind == "encore") {
-    const text = part.title ? `アンコール: ${part.title}` : "アンコール";
-    return <SectionListItem text={text} />;
-  }
   if (part.kind == "section-heading") {
     return <SectionListItem text={part.title} />;
   }

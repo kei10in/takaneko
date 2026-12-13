@@ -10,7 +10,7 @@ describe("parseSetlist", () => {
       { kind: "song", section: "main", index: 0, songTitle: "Song A" },
       { kind: "talk" },
       { kind: "song", section: "main", index: 1, songTitle: "Song B" },
-      { kind: "encore" },
+      { kind: "section-heading", title: "アンコール" },
       { kind: "song", section: "encore", index: 0, songTitle: "Song C" },
     ]);
   });
@@ -91,22 +91,32 @@ describe("parseSetlist", () => {
     const result = parseSetlist(input);
     expect(result).toMatchObject([
       { kind: "talk" },
-      { kind: "encore" },
+      { kind: "section-heading", title: "アンコール" },
       { kind: "song", section: "encore", index: 0, songTitle: "Song D" },
     ]);
   });
 
-  it.each(["アンコール: コラボ", "Encore: コラボ"])(
-    "%s のコロン以降をタイトルとしてアンコールと認識する",
-    (title) => {
-      expect(parseSetlist(["Song A", title, "Song B", "Song C"])).toMatchObject([
-        { kind: "song", section: "main", index: 0, songTitle: "Song A" },
-        { kind: "encore", title: "コラボ" },
-        { kind: "song", section: "encore", index: 0, songTitle: "Song B" },
-        { kind: "song", section: "encore", index: 1, songTitle: "Song C" },
-      ]);
-    },
-  );
+  it.each([
+    ["アンコール: コラボ", "アンコール: コラボ"],
+    ["Encore: コラボ", "アンコール: コラボ"],
+    ["アンコール:", "アンコール"],
+    ["eNcOrE:   ", "アンコール"],
+  ])("%s をアンコールの見出しとして読み取る", (input, title) => {
+    expect(parseSetlist(["Song A", input, "Song B", "Song C"])).toMatchObject([
+      { kind: "song", section: "main", index: 0, songTitle: "Song A" },
+      { kind: "section-heading", title },
+      { kind: "song", section: "encore", index: 0, songTitle: "Song B" },
+      { kind: "song", section: "encore", index: 1, songTitle: "Song C" },
+    ]);
+  });
+
+  it("セクションの見出しがアンコールという名前でも本編を継続する", () => {
+    expect(parseSetlist(["Song A", "セクション: アンコール", "Song B"])).toMatchObject([
+      { kind: "song", section: "main", index: 0, songTitle: "Song A" },
+      { kind: "section-heading", title: "アンコール" },
+      { kind: "song", section: "main", index: 0, songTitle: "Song B" },
+    ]);
+  });
 
   it("parse announcement with members", () => {
     const input = ["影ナレ: 葉月紗蘭、東山恵里沙", "Song E"];
