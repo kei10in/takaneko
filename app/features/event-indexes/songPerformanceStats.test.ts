@@ -4,7 +4,7 @@ import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { makeSongPerformedList } from "./songPerformanceStats.ts";
 
 describe("makeSongPerformedList", () => {
-  it("実施されたライブ枠でのカバー以外の単独披露日を1曲の披露ごとに記録する", () => {
+  it("開催済みのライブ枠での通常披露日を1回ずつ記録する", () => {
     const song = { slug: "song-a", name: "Song A", lyricsBy: "", composedBy: "", arrangedBy: "" };
     const result = makeSongPerformedList(
       [
@@ -12,24 +12,18 @@ describe("makeSongPerformedList", () => {
           slug: "held-live",
           date: "2026-01-01",
           liveType: "SOLO",
+          acts: [makeAct(["Song A"]), makeAct(["[feat] Song A: 葉月紗蘭、TEAM SHACHI"])],
+        }),
+        sourceEvent({
+          slug: "non-repertoire-live",
+          date: "2026-01-02",
+          liveType: "JOINT",
           acts: [
-            makeAct(["Song A"]),
-            makeAct(["Song A: 葉月紗蘭", "[Cover: Original Artist]Song A"]),
-            {
-              ...makeAct([]),
-              setlist: [
-                {
-                  kind: "song",
-                  index: 0,
-                  section: "main",
-                  songTitle: "Song A",
-                  performers: [
-                    { kind: "takaneko", member: "葉月紗蘭" },
-                    { kind: "artist", name: "TEAM SHACHI" },
-                  ],
-                },
-              ],
-            },
+            makeAct([
+              "[Cover: Original Artist] Song A",
+              "[コラボ] Song A: 葉月紗蘭、TEAM SHACHI",
+              "[楽曲交換] Song A: TEAM SHACHI",
+            ]),
             { ...makeAct(["Song A"]), status: "CANCELED" },
             { ...makeAct(["Song A"]), types: ["MUSIC SESSION"] },
             { ...makeAct(["Song A"]), types: ["COLLABORATION LIVE"] },
@@ -37,7 +31,7 @@ describe("makeSongPerformedList", () => {
         }),
         sourceEvent({
           slug: "canceled-live",
-          date: "2026-01-02",
+          date: "2026-01-03",
           liveType: "SOLO",
           status: "CANCELED",
           acts: [makeAct(["Song A"])],

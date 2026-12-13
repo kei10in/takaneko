@@ -1,6 +1,6 @@
 import { EventModule } from "~/features/events/eventModule.ts";
 import { getPerformedLiveActs } from "~/features/events/performedActs.ts";
-import { isTakanekoSoloPerformance } from "~/features/events/setlist.ts";
+import { isTakanekoRepertoirePerformance } from "~/features/events/setlist.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { makeLivesForSongMap } from "./songActivities.ts";
 
@@ -15,11 +15,13 @@ export const buildLivesForSongs = (events: EventModule[], buildDate: NaiveDate) 
       if (songsByAct.length === 0 || songsByAct.some((songs) => songs.length === 0)) {
         return [];
       }
-      const soloTitles = songsByAct
+      const repertoireTitles = songsByAct
         .flat()
-        .filter(isTakanekoSoloPerformance)
+        .filter(isTakanekoRepertoirePerformance)
         .map((song) => song.songTitle);
-      return soloTitles.length === 0 ? [] : [{ date: meta.date, slug, soloTitles }];
+      return repertoireTitles.length === 0
+        ? []
+        : [{ date: meta.date, slug, soloTitles: repertoireTitles }];
     })
     .toSorted((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))
     .slice(0, 20)

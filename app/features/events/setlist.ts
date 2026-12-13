@@ -58,6 +58,14 @@ export const Segment = z.discriminatedUnion("kind", [
 export type Segment = z.infer<typeof Segment>;
 export type SongSegment = Extract<Segment, { kind: "song" }>;
 
+/**
+ * 高嶺のなでしこのレパートリー楽曲の披露かを判定します。
+ * コラボ披露、楽曲交換、カバーは対象外です。
+ */
+export const isTakanekoRepertoirePerformance = (song: SongSegment): boolean => {
+  return song.performanceType == undefined;
+};
+
 export const isTakanekoSoloPerformance = (song: SongSegment): boolean =>
   song.performers?.every((performer) => performer.kind === "takaneko") ?? true;
 

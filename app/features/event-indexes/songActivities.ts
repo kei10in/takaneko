@@ -5,7 +5,11 @@ import type { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Act } from "../events/act.ts";
 import { EventModule } from "../events/eventModule.ts";
 import { getPerformedLiveActs } from "../events/performedActs.ts";
-import { getTakanekoMembers, isTakanekoSoloPerformance, SongSegment } from "../events/setlist.ts";
+import {
+  getTakanekoMembers,
+  isTakanekoRepertoirePerformance,
+  SongSegment,
+} from "../events/setlist.ts";
 
 export interface SongActivitySummary {
   name: string;
@@ -34,7 +38,7 @@ export const makeSongToLiveMap = (
     getPerformedLiveActs(event.meta, date).forEach((act) => {
       act.setlist
         .filter((segment) => segment.kind === "song")
-        .filter(isTakanekoSoloPerformance)
+        .filter(isTakanekoRepertoirePerformance)
         .forEach((segment) => {
           const { songTitle: song } = segment;
           if (actMap[song] == undefined) {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Act } from "~/features/events/act.ts";
 import type { EventStatus } from "~/features/events/eventMeta.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
-import { parseSetlist, type SongSegment } from "~/features/events/setlist.ts";
+import { parseSetlist } from "~/features/events/setlist.ts";
 import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { LivesForSong } from "~/features/stats/songs/lives.ts";
@@ -33,19 +33,6 @@ const rateFor = (events: EventModule[]) =>
   buildLivesForSongs(events, new NaiveDate(2026, 2, 1)).find((song) => song.name === "ファンサ")
     ?.recentPerformanceRate;
 
-const collaboration: SongSegment = {
-  kind: "song",
-  index: 0,
-  section: "main",
-  songTitle: "ファンサ",
-  performers: [
-    { kind: "takaneko", member: "葉月紗蘭" },
-    { kind: "artist", name: "TEAM SHACHI" },
-  ],
-  costumeNames: ["コラボ衣装"],
-  isCameraCaptureAllowed: true,
-};
-
 describe("buildLivesForSongs", () => {
   it("同じ公演内でも撮影可能な披露を曲ごとに1回ずつ数える", () => {
     const songs = buildLivesForSongs(
@@ -67,7 +54,7 @@ describe("buildLivesForSongs", () => {
     expect(countFor("誇り高きアイドル")).toBe(0);
   });
 
-  it("楽曲別の履歴に開催済みの各ライブ枠で披露された楽曲を記録する", () => {
+  it("開催済みの各ライブ枠からカバー曲を除いた披露を履歴に記録する", () => {
     const songs = buildLivesForSongs(
       [
         event("held", "2026-01-01", [
@@ -82,60 +69,47 @@ describe("buildLivesForSongs", () => {
     );
 
     expect(songs.find(({ name }) => name === "ファンサ")).toMatchObject({
-      count: 3,
+      count: 2,
       lives: [
         {
           event: { slug: "held" },
-          segments: [{ actTitle: "昼" }, { actTitle: "夜" }, { actTitle: "夜" }],
+          segments: [{ actTitle: "昼" }, { actTitle: "夜" }],
         },
       ],
     });
   });
 
-  it("単独の披露とユニット曲だけを履歴、披露回数、撮影可能回数、衣装別回数に含める", () => {
+  it("コラボ披露を履歴、披露回数、撮影可能回数、衣装別回数から除外する", () => {
     const songs = buildLivesForSongs(
       [
         event("solo", "2026-01-01", [
-          liveAct(["衣装: 単独衣装", "ファンサ", "[撮影可能]ファンサ: 葉月紗蘭"]),
+          liveAct(["衣装: 単独衣装", "[撮影可能]ファンサ"]),
         ]),
         event("mixed", "2026-01-02", [
-          liveAct([], {
-            setlist: [
-              collaboration,
-              {
-                ...collaboration,
-                index: 1,
-                performers: [{ kind: "takaneko", member: "葉月紗蘭" }],
-                costumeNames: ["ユニット衣装"],
-              },
-              {
-                ...collaboration,
-                index: 2,
-                performers: [{ kind: "artist", name: "TEAM SHACHI" }],
-              },
-              {
-                ...collaboration,
-                index: 3,
-                performers: [{ kind: "takaneko" }],
-                costumeNames: ["単独衣装"],
-                isCameraCaptureAllowed: false,
-              },
-            ],
-          }),
+          liveAct([
+            "衣装: コラボ衣装",
+            "[コラボ][撮影可能]ファンサ: 葉月紗蘭、TEAM SHACHI",
+            "衣装: ユニット衣装",
+            "[撮影可能]ファンサ: 葉月紗蘭",
+            "衣装: コラボ衣装",
+            "[コラボ][撮影可能]ファンサ: TEAM SHACHI",
+            "衣装: 単独衣装",
+            "ファンサ: 高嶺のなでしこ",
+          ]),
         ]),
       ],
       new NaiveDate(2026, 2, 1),
     );
 
     expect(songs.find(({ name }) => name === "ファンサ")).toMatchObject({
-      count: 4,
+      count: 3,
       cameraCaptureAllowedCount: 2,
       costumeStats: [
-        { costumeName: "単独衣装", count: 3 },
+        { costumeName: "単独衣装", count: 2 },
         { costumeName: "ユニット衣装", count: 1 },
       ],
       lives: [
-        { event: { slug: "solo" }, segments: [{ index: 0 }, { members: ["葉月紗蘭"] }] },
+        { event: { slug: "solo" }, segments: [{ index: 0 }] },
         {
           event: { slug: "mixed" },
           segments: [
@@ -147,17 +121,20 @@ describe("buildLivesForSongs", () => {
     });
   });
 
-  it("ゲスト共演のタグがあっても出演者データに従って単独披露を数える", () => {
+  it("ゲスト共演した通常披露を数え、ゲスト共演したカバーは除外する", () => {
     const events = [
       event("solo", "2026-01-01", [liveAct(["ファンサ"])]),
       event("featured", "2026-01-02", [liveAct(["[feat] ファンサ"])]),
       event("guest-listed", "2026-01-03", [liveAct(["[feat] ファンサ: Guest Artist"])]),
+      event("guest-cover", "2026-01-04", [
+        liveAct(["[Cover: mona][feat] ファンサ: Guest Artist"]),
+      ]),
     ];
     const songs = buildLivesForSongs(events, new NaiveDate(2026, 2, 1));
 
     expect(songs.find(({ name }) => name === "ファンサ")).toMatchObject({
-      count: 2,
-      recentPerformanceRate: { performedCount: 2, eventCount: 2 },
+      count: 3,
+      recentPerformanceRate: { performedCount: 3, eventCount: 3 },
     });
   });
 
@@ -243,16 +220,19 @@ describe("buildLivesForSongs", () => {
       expect(rateFor([])).toEqual({ performedCount: 0, eventCount: 0 });
     });
 
-    it("全枠の曲が記録され、単独披露があった公演を対象にする", () => {
-      const lineupAct = liveAct([], { setlist: [collaboration] });
+    it("通常披露がある公演を母数に含め、対象曲のコラボ披露は分子から除外する", () => {
       const events = [
-        event("lineup-only", "2026-01-01", [lineupAct]),
-        event("mixed", "2026-01-02", [liveAct(["ユメムスビ"]), lineupAct]),
-        event("solo-unit", "2026-01-03", [liveAct(["ファンサ: 葉月紗蘭"])]),
-        event("partial", "2026-01-04", [liveAct(["ファンサ"]), lineupAct, liveAct(["MC"])]),
+        event("collaboration-only", "2026-01-01", [liveAct(["[コラボ]ファンサ"])]),
+        event("mixed", "2026-01-02", [liveAct(["ユメムスビ"]), liveAct(["[コラボ]ファンサ"])]),
+        event("repertoire-song", "2026-01-03", [liveAct(["ファンサ"])]),
       ];
 
-      expect(rateFor(events)).toEqual({ performedCount: 1, eventCount: 2 });
+      const songs = buildLivesForSongs(events, new NaiveDate(2026, 2, 1));
+
+      expect(songs.find((song) => song.name === "ファンサ")?.recentPerformanceRate).toEqual({
+        performedCount: 1,
+        eventCount: 2,
+      });
     });
 
     it("中止・延期・辞退された LIVE 枠と LIVE 以外の枠は披露率の対象に含めない", () => {
