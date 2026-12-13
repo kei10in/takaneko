@@ -147,6 +147,20 @@ describe("buildLivesForSongs", () => {
     });
   });
 
+  it("ゲスト共演のタグがあっても出演者データに従って単独披露を数える", () => {
+    const events = [
+      event("solo", "2026-01-01", [liveAct(["ファンサ"])]),
+      event("featured", "2026-01-02", [liveAct(["[feat] ファンサ"])]),
+      event("guest-listed", "2026-01-03", [liveAct(["[feat] ファンサ: Guest Artist"])]),
+    ];
+    const songs = buildLivesForSongs(events, new NaiveDate(2026, 2, 1));
+
+    expect(songs.find(({ name }) => name === "ファンサ")).toMatchObject({
+      count: 2,
+      recentPerformanceRate: { performedCount: 2, eventCount: 2 },
+    });
+  });
+
   describe("披露回数順位", () => {
     it("累計披露回数で順位を付け、同数は同順位として次の順位を飛ばす", () => {
       const songs = buildLivesForSongs(

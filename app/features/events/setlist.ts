@@ -31,7 +31,7 @@ export const Segment = z.discriminatedUnion("kind", [
     performers: z.array(Performer).min(1).optional(),
     isFirstPerformance: z.boolean().optional(),
     isCameraCaptureAllowed: z.boolean().optional(),
-    performanceType: z.enum(["collaboration", "song-exchange", "cover"]).optional(),
+    performanceType: z.enum(["collaboration", "song-exchange", "cover", "featured"]).optional(),
     originalArtist: z.string().optional(),
   }),
   z.object({
@@ -225,6 +225,8 @@ const performanceTypesByTagName = new Map<string, NonNullable<SongSegment["perfo
   ["カバー", "cover"],
   ["コラボ", "collaboration"],
   ["楽曲交換", "song-exchange"],
+  ["feat", "featured"],
+  ["Feat", "featured"],
 ]);
 
 const interpretSongTags = (tags: string[]) => {

@@ -236,6 +236,18 @@ describe("parseSetlist", () => {
     ]);
   });
 
+  it.each(["feat", "Feat"])("[%s] の曲で指定された出演者だけを読み取る", (tag) => {
+    expect(parseSetlist([`[${tag}] Song A: Guest Artist`])).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "Song A",
+        performanceType: "featured",
+        originalArtist: undefined,
+        performers: [{ kind: "artist", name: "Guest Artist" }],
+      },
+    ]);
+  });
+
   it("かっこのない出演者名からたかねこのメンバーと他のアーティストを読み取る", () => {
     const result = parseSetlist([
       " [Cover: Original Artist] Song F (Live): TEAM SHACHI, すう、涼海すう ",
@@ -365,7 +377,7 @@ describe("Segment", () => {
     expect(Segment.parse(section)).toEqual(section);
   });
 
-  it.each(["collaboration", "song-exchange", "cover"])(
+  it.each(["collaboration", "song-exchange", "cover", "featured"])(
     "曲の演出タイプに %s を記録できる",
     (performanceType) => {
       const song = {

@@ -37,44 +37,51 @@ const formatPerformers = (song: SongSegment) => {
     };
   }
 
-  const groups = groupBy(song.performers ?? [], (performer) => {
-    if (performer.kind === "takaneko") {
-      return "高嶺のなでしこ";
-    } else if (performer.kind === "artist") {
+  const takanekoPerformers = song.performers?.filter((p) => p.kind === "takaneko") ?? [];
+  const joinAsTakaneko = takanekoPerformers.some((p) => p.member == undefined);
+  const members = takanekoPerformers.flatMap((p) =>
+    p.kind === "takaneko" && p.member != undefined ? [p.member] : [],
+  );
+
+  const coPerformers = song.performers?.filter((p) => p.kind !== "takaneko") ?? [];
+  const groups = groupBy(coPerformers, (performer) => {
+    if (performer.kind === "artist") {
       return performer.name;
     } else if (performer.kind === "member") {
       return performer.group;
     }
   });
-  const titlePerformerText = [...groups]
-    .map(([artist, performers]) => {
-      if (artist === "高嶺のなでしこ") {
-        const members = performers.flatMap((p) =>
-          p.kind === "takaneko" && p.member != undefined ? [p.member] : [],
-        );
-        if (members.length === 0) {
-          return "高嶺のなでしこ";
-        } else {
-          return members.join("、");
-        }
-      }
+  const coPerformerTexts = [...groups].map(([artist, performers]) => {
+    const membersStr = performers.flatMap((p) => (p.kind === "member" ? [p.name] : [])).join("、");
 
-      const membersStr = performers
-        .flatMap((p) => (p.kind === "member" ? [p.name] : []))
-        .join("、");
+    if (membersStr === "") {
+      return artist;
+    } else {
+      return `${artist} (${membersStr})`;
+    }
+  });
 
-      if (membersStr === "") {
-        return artist;
-      } else {
-        return `${artist} (${membersStr})`;
-      }
-    })
-    .join("、");
-
-  return {
-    titlePerformerText,
-    memberEmojis: "",
-  };
+  if (song.performanceType === "featured" && joinAsTakaneko) {
+    return {
+      titlePerformerText: `高嶺のなでしこ、ゲスト: ${coPerformerTexts.join("、")}`,
+      memberEmojis: "",
+    };
+  } else if (song.performanceType === "featured") {
+    return {
+      titlePerformerText: [...members, `ゲスト: ${coPerformerTexts.join("、")}`].join("、"),
+      memberEmojis: "",
+    };
+  } else if (joinAsTakaneko) {
+    return {
+      titlePerformerText: ["高嶺のなでしこ", ...coPerformerTexts].join("、"),
+      memberEmojis: "",
+    };
+  } else {
+    return {
+      titlePerformerText: [...coPerformerTexts, ...members].join("、"),
+      memberEmojis: "",
+    };
+  }
 };
 
 export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
@@ -150,7 +157,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
               <HiMusicalNote className="size-[40%] flex-none" />
             </div>
           )}
-          {performanceType && (
+          {performanceType && performanceType !== "featured" && (
             <div className="absolute inset-x-0 bottom-0 bg-zinc-500 px-1 text-center text-xs text-white">
               {PerformanceTypeLabels[performanceType]}
             </div>

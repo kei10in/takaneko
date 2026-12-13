@@ -15,7 +15,8 @@ describe("Setlist", () => {
             "[Cover] Song A",
             "[コラボ] Song B",
             "[楽曲交換] Song C",
-            "Song D",
+            "[feat] Song D: Guest Artist",
+            "Song E",
           ])}
           links={[]}
         />
@@ -26,7 +27,43 @@ describe("Setlist", () => {
     expect(within(items[0]).getByText("Cover")).toBeTruthy();
     expect(within(items[1]).getByText("コラボ")).toBeTruthy();
     expect(within(items[2]).getByText("楽曲交換")).toBeTruthy();
-    expect(within(items[3]).queryByText(/^(Cover|コラボ|楽曲交換)$/u)).toBeNull();
+    expect(within(items[3]).queryByText(/^(Cover|コラボ|楽曲交換|共演)$/u)).toBeNull();
+    expect(within(items[3]).getByText("Song D (ゲスト: Guest Artist)")).toBeTruthy();
+    expect(within(items[4]).queryByText(/^(Cover|コラボ|楽曲交換|共演)$/u)).toBeNull();
+  });
+
+  it("ゲスト共演でも明記されたたかねこのメンバーを出演者名に含める", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[コラボ] Song A: ハコニワリリィ (Hanon)、葉月紗蘭",
+            "[Feat] Song B: ハコニワリリィ (Hanon)、葉月紗蘭",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Song A (ハコニワリリィ (Hanon)、葉月紗蘭)")).toBeTruthy();
+    expect(screen.getByText("Song B (葉月紗蘭、ゲスト: ハコニワリリィ (Hanon))")).toBeTruthy();
+  });
+
+  it("ゲスト共演の外部出演者を一つのラベルの後にまとめる", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[feat] SongD: 高嶺のなでしこ、ほげ、ぴよ",
+            "[Feat] Song E: ハコニワリリィ (Hanon)、ぴよ",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("SongD (高嶺のなでしこ、ゲスト: ほげ、ぴよ)")).toBeTruthy();
+    expect(screen.getByText("Song E (ゲスト: ハコニワリリィ (Hanon)、ぴよ)")).toBeTruthy();
   });
 
   it.each(["Cover", "コラボ", "楽曲交換"])("%s の曲行に原曲アーティストを表示する", (tag) => {
