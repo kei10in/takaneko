@@ -121,7 +121,7 @@ describe("buildLivesForSongs", () => {
     });
   });
 
-  it("ゲスト共演した通常披露を数え、ゲスト共演したカバーは除外する", () => {
+  it("ゲスト共演した通常披露を分子に含め、ゲスト共演したカバーは母数だけに含める", () => {
     const events = [
       event("solo", "2026-01-01", [liveAct(["ファンサ"])]),
       event("featured", "2026-01-02", [liveAct(["[feat] ファンサ"])]),
@@ -134,7 +134,7 @@ describe("buildLivesForSongs", () => {
 
     expect(songs.find(({ name }) => name === "ファンサ")).toMatchObject({
       count: 3,
-      recentPerformanceRate: { performedCount: 3, eventCount: 3 },
+      recentPerformanceRate: { performedCount: 3, eventCount: 4 },
     });
   });
 
@@ -185,12 +185,12 @@ describe("buildLivesForSongs", () => {
   });
 
   describe("披露率", () => {
-    it("全 LIVE 枠に曲があり、ビルド日より前の公演を対象にする", () => {
+    it("ビルド日より前に開催済みの LIVE 枠を対象にする", () => {
       const events = [
         event("complete", "2026-01-10", [liveAct(["ファンサ"]), liveAct(["ユメムスビ"])]),
         event("repeated", "2026-01-11", [liveAct(["ファンサ", "ファンサ"])]),
         event("other", "2026-01-12", [liveAct(["ユメムスビ"])]),
-        event("partial", "2026-01-13", [liveAct(["ファンサ"]), liveAct([])]),
+        event("unrecorded", "2026-01-13", [liveAct([])]),
         event("no-acts", "2026-01-14", []),
         event("no-live", "2026-01-15", [liveAct(["ファンサ"], { types: ["TALK"] })]),
         event("only-talk", "2026-01-16", [liveAct([], { types: ["TALK"] }), liveAct(["ファンサ"])]),
@@ -201,9 +201,29 @@ describe("buildLivesForSongs", () => {
         event("future", "2026-02-02", [liveAct(["ファンサ"])]),
       ];
 
-      expect(rateFor(events)).toEqual({ performedCount: 3, eventCount: 4 });
+      expect(rateFor(events)).toEqual({ performedCount: 3, eventCount: 5 });
       const data = buildLivesForSongs(events, new NaiveDate(2026, 2, 1))[0];
       expect(LivesForSong.safeParse(data).success).toBe(true);
+    });
+
+    it("夜のセットリストが未記録でも、同じ公演を各曲の母数に含める", () => {
+      const events = [
+        event("partial", "2026-01-13", [
+          liveAct(["ファンサ"], { title: "昼" }),
+          liveAct([], { title: "夜" }),
+        ]),
+      ];
+
+      const songs = buildLivesForSongs(events, new NaiveDate(2026, 2, 1));
+
+      expect(songs.find((song) => song.name === "ファンサ")?.recentPerformanceRate).toEqual({
+        performedCount: 1,
+        eventCount: 1,
+      });
+      expect(songs.find((song) => song.name === "ユメムスビ")?.recentPerformanceRate).toEqual({
+        performedCount: 0,
+        eventCount: 1,
+      });
     });
 
     it("対象となる直近20公演に絞り、同じ公演での複数回の披露は1公演として数える", () => {
@@ -220,7 +240,7 @@ describe("buildLivesForSongs", () => {
       expect(rateFor([])).toEqual({ performedCount: 0, eventCount: 0 });
     });
 
-    it("通常披露がある公演を母数に含め、対象曲のコラボ披露は分子から除外する", () => {
+    it("コラボ披露だけの公演も母数に含め、対象曲のコラボ披露は分子から除外する", () => {
       const events = [
         event("collaboration-only", "2026-01-01", [liveAct(["[コラボ]ファンサ"])]),
         event("mixed", "2026-01-02", [liveAct(["ユメムスビ"]), liveAct(["[コラボ]ファンサ"])]),
@@ -231,7 +251,7 @@ describe("buildLivesForSongs", () => {
 
       expect(songs.find((song) => song.name === "ファンサ")?.recentPerformanceRate).toEqual({
         performedCount: 1,
-        eventCount: 2,
+        eventCount: 3,
       });
     });
 
