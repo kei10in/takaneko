@@ -41,6 +41,7 @@ export const Segment = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("section"),
     title: z.string(),
+    tags: z.array(z.string()).optional(),
   }),
   z.object({
     kind: z.literal("special"),
@@ -138,9 +139,10 @@ const parseSegment = (
   }
 
   if (p.startsWith("セクション:")) {
+    const { tags, rest } = parseLeadingTags(p.slice("セクション:".length));
     return {
       nextState: { ...state, index: 0 },
-      segment: { kind: "section", title: p.slice("セクション:".length).trim() },
+      segment: { kind: "section", title: rest.trim(), tags: tags.length ? tags : undefined },
     };
   }
 
@@ -173,13 +175,13 @@ const parseSegment = (
   return parseSongSegment(part, state);
 };
 
-const parseSongTags = (part: string): { tags: string[]; song: string } => {
-  // y フラグで、曲名の途中にある角括弧への読み飛ばしを防ぐ。
+const parseLeadingTags = (part: string): { tags: string[]; rest: string } => {
+  // y フラグで、タイトルの途中にある角括弧への読み飛ばしを防ぐ。
   const matches = [...part.matchAll(/\s*\[([^\][\r\n]*)\]/guy)];
   const lastTag = matches.at(-1);
-  const songStart = lastTag ? lastTag.index + lastTag[0].length : 0;
+  const restStart = lastTag ? lastTag.index + lastTag[0].length : 0;
 
-  return { tags: matches.map((match) => match[1]), song: part.slice(songStart) };
+  return { tags: matches.map((match) => match[1]), rest: part.slice(restStart) };
 };
 
 const parseSongPerformers = (lineup: string): Performer[] | undefined => {
@@ -248,7 +250,7 @@ const parseSongSegment = (
   part: string,
   state: ParsingState,
 ): { nextState: ParsingState; segment: Segment } => {
-  const { tags, song } = parseSongTags(part);
+  const { tags, rest: song } = parseLeadingTags(part);
   const separator = song.indexOf(":");
   const title = separator === -1 ? song : song.slice(0, separator);
   const performers =

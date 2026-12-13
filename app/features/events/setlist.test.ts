@@ -70,6 +70,22 @@ describe("parseSetlist", () => {
     },
   );
 
+  it("セクションの先頭にあるタグを順に読み取り、見出しの途中の角括弧を残す", () => {
+    const setlist = parseSetlist([
+      "  セクション: [コラボ] [出演: グループA]  スペシャルパート [昼]  ",
+      "セクション: 高嶺のなでしこ",
+    ]);
+
+    expect(setlist).toEqual([
+      {
+        kind: "section",
+        title: "スペシャルパート [昼]",
+        tags: ["コラボ", "出演: グループA"],
+      },
+      { kind: "section", title: "高嶺のなでしこ" },
+    ]);
+  });
+
   it("parses MC with colon and encore in English", () => {
     const input = ["MC: intro", "encore", "Song D"];
     const result = parseSetlist(input);
@@ -334,6 +350,11 @@ describe("parseSetlist", () => {
 });
 
 describe("Segment", () => {
+  it("保存されたセクションを読み込むときにタグを維持する", () => {
+    const section = { kind: "section", title: "スペシャルパート", tags: ["コラボ"] };
+    expect(Segment.parse(section)).toEqual(section);
+  });
+
   it.each(["collaboration", "song-exchange", "cover"])(
     "曲の演出タイプに %s を記録できる",
     (performanceType) => {
