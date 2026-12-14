@@ -33,14 +33,16 @@ export const meta: EventMetaDescriptor = {
       url: "https://x.com/Mikuru_hositani/status/1687342127272120320",
     },
     {
-      title: "SMILE GARDEN",
-      types: ["LIVE"],
+      title: "SMILE GARDEN スペシャルコラボステージ「たかLiFE!」",
+      types: ["COLLABORATION LIVE"],
+      start: "16:30",
+      end: "16:55",
       setlist: [
         "衣装:全国お招きツアー衣装",
-        "[Cover: iLiFE!]ころころガール",
-        "ファンサ (iLiFE!)",
-        "[撮影可能][コラボ: iLiFE!]可愛くてごめん (iLiFE! コラボ)",
-        "[撮影可能][コラボ: iLiFE!]アイドルライフスターターパック",
+        "[楽曲交換: iLiFE!]ころころガール",
+        "[楽曲交換]ファンサ: iLiFE!",
+        "[撮影可能][コラボ]可愛くてごめん: 高嶺のなでしこ、iLiFE!",
+        "[撮影可能][コラボ: iLiFE!]アイドルライフスターターパック: 高嶺のなでしこ、iLiFE!",
       ],
     },
     {
