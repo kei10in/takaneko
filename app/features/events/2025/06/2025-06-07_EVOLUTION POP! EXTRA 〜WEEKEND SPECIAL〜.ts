@@ -51,7 +51,7 @@ export const meta: EventMetaDescriptor = {
       "推しの魔法",
       "可愛くてごめん",
       "MC",
-      "[Cover: タイトル未定]花",
+      "[楽曲交換: タイトル未定]花",
       "恋を知った世界",
       "MC",
       "アイドル衣装",
@@ -64,6 +64,11 @@ export const meta: EventMetaDescriptor = {
 };
 
 export const content = /* md */ `
+  ## 楽曲交換
+
+  - タイトル未定: 「I’M YOUR IDOL」
+  - 高嶺のなでしこ: 「花」
+
   ## リンク
 
   - [本日のおチェキ](https://x.com/takanekomanager/status/1931229746026950718)

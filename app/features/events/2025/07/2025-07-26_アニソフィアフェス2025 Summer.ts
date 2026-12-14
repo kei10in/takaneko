@@ -34,9 +34,12 @@ export const meta: EventMetaDescriptor = {
   },
   acts: [
     {
-      title: "Suupeas / 籾山ひめりコラボ ",
-      types: ["LIVE"],
-      setlist: ["衣装:パジャマ", "アイム・ノット・プリンセス"],
+      title: "Suupeas / 籾山ひめりコラボ",
+      types: ["COLLABORATION LIVE"],
+      setlist: [
+        "衣装:パジャマ",
+        "[コラボ: Suupeas]アイム・ノット・プリンセス: Suupeas、籾山ひめり",
+      ],
       links: [
         {
           text: "Suupeas X",

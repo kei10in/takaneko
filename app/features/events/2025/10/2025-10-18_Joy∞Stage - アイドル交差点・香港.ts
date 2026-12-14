@@ -82,7 +82,7 @@ export const meta: EventMetaDescriptor = {
         "決戦スピリット",
         "美しく生きろ",
         "アンコール",
-        "I’M YOUR IDOL (コラボ)",
+        "[コラボ]I’M YOUR IDOL",
       ],
       url: "https://x.com/Mikuru_hositani/status/1979553895090397479",
     },
