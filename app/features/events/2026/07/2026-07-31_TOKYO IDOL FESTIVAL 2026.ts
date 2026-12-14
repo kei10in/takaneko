@@ -101,7 +101,7 @@ export const meta: EventMetaDescriptor = {
     },
     {
       title: "TOROCCO PARK",
-      types: ["LIVE", "OTHER"],
+      types: ["COLLABORATION LIVE"],
       start: "16:30",
       end: "16:35",
       description: `
@@ -113,8 +113,8 @@ export const meta: EventMetaDescriptor = {
       `,
       setlist: [
         "衣装: 2025 夏衣装",
-        "可愛くてごめん (くまま コラボ)",
-        "くままは最強 (くまま コラボ)",
+        "[コラボ]可愛くてごめん: 高嶺のなでしこ、くまま",
+        "[コラボ: くまま]くままは屈強: 高嶺のなでしこ、くまま",
       ],
       links: ["https://x.com/takanenofficial/status/2083151703571141032"],
     },
