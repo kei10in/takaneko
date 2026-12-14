@@ -7,6 +7,133 @@ import { Setlist } from "./Setlist.tsx";
 afterEach(cleanup);
 
 describe("Setlist", () => {
+  it("演出タイプに応じたラベルを曲行に表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[Cover] Song A",
+            "[コラボ] Song B",
+            "[楽曲交換] Song C",
+            "[feat] Song D: Guest Artist",
+            "Song E",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(within(items[0]).getByText("Cover")).toBeTruthy();
+    expect(within(items[1]).getByText("コラボ")).toBeTruthy();
+    expect(within(items[2]).getByText("楽曲交換")).toBeTruthy();
+    expect(within(items[3]).queryByText(/^(Cover|コラボ|楽曲交換|共演)$/u)).toBeNull();
+    expect(within(items[3]).getByText("Song D (ゲスト: Guest Artist)")).toBeTruthy();
+    expect(within(items[4]).queryByText(/^(Cover|コラボ|楽曲交換|共演)$/u)).toBeNull();
+  });
+
+  it("ゲスト共演でも明記されたたかねこのメンバーを出演者名に含める", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[コラボ] Song A: ハコニワリリィ (Hanon)、葉月紗蘭",
+            "[Feat] Song B: ハコニワリリィ (Hanon)、葉月紗蘭",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Song A (ハコニワリリィ (Hanon)、葉月紗蘭)")).toBeTruthy();
+    expect(screen.getByText("Song B (葉月紗蘭、ゲスト: ハコニワリリィ (Hanon))")).toBeTruthy();
+  });
+
+  it("ゲストと共演したカバー曲に Cover ラベル、原曲アーティスト、ゲスト名を表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[Cover: Original Artist][feat] Song A: 高嶺のなでしこ、Guest Artist",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const item = within(screen.getByRole("listitem"));
+    expect(item.getByText("Cover")).toBeTruthy();
+    expect(item.getByText("Original Artist")).toBeTruthy();
+    expect(item.getByText("Song A (高嶺のなでしこ、ゲスト: Guest Artist)")).toBeTruthy();
+  });
+
+  it("ゲスト共演の外部出演者を一つのラベルの後にまとめる", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[feat] SongD: 高嶺のなでしこ、ほげ、ぴよ",
+            "[Feat] Song E: ハコニワリリィ (Hanon)、ぴよ",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("SongD (高嶺のなでしこ、ゲスト: ほげ、ぴよ)")).toBeTruthy();
+    expect(screen.getByText("Song E (ゲスト: ハコニワリリィ (Hanon)、ぴよ)")).toBeTruthy();
+  });
+
+  it.each(["Cover", "コラボ", "楽曲交換"])("%s の曲行に原曲アーティストを表示する", (tag) => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([`[${tag}: Artist A] Song A`, `[${tag}] Song B`])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const [withArtist, withoutArtist] = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(within(withArtist).getByText("Artist A")).toBeTruthy();
+    expect(within(withoutArtist).queryByText("Artist A")).toBeNull();
+  });
+
+  it("曲行に指定されたメンバーを既存の順番で表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist setlist={parseSetlist(["Song A: 葉月紗蘭、東山恵里沙", "Song B"])} links={[]} />
+      </MemoryRouter>,
+    );
+
+    const [withMembers, withoutMembers] = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(within(withMembers).getByText("Song A")).toBeTruthy();
+    expect(within(withoutMembers).getByText("Song B")).toBeTruthy();
+    expect(within(withMembers).getByText("🤍🧡")).toBeTruthy();
+    expect(within(withoutMembers).queryByText("🤍🧡")).toBeNull();
+  });
+
+  it.each([
+    ["高嶺のなでしこ", "Song A"],
+    ["全員", "Song A (全員)"],
+    ["TEAM SHACHI、Kotoha", "Song A (TEAM SHACHI、Kotoha)"],
+    ["Kotoha、0 (A)、葉月紗蘭、0 (B)", "Song A (Kotoha、0 (A、B)、葉月紗蘭)"],
+    ["高嶺のなでしこ、TEAM SHACHI", "Song A (高嶺のなでしこ、TEAM SHACHI)"],
+    [
+      "ハコニワリリィ (Hanon)、葉月紗蘭、ハコニワリリィ (Kotoha)",
+      "Song A (ハコニワリリィ (Hanon、Kotoha)、葉月紗蘭)",
+    ],
+  ])("出演者が「%s」のとき曲名を「%s」と表示する", (performers, title) => {
+    render(
+      <MemoryRouter>
+        <Setlist setlist={parseSetlist([`Song A: ${performers}`])} links={[]} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(title)).toBeTruthy();
+    expect(screen.queryByText("🤍")).toBeNull();
+  });
+
   it("セクションを曲番のない見出しとして表示し、後続の曲番をリセットして曲数を維持する", () => {
     render(
       <MemoryRouter>

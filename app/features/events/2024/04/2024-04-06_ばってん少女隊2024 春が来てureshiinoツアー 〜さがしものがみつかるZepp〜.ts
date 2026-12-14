@@ -23,7 +23,7 @@ export const meta: EventMetaDescriptor = {
       "男の子の目的は何？",
       "推しの魔法",
       "MC",
-      "[Cover: ばってん少女隊]Oisa",
+      "[楽曲交換: ばってん少女隊]OiSa",
       "乙女どもよ。",
       "決戦スピリット",
       "MC",
@@ -38,6 +38,11 @@ export const meta: EventMetaDescriptor = {
 };
 
 export const content = /* md */ `
+  ## 楽曲交換
+
+  - 高嶺のなでしこ: 「OiSa」
+  - ばってん少女隊: 「僕は君になれない」
+
   ## リンク
 
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=1899)

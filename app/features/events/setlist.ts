@@ -1,6 +1,13 @@
 import { z } from "zod/v4";
 import { parseMemberName } from "../profile/parseMemberName.ts";
-import { MemberIdEnum } from "../profile/types.ts";
+import { isGroupId, isMemberId, type MemberId, MemberIdEnum } from "../profile/types.ts";
+
+const Performer = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("takaneko"), member: MemberIdEnum.optional() }),
+  z.object({ kind: z.literal("artist"), name: z.string() }),
+  z.object({ kind: z.literal("member"), name: z.string(), group: z.string() }),
+]);
+type Performer = z.infer<typeof Performer>;
 
 export const Segment = z.discriminatedUnion("kind", [
   z.object({
@@ -21,19 +28,17 @@ export const Segment = z.discriminatedUnion("kind", [
     section: z.enum(["main", "encore"]),
     songTitle: z.string(),
     costumeNames: z.array(z.string()).optional(),
-    members: z.array(MemberIdEnum).optional(),
+    performers: z.array(Performer).min(1).optional(),
     isFirstPerformance: z.boolean().optional(),
     isCameraCaptureAllowed: z.boolean().optional(),
-    isCover: z.boolean().optional(),
+    isFeatured: z.boolean().optional(),
+    performanceType: z.enum(["collaboration", "song-exchange", "cover"]).optional(),
     originalArtist: z.string().optional(),
   }),
   z.object({
-    kind: z.literal("encore"),
-    title: z.string().optional(),
-  }),
-  z.object({
-    kind: z.literal("section"),
+    kind: z.literal("section-heading"),
     title: z.string(),
+    tags: z.array(z.string()).optional(),
   }),
   z.object({
     kind: z.literal("special"),
@@ -52,6 +57,24 @@ export const Segment = z.discriminatedUnion("kind", [
 
 export type Segment = z.infer<typeof Segment>;
 export type SongSegment = Extract<Segment, { kind: "song" }>;
+
+/**
+ * 高嶺のなでしこのレパートリー楽曲の披露かを判定します。
+ * コラボ披露、楽曲交換、カバーは対象外です。
+ */
+export const isTakanekoRepertoirePerformance = (song: SongSegment): boolean => {
+  return song.performanceType == undefined;
+};
+
+export const isTakanekoSoloPerformance = (song: SongSegment): boolean =>
+  song.performers?.every((performer) => performer.kind === "takaneko") ?? true;
+
+export const getTakanekoMembers = (song: SongSegment): MemberId[] | undefined => {
+  const members = song.performers?.flatMap((performer) =>
+    performer.kind === "takaneko" && performer.member != undefined ? [performer.member] : [],
+  );
+  return members?.length ? members : undefined;
+};
 
 export const hasCameraCaptureAllowedSong = (setlist: Segment[]): boolean =>
   setlist.some((segment) => segment.kind == "song" && segment.isCameraCaptureAllowed);
@@ -110,20 +133,27 @@ const parseSegment = (
     return { nextState: state, segment: { kind: "talk", costumeNames: state.costumeNames } };
   }
 
-  if (/^(?:アンコール|encore)(?::.*)?$/iu.test(p)) {
+  const encore = /^(?:アンコール|encore)(?::(.*))?$/iu.exec(p);
+  if (encore) {
+    const subtitle = encore[1]?.trim();
     return {
       nextState: { section: "encore", index: 0, costumeNames: state.costumeNames },
       segment: {
-        kind: "encore",
-        title: p.includes(":") ? p.slice(p.indexOf(":") + 1).trim() : undefined,
+        kind: "section-heading",
+        title: subtitle ? `アンコール: ${subtitle}` : "アンコール",
       },
     };
   }
 
   if (p.startsWith("セクション:")) {
+    const { tags, rest } = parseLeadingTags(p.slice("セクション:".length));
     return {
       nextState: { ...state, index: 0 },
-      segment: { kind: "section", title: p.slice("セクション:".length).trim() },
+      segment: {
+        kind: "section-heading",
+        title: rest.trim(),
+        tags: tags.length ? tags : undefined,
+      },
     };
   }
 
@@ -156,36 +186,87 @@ const parseSegment = (
   return parseSongSegment(part, state);
 };
 
-const parseSongTags = (part: string): { tags: string[]; song: string } => {
-  // y フラグで、曲名の途中にある角括弧への読み飛ばしを防ぐ。
+const parseLeadingTags = (part: string): { tags: string[]; rest: string } => {
+  // y フラグで、タイトルの途中にある角括弧への読み飛ばしを防ぐ。
   const matches = [...part.matchAll(/\s*\[([^\][\r\n]*)\]/guy)];
   const lastTag = matches.at(-1);
-  const songStart = lastTag ? lastTag.index + lastTag[0].length : 0;
+  const restStart = lastTag ? lastTag.index + lastTag[0].length : 0;
 
-  return { tags: matches.map((match) => match[1]), song: part.slice(songStart) };
+  return { tags: matches.map((match) => match[1]), rest: part.slice(restStart) };
+};
+
+const parseSongPerformers = (lineup: string): Performer[] | undefined => {
+  // 二重引用符内のかっこや区切り文字はグループ名に含める。
+  const entries = [
+    ...lineup.matchAll(/(?:\s*"([^"]+)"\s*|((?!\s*")[^(),、]+))(?:\(([^()]*)\))?\s*(?:[,、]|$)/guy),
+  ];
+  const lastEntry = entries.at(-1);
+  if (!lastEntry || lastEntry.index + lastEntry[0].length !== lineup.length) {
+    return undefined;
+  }
+
+  const performers = entries.flatMap<Performer>(([, quotedName, unquotedName, memberNames]) => {
+    const name = (quotedName ?? unquotedName).trim();
+    if (!name) {
+      return [];
+    }
+
+    if (memberNames !== undefined) {
+      return memberNames
+        .split(/[,、]/u)
+        .map((memberName) => memberName.trim())
+        .filter(Boolean)
+        .map((memberName) => ({ kind: "member", name: memberName, group: name }));
+    }
+
+    if (isGroupId(name)) {
+      return [{ kind: "takaneko" }];
+    }
+
+    return [isMemberId(name) ? { kind: "takaneko", member: name } : { kind: "artist", name }];
+  });
+
+  return performers.length ? performers : undefined;
+};
+
+const performanceTypesByTagName = new Map<string, NonNullable<SongSegment["performanceType"]>>([
+  ["Cover", "cover"],
+  ["カバー", "cover"],
+  ["コラボ", "collaboration"],
+  ["楽曲交換", "song-exchange"],
+]);
+
+const interpretSongTags = (tags: string[]) => {
+  const performanceTags = tags.flatMap((tag) => {
+    const [name, ...artistParts] = tag.split(":");
+    const performanceType = performanceTypesByTagName.get(name);
+    return performanceType === undefined
+      ? []
+      : [{ performanceType, originalArtist: artistParts.join(":").trim() || undefined }];
+  });
+  const performanceType = performanceTags.at(-1)?.performanceType;
+  const originalArtist = performanceTags.findLast(
+    (tag) => tag.performanceType === performanceType && tag.originalArtist,
+  )?.originalArtist;
+
+  return {
+    isFirstPerformance: tags.includes("初披露") ? true : undefined,
+    isCameraCaptureAllowed: tags.includes("撮影可能"),
+    isFeatured: tags.some((tag) => /^(?:feat|Feat)(?::|$)/u.test(tag)) ? true : undefined,
+    performanceType,
+    originalArtist,
+  };
 };
 
 const parseSongSegment = (
   part: string,
   state: ParsingState,
 ): { nextState: ParsingState; segment: Segment } => {
-  const { tags, song } = parseSongTags(part);
-  const coverTags = tags
-    .map((tag) => /^(?:Cover|カバー)(?::(.*))?$/su.exec(tag))
-    .filter((tag) => tag !== null);
-  const originalArtist = coverTags.map((tag) => tag[1]?.trim()).findLast(Boolean);
-  const [title, membersStr] = song.split(":");
-
-  const members = membersStr
-    ?.split("、")
-    .flatMap((x) => x.split(","))
-    .flatMap((x) => {
-      const memberName = parseMemberName(x.trim());
-      if (memberName == undefined) {
-        return [];
-      }
-      return [memberName];
-    });
+  const { tags, rest: song } = parseLeadingTags(part);
+  const separator = song.indexOf(":");
+  const title = separator === -1 ? song : song.slice(0, separator);
+  const performers =
+    separator === -1 ? undefined : parseSongPerformers(song.slice(separator + 1).trim());
 
   return {
     nextState: { ...state, index: state.index + 1 },
@@ -195,11 +276,8 @@ const parseSongSegment = (
       costumeNames: state.costumeNames,
       index: state.index,
       songTitle: title.trim(),
-      members,
-      isFirstPerformance: tags.includes("初披露") ? true : undefined,
-      isCameraCaptureAllowed: tags.includes("撮影可能"),
-      isCover: coverTags.length > 0 ? true : undefined,
-      originalArtist,
+      performers,
+      ...interpretSongTags(tags),
     },
   };
 };
@@ -228,10 +306,7 @@ export const formatSetlist = (
           items.push(segment.songTitle);
         }
         break;
-      case "encore":
-        items.push(segment.title ? `(アンコール: ${segment.title})` : "(アンコール)");
-        break;
-      case "section":
+      case "section-heading":
         items.push(`(${segment.title})`);
         break;
       case "announce":

@@ -29,8 +29,16 @@ export const meta: EventMetaDescriptor = {
       "#超絶かわいい",
       "すきっちゅーの！",
       "ファンサ",
+      "アンコール",
+      "[コラボ]可愛くてごめん: 高嶺のなでしこ、星野一成",
     ],
     url: "https://x.com/Mikuru_hositani/status/1762822434271772984",
+    links: [
+      {
+        text: "ライブナタリー 公演レポート",
+        url: "https://natalie.mu/music/news/563200",
+      },
+    ],
   },
   updatedAt: "2025-06-14",
 };

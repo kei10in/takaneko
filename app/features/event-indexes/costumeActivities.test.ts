@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
+import { makeAct, sourceEvent } from "~/features/setlists/testFixtures.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "../../../scripts/lib/events.ts";
 import { makeLivesForCostumes } from "./costumeActivities.ts";
@@ -7,6 +9,52 @@ const snapshotFor = (name: string) => `./__snapshots__/costumeActivities.test.ts
 const today = new NaiveDate(2026, 1, 1);
 
 describe("makeLivesForCostumes", () => {
+  it("実施されたライブ枠を着用回数に数え、特典会の着用は別の履歴に記録する", () => {
+    const costume = "アンチファン衣装";
+    const setlist = [`衣装: ${costume}`];
+    const result = makeLivesForCostumes(
+      [
+        sourceEvent({
+          slug: "held-live",
+          date: "2025-12-29",
+          liveType: "SOLO",
+          acts: [
+            makeAct(setlist, { title: "昼" }),
+            makeAct(setlist, { title: "夜" }),
+            { ...makeAct(setlist), status: "CANCELED" },
+            { ...makeAct(setlist), types: ["TALK"] },
+          ],
+        }),
+        sourceEvent({
+          slug: "withdrawn-live",
+          date: "2025-12-30",
+          liveType: "SOLO",
+          status: "WITHDRAWN",
+          acts: [makeAct(setlist)],
+        }),
+        sourceEvent({
+          slug: "todays-live",
+          date: "2026-01-01",
+          liveType: "SOLO",
+          acts: [makeAct(setlist)],
+        }),
+        {
+          slug: "meet-and-greet",
+          filename: "meet-and-greet.ts",
+          meta: makeEventMetaForTest({ category: "MEET_AND_GREET", date: "2025-12-31", costume }),
+          Content: () => null,
+        },
+      ],
+      today,
+    );
+
+    expect(result.find(({ costumeName }) => costumeName === costume)).toMatchObject({
+      count: 2,
+      lives: [{ event: { slug: "held-live" }, acts: [{ actTitle: "昼" }, { actTitle: "夜" }] }],
+      meetAndGreets: [{ event: { slug: "meet-and-greet" } }],
+    });
+  });
+
   it("should create a list of 2022 events", async () => {
     const events = await Events.importAllEventModules();
     const events2022 = events.filter((event) => event.meta.date.startsWith("2022"));

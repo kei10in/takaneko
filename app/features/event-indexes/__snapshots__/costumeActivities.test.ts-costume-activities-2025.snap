@@ -796,7 +796,7 @@
   {
     "costumeName": "2025 春衣装",
     "costumeSlug": "2025春衣装",
-    "count": 23,
+    "count": 22,
     "lives": [
       {
         "acts": [
@@ -820,9 +820,6 @@
       },
       {
         "acts": [
-          {
-            "actTitle": "カラオケコラボ",
-          },
           {
             "actTitle": "ステージ",
           },
@@ -1887,25 +1884,8 @@
   {
     "costumeName": "わたし色に染まれ衣装",
     "costumeSlug": "わたし色に染まれ衣装",
-    "count": 5,
+    "count": 4,
     "lives": [
-      {
-        "acts": [
-          {
-            "actTitle": "SKY STAGE",
-          },
-        ],
-        "event": {
-          "category": "LIVE",
-          "date": "2025-08-01",
-          "liveType": "FESTIVAL",
-          "location": "お台場・青海周辺エリア",
-          "region": "東京",
-          "slug": "2025-08-01_TOKYO IDOL FESTIVAL 2025",
-          "summary": "TOKYO IDOL FESTIVAL 2025",
-          "title": "TOKYO IDOL FESTIVAL 2025",
-        },
-      },
       {
         "acts": [
           {
@@ -2190,7 +2170,7 @@
   {
     "costumeName": "全国お招きツアー衣装",
     "costumeSlug": "全国お招きツアー衣装",
-    "count": 5,
+    "count": 4,
     "lives": [
       {
         "acts": [
@@ -2207,23 +2187,6 @@
           "slug": "2025-08-01_TOKYO IDOL FESTIVAL 2025",
           "summary": "TOKYO IDOL FESTIVAL 2025",
           "title": "TOKYO IDOL FESTIVAL 2025",
-        },
-      },
-      {
-        "acts": [
-          {
-            "actTitle": "カラオケコラボ",
-          },
-        ],
-        "event": {
-          "category": "LIVE",
-          "date": "2025-07-27",
-          "liveType": "FESTIVAL",
-          "location": "六本木ヒルズアリーナ",
-          "region": "東京",
-          "slug": "2025-07-27_六本木アイドルフェスティバル2025 Day2",
-          "summary": "六本木アイドルフェスティバル2025 Day2",
-          "title": "六本木アイドルフェスティバル2025 Day2",
         },
       },
       {
@@ -2754,31 +2717,6 @@
         },
       },
     ],
-  },
-  {
-    "costumeName": "パジャマ",
-    "costumeSlug": "パジャマ",
-    "count": 1,
-    "lives": [
-      {
-        "acts": [
-          {
-            "actTitle": "Suupeas / 籾山ひめりコラボ ",
-          },
-        ],
-        "event": {
-          "category": "LIVE",
-          "date": "2025-07-26",
-          "liveType": "FESTIVAL",
-          "location": "Zepp Shinjuku",
-          "region": "東京",
-          "slug": "2025-07-26_アニソフィアフェス2025 Summer",
-          "summary": "アニソフィアフェス2025 Summer",
-          "title": "アニソフィアフェス2025 Summer",
-        },
-      },
-    ],
-    "meetAndGreets": [],
   },
   {
     "costumeName": "高嶺のなでしこ 2024 衣装 + 茨城ロボッツ ユニフォーム",

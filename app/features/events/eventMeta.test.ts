@@ -86,4 +86,15 @@ describe("validateEventMeta", () => {
 
     expect(meta?.keywords).toEqual(["別名", "略称"]);
   });
+
+  it("keeps both classifications on a live collaboration act", () => {
+    const meta = validateEventMeta({
+      summary: "Test Event",
+      category: "LIVE",
+      date: "2025-08-01",
+      acts: { types: ["LIVE", "COLLABORATION LIVE"], setlist: ["Song"] },
+    });
+
+    expect(meta?.acts).toMatchObject([{ types: ["LIVE", "COLLABORATION LIVE"] }]);
+  });
 });

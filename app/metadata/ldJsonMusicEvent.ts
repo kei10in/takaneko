@@ -1,7 +1,7 @@
 import type { EventStatusType, MusicEvent } from "schema-dts";
 import { DomainName } from "~/constants.ts";
 import type { EventMeta } from "~/features/events/eventMeta.ts";
-import { JAPAN_PREFECTURES } from "~/features/stats/pref.ts";
+import { JAPAN_PREFECTURES } from "~/features/events/japanPrefectures.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { ImageDescription } from "~/utils/types/ImageDescription.ts";
 

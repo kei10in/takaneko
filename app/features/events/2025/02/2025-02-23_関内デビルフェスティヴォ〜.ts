@@ -24,20 +24,30 @@ export const meta: EventMetaDescriptor = {
     url: "https://www.tvk-yokohama.com/event/devileve_2025/",
   },
   ticket: "https://eplus.jp/kannaidevil2025/",
-  acts: {
-    types: ["LIVE"],
-    setlist: [
-      "衣装: ピンク衣装",
-      "可愛くてごめん",
-      "Cute for life",
-      "初恋のひと。",
-      "MC",
-      "決戦スピリット",
-      "ファンサ",
-      "美しく生きろ",
-    ],
-    url: "https://x.com/Mikuru_hositani/status/1893628195813122074",
-  },
+  acts: [
+    {
+      types: ["LIVE"],
+      setlist: [
+        "衣装: ピンク衣装",
+        "可愛くてごめん",
+        "Cute for life",
+        "初恋のひと。",
+        "MC",
+        "決戦スピリット",
+        "ファンサ",
+        "美しく生きろ",
+      ],
+      url: "https://x.com/Mikuru_hositani/status/1893628195813122074",
+    },
+    {
+      title: "BFF",
+      types: ["COLLABORATION LIVE"],
+      setlist: [
+        "[コラボ: キャンディーズ]春一番: 私立恵比寿中学、高嶺のなでしこ",
+        "[コラボ: モーニング娘。]モーニングコーヒー: 私立恵比寿中学、高嶺のなでしこ",
+      ],
+    },
+  ],
   updatedAt: "2025-02-25",
 };
 

@@ -76,7 +76,7 @@ export const meta: EventMetaDescriptor = {
     },
     {
       title: "UP-T HOT STAGE",
-      types: ["LIVE", "OTHER"],
+      types: ["COLLABORATION LIVE"],
       start: "13:10",
       end: "13:25",
       description: `
@@ -87,12 +87,16 @@ export const meta: EventMetaDescriptor = {
         [TIF Streaming]: https://official.idolfes.com/s/tifst
         [FOD]: https://fod.fujitv.co.jp/ppv/8520/
       `,
-      setlist: ["衣装: 全国お招きツアー衣装", "初恋のひと。", "決戦スピリット"],
+      setlist: [
+        "衣装: 全国お招きツアー衣装",
+        "[コラボ]初恋のひと。: 高嶺のなでしこ、UNIDOL",
+        "[コラボ]決戦スピリット: 高嶺のなでしこ、UNIDOL",
+      ],
       links: ["https://x.com/takanenofficial/status/2083440387847315598"],
     },
     {
       title: "SMILE GARDEN",
-      types: ["LIVE"],
+      types: ["COLLABORATION LIVE"],
       start: "17:45",
       end: "17:50",
       description: `
@@ -105,9 +109,9 @@ export const meta: EventMetaDescriptor = {
       `,
       setlist: [
         "衣装: アンチファン衣装",
-        "夏のオレンジ (タイトル未定 コラボ)",
-        "可愛くてごめん (タイトル未定 コラボ)",
-        "推しの魔法 (タイトル未定 コラボ)",
+        "[コラボ: タイトル未定]夏のオレンジ: タイトル未定、高嶺のなでしこ",
+        "[コラボ]可愛くてごめん: 高嶺のなでしこ、タイトル未定",
+        "[コラボ]推しの魔法: 高嶺のなでしこ、タイトル未定",
         "MC",
       ],
       links: ["https://x.com/takanenofficial/status/2083533271523037274"],

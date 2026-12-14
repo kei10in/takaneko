@@ -61,6 +61,7 @@ describe("生成データの累計サマリー", () => {
             acts: [
               { title: "昼", types: ["LIVE"] },
               { title: "夜", types: ["LIVE"] },
+              { title: "コラボ枠", types: ["COLLABORATION LIVE"] },
               { title: "特典会", types: ["MEET_AND_GREET"] },
             ],
           }),
@@ -69,6 +70,10 @@ describe("生成データの累計サマリー", () => {
           event({ date: "2026-10-03", liveType: "JOINT" }),
           event({ date: "2026-10-04", liveType: "GUEST" }),
           event({ date: "2026-10-05", liveType: undefined }),
+          event({
+            date: "2026-10-06",
+            acts: [{ title: "コラボ枠", types: ["COLLABORATION LIVE"] }],
+          }),
         ],
         "2026-11-07",
       ),

@@ -22,9 +22,16 @@ export const meta: EventMetaDescriptor = {
       "美しく生きろ",
       "乙女どもよ。",
       "女の子は強い",
-      "可愛くてごめん (可憐なアイボリー コラボver.)",
+      "アンコール",
+      "[コラボ]可愛くてごめん: 可憐なアイボリー",
     ],
     url: "https://x.com/Mikuru_hositani/status/1664948209595351040",
+    links: [
+      {
+        text: "TWIN PLANET 公演レポート",
+        url: "https://prtimes.jp/main/html/rd/p/000000492.000025517.html",
+      },
+    ],
   },
   updatedAt: "2025-06-15",
 };

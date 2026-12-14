@@ -14,14 +14,75 @@ import {
   CoverBadge,
   FirstPerformanceBadge,
 } from "~/components/IconChip.tsx";
-import { Segment } from "~/features/events/setlist.ts";
+import {
+  getTakanekoMembers,
+  isTakanekoSoloPerformance,
+  type Segment,
+  type SongSegment,
+} from "~/features/events/setlist.ts";
 import { memberNameToEmoji } from "~/features/profile/memberNameToEmoji.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
+import { groupBy } from "~/utils/map/groupBy.ts";
 import { ThumbnailImage } from "./thumbnail-image/ThumbnailImage.tsx";
 
 interface Props {
   part: Segment;
 }
+
+const formatPerformers = (song: SongSegment) => {
+  if (isTakanekoSoloPerformance(song)) {
+    return {
+      titlePerformerText: "",
+      memberEmojis: getTakanekoMembers(song)?.map(memberNameToEmoji).join("") ?? "",
+    };
+  }
+
+  const takanekoPerformers = song.performers?.filter((p) => p.kind === "takaneko") ?? [];
+  const joinAsTakaneko = takanekoPerformers.some((p) => p.member == undefined);
+  const members = takanekoPerformers.flatMap((p) =>
+    p.kind === "takaneko" && p.member != undefined ? [p.member] : [],
+  );
+
+  const coPerformers = song.performers?.filter((p) => p.kind !== "takaneko") ?? [];
+  const groups = groupBy(coPerformers, (performer) => {
+    if (performer.kind === "artist") {
+      return performer.name;
+    } else if (performer.kind === "member") {
+      return performer.group;
+    }
+  });
+  const coPerformerTexts = [...groups].map(([artist, performers]) => {
+    const membersStr = performers.flatMap((p) => (p.kind === "member" ? [p.name] : [])).join("、");
+
+    if (membersStr === "") {
+      return artist;
+    } else {
+      return `${artist} (${membersStr})`;
+    }
+  });
+
+  if (song.isFeatured && joinAsTakaneko) {
+    return {
+      titlePerformerText: `高嶺のなでしこ、ゲスト: ${coPerformerTexts.join("、")}`,
+      memberEmojis: "",
+    };
+  } else if (song.isFeatured) {
+    return {
+      titlePerformerText: [...members, `ゲスト: ${coPerformerTexts.join("、")}`].join("、"),
+      memberEmojis: "",
+    };
+  } else if (joinAsTakaneko) {
+    return {
+      titlePerformerText: ["高嶺のなでしこ", ...coPerformerTexts].join("、"),
+      memberEmojis: "",
+    };
+  } else {
+    return {
+      titlePerformerText: [...coPerformerTexts, ...members].join("、"),
+      memberEmojis: "",
+    };
+  }
+};
 
 export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   if (part.kind == "costume") {
@@ -53,21 +114,24 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
     const subtext = part.description != undefined ? "幕間" : "";
     return <SimpleListItem icon="interlude" text={text} subtext={subtext} />;
   }
-  if (part.kind == "encore") {
-    const text = part.title ? `アンコール: ${part.title}` : "アンコール";
-    return <SectionListItem text={text} />;
-  }
-  if (part.kind == "section") {
+  if (part.kind == "section-heading") {
     return <SectionListItem text={part.title} />;
   }
 
   const n = `${part.index + 1}`;
   const name = part.songTitle;
-  const members = part.members?.map((m) => memberNameToEmoji(m)).join("") ?? "";
+  const { performanceType, originalArtist } = part;
+  const { titlePerformerText, memberEmojis } = formatPerformers(part);
   const costume = part.costumeNames?.join("、") || "衣装不明";
   const track = ALL_SONGS.find((song) => song.name === name);
   const slug = track?.slug;
   const img = track?.coverArt;
+
+  const PerformanceTypeLabels = {
+    cover: "Cover",
+    collaboration: "コラボ",
+    "song-exchange": "楽曲交換",
+  } as const;
 
   const component = (
     <div className={clsx("group flex items-stretch gap-4")}>
@@ -93,23 +157,23 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
               <HiMusicalNote className="size-[40%] flex-none" />
             </div>
           )}
-          {part.isCover && (
-            <div className="absolute top-0 left-0 rounded-br-lg bg-zinc-500 px-1 text-xs text-white">
-              Cover
+          {performanceType && (
+            <div className="absolute inset-x-0 bottom-0 bg-zinc-500 px-1 text-center text-xs text-white">
+              {PerformanceTypeLabels[performanceType]}
             </div>
           )}
         </div>
       </div>
       <div className="w-full min-w-0 flex-1 space-y-1 self-center">
-        <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>{name}</p>
+        <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>
+          {titlePerformerText ? `${name} (${titlePerformerText})` : name}
+        </p>
         <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>
         <div className="flex flex-wrap items-center gap-1">
           {part.isFirstPerformance && <FirstPerformanceBadge />}
           {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
-          {part.isCover && part.originalArtist && (
-            <CoverBadge originalArtist={part.originalArtist} />
-          )}
-          {members != "" && <div className="text-xs text-nowrap">{members}</div>}
+          {originalArtist && <CoverBadge originalArtist={originalArtist} />}
+          {memberEmojis != "" && <div className="text-xs text-nowrap">{memberEmojis}</div>}
         </div>
       </div>
       {slug && (

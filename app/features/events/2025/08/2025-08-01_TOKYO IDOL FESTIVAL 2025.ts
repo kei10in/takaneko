@@ -61,7 +61,7 @@ export const meta: EventMetaDescriptor = {
     },
     {
       title: "SMILE GARDEN",
-      types: ["OTHER"],
+      types: ["COLLABORATION LIVE"],
       start: "17:15",
       end: "17:45",
       description: `
@@ -72,12 +72,21 @@ export const meta: EventMetaDescriptor = {
         [TIF streaming]: https://official.idolfes.com/s/tifst
         [FOD]: https://fod.fujitv.co.jp/ppv/8471/
         
-        衣装: わたし色に染まれ衣装
         `,
+      setlist: [
+        "衣装: わたし色に染まれ衣装",
+        '[コラボ: チームしゃちほこ]恋人はスナイパー: Luce Twinkle Wink☆(咲本美桜)、HoneyDevil(日浦菜緒、井上唯)、fishbowl(佐佐木一心)、LINKL PLANET(天川れみ)、WHITE SCORPION(NICO)、いちごみるく色に染まりたい。(安土姫華)、"アップアップガールズ (2)"(高萩千夏)、純情のアフィリア(桜田アンナ)、城月菜央、涼海すう',
+      ],
+      links: [
+        {
+          text: "TEAM SHACHI リスペクトステージ 公演レポート",
+          url: "https://hanayukii.dev/blog/tif-2025-shachi-respect-stage",
+        },
+      ],
     },
     {
       title: "SKY STAGE",
-      types: ["LIVE"],
+      types: ["COLLABORATION LIVE"],
       start: "18:15",
       end: "18:40",
       description: `
@@ -89,15 +98,15 @@ export const meta: EventMetaDescriptor = {
         `,
       setlist: [
         "衣装:わたし色に染まれ衣装",
-        "可愛くてごめん (タイトル未定)",
-        "すきっちゅーの！ (高嶺のなでしこ)",
-        "推しの魔法 (高嶺のなでしこ)",
+        "[楽曲交換]可愛くてごめん: タイトル未定",
+        "すきっちゅーの！",
+        "推しの魔法",
         "MC",
-        "夏が来れば / タイトル未定 (タイトル未定)",
-        "鼓動 / タイトル未定 (高嶺のなでしこ)",
-        "夏のオレンジ / タイトル未定 (タイトル未定 & 高嶺のなでしこ)",
+        "夏が来れば: タイトル未定",
+        "[楽曲交換: タイトル未定]鼓動",
+        "[コラボ: タイトル未定]夏のオレンジ: タイトル未定、高嶺のなでしこ",
         "MC",
-        "美しく生きろ (タイトル未定 & 高嶺のなでしこ)",
+        "[コラボ]美しく生きろ: タイトル未定、高嶺のなでしこ",
       ],
       url: "",
     },

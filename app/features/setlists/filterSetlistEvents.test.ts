@@ -168,6 +168,28 @@ describe("filterSetlistEvents", () => {
       ).map(toSlug),
     ).toEqual([]);
   });
+
+  it("finds covers performed with a guest using the cover filter", () => {
+    const guestEvents = buildSetlistEvents(
+      [
+        sourceEvent({
+          slug: "2026-01-01_guest",
+          date: "2026-01-01",
+          liveType: "JOINT",
+          acts: [
+            makeAct(["[feat] Song A: 高嶺のなでしこ、Guest Artist"]),
+            makeAct(["[Cover][feat] Song B: 高嶺のなでしこ、Guest Artist"]),
+          ],
+        }),
+      ],
+      today,
+    );
+
+    const result = filterSetlistEvents(guestEvents, filters({ isCover: true }));
+
+    expect(result.map(toSlug)).toEqual(["2026-01-01_guest"]);
+    expect(result[0]?.matchedActIndexes).toEqual([1]);
+  });
 });
 
 const filters = (input: Partial<SetlistSearchFilters>): SetlistSearchFilters => {

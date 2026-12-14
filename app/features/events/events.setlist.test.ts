@@ -66,7 +66,11 @@ describe("all events with setlist", async () => {
 
   it("should have liveType", () => {
     const eventsWithLiveSetlist = allEvents.filter((e) =>
-      e.meta.acts.some((act) => act.setlist.length > 0 && act.types.includes(ActType.LIVE)),
+      e.meta.acts.some(
+        (act) =>
+          act.setlist.length > 0 &&
+          (act.types.includes(ActType.LIVE) || act.types.includes(ActType["COLLABORATION LIVE"])),
+      ),
     );
     const badEvents = eventsWithLiveSetlist.filter((e) => e.meta.liveType === undefined);
 
@@ -78,7 +82,7 @@ describe("all events with setlist", async () => {
     }
   });
 
-  it("should classify every act with a setlist as LIVE or MUSIC SESSION", () => {
+  it("should classify every act with a setlist as LIVE, COLLABORATION LIVE, or MUSIC SESSION", () => {
     const eventsWithBadActs = allEvents.flatMap((event) =>
       event.meta.acts.filter((act) => !isValidAct(act)).map(() => path.basename(event.slug)),
     );
@@ -91,5 +95,7 @@ const isValidAct = (act: Act) => {
   if (act.setlist.length == 0) {
     return true;
   }
-  return [ActType.LIVE, ActType["MUSIC SESSION"]].some((type) => act.types.includes(type));
+  return [ActType.LIVE, ActType["COLLABORATION LIVE"], ActType["MUSIC SESSION"]].some((type) =>
+    act.types.includes(type),
+  );
 };

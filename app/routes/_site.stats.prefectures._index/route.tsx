@@ -1,19 +1,13 @@
-import Chart from "chart.js/auto";
-import ChartDataLabels from "chartjs-plugin-datalabels";
-import { BsBarChartLineFill, BsXCircleFill } from "react-icons/bs";
-import { MetaFunction } from "react-router";
-import useSWR from "swr";
+import { useLoaderData } from "react-router";
+import { cloudflareContext } from "~/cloudflare-context.ts";
 import { Breadcrumb } from "~/components/Breadcrumb.tsx";
 import { BarChart } from "~/components/charts/BarChart.tsx";
 import { pageBox, pageHeading } from "~/components/styles.ts";
-import { Events } from "~/features/events/events.ts";
-import { aggregatePrefectureStats } from "~/features/stats/pref.ts";
-import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
+import { PrefectureStatsData } from "~/features/stats/prefectures/prefectureStatsData.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
+import type { Route } from "./+types/route.ts";
 
-Chart.register(ChartDataLabels);
-
-export const meta: MetaFunction = () => {
+export const meta: Route.MetaFunction = () => {
   return [
     { title: formatTitle("都道府県別ライブ開催数") },
     {
@@ -24,19 +18,25 @@ export const meta: MetaFunction = () => {
   ];
 };
 
+export const loader = async ({ request, context }: Route.LoaderArgs) => {
+  const url = new URL("/data/stats/prefectures.json", request.url).toString();
+  const response = await context.get(cloudflareContext).env.ASSETS.fetch(url);
+  if (!response.ok) {
+    throw new Response("Prefecture statistics are not found.", { status: 500 });
+  }
+  const json: unknown = await response.json();
+  const result = PrefectureStatsData.safeParse(json);
+  if (!result.success) {
+    throw new Response("Invalid prefecture statistics.", { status: 500 });
+  }
+  return { data: result.data };
+};
+
 export default function Component() {
-  const { data, error, isLoading } = useSWR("prefectureStats", async () => {
-    const modules = await Events.importAllEventModules();
-
-    const concertCountsByPrefecture = aggregatePrefectureStats(modules, NaiveDate.todayInJapan());
-
-    const prefectureData = concertCountsByPrefecture.map((pref) => ({
-      key: pref.name,
-      value: pref.count,
-    }));
-
-    return prefectureData;
-  });
+  const { data } = useLoaderData<typeof loader>();
+  const chartData = data
+    .filter(({ name }) => name !== "東京")
+    .map(({ name, count }) => ({ key: name, value: count }));
 
   return (
     <div className="container mx-auto lg:max-w-5xl">
@@ -62,20 +62,7 @@ export default function Component() {
         </p>
 
         <div className="mt-4">
-          {isLoading ? (
-            <div className="flex h-56 w-full items-center justify-center">
-              <BsBarChartLineFill className="h-12 w-12 animate-pulse text-gray-300" />
-            </div>
-          ) : error || data == undefined ? (
-            <div className="flex h-56 w-full items-center justify-center">
-              <div className="space-y-3">
-                <BsXCircleFill className="mx-auto h-12 w-12 text-gray-300" />
-                <p className="text-gray-400">データの読み込みに失敗しました。</p>
-              </div>
-            </div>
-          ) : (
-            <BarChart data={data} />
-          )}
+          <BarChart data={chartData} />
         </div>
       </section>
     </div>

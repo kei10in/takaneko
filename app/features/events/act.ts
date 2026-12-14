@@ -8,6 +8,7 @@ import { EventCostume, MeetAngGreetLanesList } from "./timeSchedule.ts";
 
 export const ActTypeEnum = z.enum([
   "LIVE",
+  "COLLABORATION LIVE",
   "MEET_AND_GREET",
   "RUNWAY",
   "TALK",

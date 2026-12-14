@@ -101,5 +101,7 @@ const matchesCoverFilter = (isCover: boolean, act: SetlistAct): boolean => {
     return true;
   }
 
-  return act.setlist.some((segment) => segment.kind == "song" && segment.isCover);
+  return act.setlist.some(
+    (segment) => segment.kind == "song" && segment.performanceType === "cover",
+  );
 };
