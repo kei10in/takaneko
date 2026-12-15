@@ -12,6 +12,7 @@ export const meta: EventMetaDescriptor = {
   region: "東京",
   location: "品川ステラボール",
   present: ["高嶺のなでしこ3"],
+  absent: ["葉月紗蘭"],
   images: [
     {
       path: "/events/2026/2026-12-15_DRAMATIC POP DX.jpg",
@@ -25,6 +26,10 @@ export const meta: EventMetaDescriptor = {
     {
       path: "/takaneko/goods/2026/2026-12-14_ミニフォトカード「クリスマス2026」.jpg",
       ref: "https://x.com/takanenofficial/status/2132464541632213433",
+    },
+    {
+      path: "/events/2026/2026-12-15_DRAMATIC POP DX_本日のおチェキ.jpg",
+      ref: "https://x.com/takanekomanager/status/2132806221048721632",
     },
   ],
   link: {
@@ -43,6 +48,15 @@ export const meta: EventMetaDescriptor = {
       types: ["LIVE"],
       start: "20:00",
       end: "20:25",
+      setlist: [
+        "衣装: 僕は君になれない衣装",
+        "初恋のこたえ。",
+        "僕は君になれない",
+        "病名恋ワズライ",
+        "恋を知った世界",
+        "ファンサ",
+      ],
+      links: ["https://x.com/takanenofficial/status/2132816693974188200"],
     },
   ],
   updatedAt: "2026-12-15",
@@ -51,6 +65,9 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## リンク
 
+  - [出演報告 - 公式 X](https://x.com/takanenofficial/status/2132816693974188200)
+  - [本日のおチェキ](https://x.com/takanekomanager/status/2132806221048721632)
+  - [葉月紗蘭欠席のお知らせ - 公式 X](https://x.com/takanenofficial/status/2132702227357909422)
   - [#あしたのたかねこ](https://x.com/takanenofficial/status/2132464541632213433)
   - [タイムテーブル公開 - 公式 X](https://x.com/takanenofficial/status/2128451687706972305)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2122650959117435037)
