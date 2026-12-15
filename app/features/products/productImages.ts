@@ -200,13 +200,6 @@ export const TAKANEKO_PHOTOS_FEATURED: RandomGoods[] = [
   AWorldInOurColors_セブンネット限定特典アクリルスタンド,
   AWorldInOurColors_楽天ブックス限定特典缶バッジ,
   AWorldInOurColors_ミニフォト,
-  ミニフォトですぅ,
-  ハニフェス2026_生写真,
-  ハニフェス2026_高嶺のなでしこ_缶バッジ,
-  ハニフェス2026_可憐なアイボリー_缶バッジ,
-  ハニフェス2026_ハコニワリリィ_缶バッジ,
-  ハロウィン2026_生写真,
-  ハロウィン2026_ミニフォト,
 ];
 
 export const TAKANEKO_PHOTOS: RandomGoods[] = [
