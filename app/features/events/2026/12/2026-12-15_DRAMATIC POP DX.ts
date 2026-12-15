@@ -22,6 +22,10 @@ export const meta: EventMetaDescriptor = {
       ref: "https://x.com/takanenofficial/status/2128451687706972305",
       tags: ["timetable"],
     },
+    {
+      path: "/takaneko/goods/2026/2026-12-14_ミニフォトカード「クリスマス2026」.jpg",
+      ref: "https://x.com/takanenofficial/status/2132464541632213433",
+    },
   ],
   link: {
     text: "",
@@ -31,8 +35,8 @@ export const meta: EventMetaDescriptor = {
   streamings: undefined,
   goods: {
     time: ["21:00", "22:30"],
-    lineup: undefined,
-    url: "https://x.com/takanenofficial/status/2128451687706972305",
+    lineup: ["ミニフォトカード「クリスマス2026」 / チェキ"],
+    url: "https://x.com/takanenofficial/status/2132464541632213433",
   },
   acts: [
     {
@@ -41,12 +45,13 @@ export const meta: EventMetaDescriptor = {
       end: "20:25",
     },
   ],
-  updatedAt: "2026-12-03",
+  updatedAt: "2026-12-15",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [#あしたのたかねこ](https://x.com/takanenofficial/status/2132464541632213433)
   - [タイムテーブル公開 - 公式 X](https://x.com/takanenofficial/status/2128451687706972305)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2122650959117435037)
 `;
