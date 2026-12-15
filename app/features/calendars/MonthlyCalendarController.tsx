@@ -88,24 +88,38 @@ export const MonthlyCalendarController: React.FC<Props> = (props: Props) => {
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((m) => {
                         const navMonth = new NaiveMonth(y, m);
                         const isCurrent = month.equals(navMonth);
+                        const monthClassName =
+                          "flex h-9 items-center justify-center rounded-lg text-base whitespace-nowrap";
+                        const label = (
+                          <span className="mx-auto inline-block w-10 text-right">{m} 月</span>
+                        );
 
                         return (
                           <li key={m}>
-                            <CloseButton
-                              as={Link}
-                              to={{
-                                pathname: calendarMonthHref(navMonth),
-                                search: filter == EventFilterType.all ? "" : `?t=${filter}`,
-                                hash: `#${hash}`,
-                              }}
-                              data-current={isCurrent ? "" : undefined}
-                              className={clsx(
-                                "flex h-9 items-center justify-center rounded-lg text-base whitespace-nowrap hover:bg-zinc-100",
-                                "data-current:graceful-selected-item",
-                              )}
-                            >
-                              <span className="mx-auto inline-block w-10 text-right">{m} 月</span>
-                            </CloseButton>
+                            {isMonthInRange(navMonth, monthRange) ? (
+                              <CloseButton
+                                as={Link}
+                                to={{
+                                  pathname: calendarMonthHref(navMonth),
+                                  search: filter == EventFilterType.all ? "" : `?t=${filter}`,
+                                  hash: `#${hash}`,
+                                }}
+                                data-current={isCurrent ? "" : undefined}
+                                className={clsx(
+                                  monthClassName,
+                                  "hover:bg-zinc-100 data-current:graceful-selected-item",
+                                )}
+                              >
+                                {label}
+                              </CloseButton>
+                            ) : (
+                              <span
+                                aria-disabled="true"
+                                className={clsx(monthClassName, "text-zinc-300")}
+                              >
+                                {label}
+                              </span>
+                            )}
                           </li>
                         );
                       })}

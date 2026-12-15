@@ -26,7 +26,7 @@ interface Props {
 export const Calendar: React.FC<Props> = (props: Props) => {
   const { events, month, today, filter } = props;
 
-  const currentMonth = NaiveMonth.current();
+  const currentMonth = today.naiveMonth();
   const monthRange = calendarMonthRange(currentMonth);
 
   // スクロール位置の調整のために必要な値です。
@@ -37,11 +37,10 @@ export const Calendar: React.FC<Props> = (props: Props) => {
   // Swiper の initialSlide は名前とは裏腹に途中で値が変わるとスライド位置が
   // 変わってしまうため、初期値を保持しておく必要があります。
   const [{ startMonth, months, initialSlide }] = useState(() => {
-    const range = calendarMonthRange(NaiveMonth.current());
-    const calendarMonths = Array.from(iterateMonthsInRange(range));
-    const slideIndex = month.differenceInMonths(range.start);
+    const calendarMonths = Array.from(iterateMonthsInRange(monthRange));
+    const slideIndex = month.differenceInMonths(monthRange.start);
 
-    return { startMonth: range.start, months: calendarMonths, initialSlide: slideIndex };
+    return { startMonth: monthRange.start, months: calendarMonths, initialSlide: slideIndex };
   });
 
   const currentSlide = useMemo(() => {
