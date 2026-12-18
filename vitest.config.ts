@@ -13,5 +13,14 @@ export default defineConfig({
   ],
   test: {
     environment: "happy-dom",
+    environmentOptions: {
+      happyDOM: {
+        settings: {
+          // 埋め込み URL は DOM 上で検証し、iframe のページは取得しない。
+          enableIframePageLoading: true,
+          navigation: { disableChildFrameNavigation: true },
+        },
+      },
+    },
   },
 });
