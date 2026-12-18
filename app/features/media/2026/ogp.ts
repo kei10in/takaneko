@@ -2,6 +2,12 @@ import { OgpMediaDescriptor } from "../types.ts";
 
 export const Ogp2026: OgpMediaDescriptor[] = [
   {
+    mediaUrl: "https://strmweb.jp/archives/23502/",
+    publishedAt: "2026-12-02",
+    category: "article",
+    presents: ["涼海すう", "橋本桃呼", "東山恵里沙", "日向端ひな"],
+  },
+  {
     mediaUrl: "https://popteen.co.jp/media/91880/",
     publishedAt: "2026-12-01",
     category: "article",

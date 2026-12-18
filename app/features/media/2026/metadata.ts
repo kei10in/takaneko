@@ -2,6 +2,18 @@ import { MediaDetails } from "~/features/media/types.ts";
 
 export const metadata2026: MediaDetails[] = [
   {
+    kind: "ogp",
+    key: "https://strmweb.jp/archives/23502/",
+    title:
+      "高嶺のなでしこ 「1曲バズって有名になるなど色々な成功の仕方がある今の時代に、高嶺のなでしこらしい成功や正解を見つけ出したい」INTERVIEW",
+    authorName: "STREAM（ストリーム）",
+    publishedAt: "2026-12-02",
+    mediaUrl: "https://strmweb.jp/archives/23502/",
+    imageUrl: "https://strmweb.jp/home/wp-content/uploads/2026/12/DSC01773.jpg",
+    category: "article",
+    presents: ["東山恵里沙", "日向端ひな", "涼海すう", "橋本桃呼"],
+  },
+  {
     kind: "youtube",
     key: "HCcMDa8RgY8",
     title: "【表紙密着】クリスマスは〇〇と過ごします…♡1月号表紙撮影に密着！【Popteen】",
