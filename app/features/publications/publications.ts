@@ -73,7 +73,7 @@ import { nicola_2024年5月号 } from "./publications/nicola.ts";
 import { nonno_2024年10月号, nonno_2025年09月号 } from "./publications/non-no.ts";
 import { NYLON_JAPAN_2025年01月号 } from "./publications/NYLON JAPAN.ts";
 import { OutOfMusic_86, OutOfMusic_87, OutOfMusic_88 } from "./publications/Out of Music.ts";
-import { Ray_2024年11月号 } from "./publications/Ray.ts";
+import { Ray_2024年11月号, Ray_2027年2月号 } from "./publications/Ray.ts";
 import { SCawaii_2026年11月号, SCawaii_2026年2月号 } from "./publications/S Cawaii!.ts";
 import { Skream_2026年11月号 } from "./publications/Skream!.ts";
 import { SmartGirlsNextGenerations } from "./publications/smart girls next-generations.ts";
@@ -189,6 +189,7 @@ const publications: Publication[] = [
   OutOfMusic_87,
   OutOfMusic_88,
   Ray_2024年11月号,
+  Ray_2027年2月号,
   SCawaii_2026年2月号,
   SCawaii_2026年11月号,
   Skream_2026年11月号,
