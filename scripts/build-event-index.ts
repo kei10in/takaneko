@@ -1,5 +1,4 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { register } from "node:module";
 import { dirname } from "node:path";
 import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
 import { buildSetlistEvents } from "~/features/event-indexes/buildSetlistEvents.ts";
@@ -11,10 +10,10 @@ import { EventModule } from "~/features/events/eventModule.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
-
-register("@mdx-js/node-loader", import.meta.url);
+import { registerMdx } from "./lib/registerMdx.ts";
 
 const main = async () => {
+  registerMdx();
   const today = NaiveDate.todayInJapan();
   const events = await Events.importAllEventModules();
   buildSongToLiveMap(events, today);

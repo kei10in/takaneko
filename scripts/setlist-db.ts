@@ -1,13 +1,12 @@
 import * as csv from "@fast-csv/format";
 import fs, { writeFileSync } from "node:fs";
-import { register } from "node:module";
 import { buildSetlistRecords, type SetlistRecord } from "~/features/datasets/setlistRecords.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
-
-register("@mdx-js/node-loader", import.meta.url);
+import { registerMdx } from "./lib/registerMdx.ts";
 
 const main = async () => {
+  registerMdx();
   const today = NaiveDate.todayInJapan();
   const events = await Events.importAllEventModules();
   const records = buildSetlistRecords(events, today);

@@ -1,12 +1,11 @@
 import { glob } from "glob";
-import { register } from "node:module";
 import { EventMeta, validateEventMeta } from "~/features/events/eventMeta.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
+import { registerMdx } from "./lib/registerMdx.ts";
 import { createAnnouncePost } from "./lib/socialMedia.ts";
 
-register("@mdx-js/node-loader", import.meta.url);
-
 export const main = async () => {
+  registerMdx();
   const url = generateUrl();
   const bodies = await createRequestBodies();
   if (bodies.length == 0) {

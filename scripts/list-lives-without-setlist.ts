@@ -1,11 +1,10 @@
-import { register } from "node:module";
 import { getPerformedLiveActs, wasEventHeldBefore } from "~/features/events/performedActs.ts";
 import { NaiveDate } from "../app/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
-
-register("@mdx-js/node-loader", import.meta.url);
+import { registerMdx } from "./lib/registerMdx.ts";
 
 const main = async () => {
+  registerMdx();
   const today = NaiveDate.todayInJapan().toString();
   const events = await Events.importAllEventModules();
   // events: [slug, meta]

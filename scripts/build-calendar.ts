@@ -1,12 +1,10 @@
 import { createEvents, HeaderAttributes } from "ics";
 import * as fs from "node:fs";
-import { register } from "node:module";
 import { EventMeta } from "~/features/events/eventMeta.ts";
 import { EventType } from "~/features/events/EventType.ts";
 import { convertEventMetaToEventAttributes } from "~/features/events/ical.ts";
 import { Events } from "./lib/events.ts";
-
-register("@mdx-js/node-loader", import.meta.url);
+import { registerMdx } from "./lib/registerMdx.ts";
 
 const MeetsEvents: string[] = [
   EventType.LIVE,
@@ -31,6 +29,7 @@ const EventFilters: Record<string, { name: string; pred?: (meta: EventMeta) => b
 };
 
 const main = async () => {
+  registerMdx();
   const kind = process.argv[2];
   const output = process.argv[3];
   const filter = EventFilters[kind ?? "all"];

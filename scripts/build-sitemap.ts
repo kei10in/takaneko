@@ -1,6 +1,5 @@
 import Handlebars from "handlebars";
 import fs from "node:fs/promises";
-import { register } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { dedent } from "ts-dedent";
@@ -9,8 +8,7 @@ import { EventModule } from "~/features/events/eventModule.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { SitemapUrl, sitemapGroups } from "~/utils/sitemap/sitemap.ts";
 import { Events } from "./lib/events.ts";
-
-register("@mdx-js/node-loader", import.meta.url);
+import { registerMdx } from "./lib/registerMdx.ts";
 
 interface SitemapFile {
   filename: string;
@@ -78,6 +76,7 @@ export const writeSitemapFiles = async (
 };
 
 const main = async () => {
+  registerMdx();
   const eventRangeStart = new NaiveDate(TODAY.year - 1, TODAY.month, TODAY.day);
   const events = (await Events.importAllEventModules()).filter(
     (event) => NaiveDate.parseUnsafe(event.meta.date).compareTo(eventRangeStart) >= 0,
