@@ -3,8 +3,8 @@ import type { Connect, Plugin } from "vite";
 import { loadDevThumbnail } from "./loadDevThumbnail.ts";
 import { devThumbnailPrefix, parseDevThumbnailRequest } from "./parseDevThumbnailRequest.ts";
 
-export const createDevThumbnailMiddleware =
-  (): Connect.NextHandleFunction => async (req, res, next) => {
+export const createDevThumbnailMiddleware = () =>
+  (async (req, res, next) => {
     const requestUrl = req.url ?? "";
     if (!requestUrl.startsWith(devThumbnailPrefix)) {
       next();
@@ -49,7 +49,7 @@ export const createDevThumbnailMiddleware =
 
     res.setHeader("Content-Type", "image/webp");
     res.end(result.value);
-  };
+  }) satisfies Connect.NextHandleFunction;
 
 export const devThumbnail = (): Plugin => ({
   name: "takanekono/dev-thumbnail",

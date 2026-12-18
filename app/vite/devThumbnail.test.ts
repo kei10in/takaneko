@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { Transformer } from "@napi-rs/image";
-import { once } from "node:events";
-import { createServer, type Server } from "node:http";
+import { IncomingMessage, ServerResponse } from "node:http";
+import { Socket } from "node:net";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDevThumbnailMiddleware } from "./devThumbnail.ts";
 import { loadDevThumbnail } from "./loadDevThumbnail.ts";
@@ -9,59 +9,60 @@ import { loadDevThumbnail } from "./loadDevThumbnail.ts";
 const makeImage = (width: number, height: number) =>
   Transformer.fromRgbaPixels(Buffer.alloc(width * height * 4, 255), width, height).png();
 
+const mockSourceImage = (image: Buffer) =>
+  vi.mocked(fetch).mockResolvedValueOnce(new Response(Uint8Array.from(image)));
+
 const defaultOptions = "width=240,height=240,fit=contain,format=webp,quality=80";
 
 describe("開発用サムネイル配信", () => {
-  let server: Server;
-  let origin: string;
-  let images: Map<string, Buffer>;
-  let sourceRequests: string[];
+  const address = "127.0.0.1";
+  const port = 5173;
+  const origin = `http://${address}:${port}`;
+  const middleware = createDevThumbnailMiddleware();
 
-  beforeEach(async () => {
-    images = new Map();
-    sourceRequests = [];
-    const middleware = createDevThumbnailMiddleware();
-    server = createServer((req, res) => {
-      middleware(req, res, () => {
-        const url = req.url ?? "/";
-        sourceRequests.push(url);
-        const image = images.get(url);
-        if (image) {
-          res.setHeader("Content-Type", "image/png");
-          res.end(image);
-        } else if (url === "/redirect") {
-          res.writeHead(302, { Location: "/image.png" }).end();
-        } else if (url === "/external-redirect") {
-          res.writeHead(302, { Location: "https://example.com/image.png" }).end();
-        } else if (url === "/unavailable") {
-          res.writeHead(503).end();
-        } else if (url === "/disconnect") {
-          req.socket.destroy();
-        } else {
-          res.writeHead(404).end("next middleware");
-        }
-      });
+  beforeEach(() => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null, { status: 404 }));
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const expectSourceRequests = (...paths: string[]) => {
+    const requests = vi.mocked(fetch).mock.calls.map(([url]) => url);
+    expect(requests).toEqual(paths.map((path) => new URL(path, origin)));
+  };
+
+  const requestPath = async (path: string) => {
+    const socket = Object.defineProperties(new Socket(), {
+      localAddress: { value: address },
+      localPort: { value: port },
     });
-    server.listen(0, "127.0.0.1");
-    await once(server, "listening");
-    const address = server.address();
-    if (address === null || typeof address === "string") {
-      throw new Error("HTTP server did not start");
-    }
-    origin = `http://127.0.0.1:${address.port}`;
-  });
+    const req = new IncomingMessage(socket);
+    req.url = path;
+    req.headers.host = `${address}:${port}`;
+    const res = new ServerResponse(req);
+    const end = vi.spyOn(res, "end");
+    const next = vi.fn();
 
-  afterEach(async () => {
-    if (server?.listening) {
-      await new Promise<void>((resolve, reject) => {
-        server.close((error) => (error ? reject(error) : resolve()));
-        server.closeAllConnections();
-      });
-    }
-  });
+    await middleware(req, res, next);
+
+    return {
+      status: res.statusCode,
+      headers: res.getHeaders(),
+      next,
+      image() {
+        const body = end.mock.calls[0]?.[0];
+        if (!Buffer.isBuffer(body)) {
+          throw new Error("Expected an image response body");
+        }
+        return body;
+      },
+    };
+  };
 
   const request = (src = "image.png", options = defaultOptions) =>
-    fetch(`${origin}/cdn-cgi/image/${options}/${src}`);
+    requestPath(`/cdn-cgi/image/${options}/${src}`);
 
   it.each([
     [800, 400, 240, 240, 240, 120],
@@ -72,26 +73,26 @@ describe("開発用サムネイル配信", () => {
   ])(
     "%i×%i の画像を %i×%i の枠に収める",
     async (width, height, targetWidth, targetHeight, expectedWidth, expectedHeight) => {
-      images.set("/image.png", await makeImage(width, height));
+      mockSourceImage(await makeImage(width, height));
       const response = await request(
         "image.png",
         `width=${targetWidth},height=${targetHeight},fit=contain,format=webp,quality=80`,
       );
       expect(response.status).toBe(200);
-      expect(response.headers.get("content-type")).toBe("image/webp");
-      expect(response.headers.get("cache-control")).toBe("no-store");
-      const output = Buffer.from(await response.arrayBuffer());
+      expect(response.headers["content-type"]).toBe("image/webp");
+      expect(response.headers["cache-control"]).toBe("no-store");
+      const output = response.image();
       expect(output.subarray(8, 12).toString()).toBe("WEBP");
       expect(await new Transformer(output).metadata()).toMatchObject({
         width: expectedWidth,
         height: expectedHeight,
       });
-      expect(sourceRequests).toEqual(["/image.png"]);
+      expectSourceRequests("/image.png");
     },
   );
 
   it("オプションの順番に依存しない", async () => {
-    images.set("/image.png", await makeImage(800, 400));
+    mockSourceImage(await makeImage(800, 400));
     expect(
       (await request("image.png", "quality=80,format=webp,height=240,fit=contain,width=240"))
         .status,
@@ -101,10 +102,10 @@ describe("開発用サムネイル配信", () => {
   it.each(["image.png", "/image.png", "absolute"])(
     "元画像 %s を自身の HTTP サーバーから取得する",
     async (source) => {
-      images.set("/image.png", await makeImage(100, 100));
+      mockSourceImage(await makeImage(100, 100));
       const response = await request(source === "absolute" ? `${origin}/image.png` : source);
       expect(response.status).toBe(200);
-      expect(sourceRequests).toEqual(["/image.png"]);
+      expectSourceRequests("/image.png");
     },
   );
 
@@ -114,12 +115,14 @@ describe("開発用サムネイル配信", () => {
         index % 4 === 3 ? 255 : (index * 17 + Math.floor(index / 1024)) % 256,
       ),
     );
-    images.set("/image.png", await Transformer.fromRgbaPixels(pixels, 256, 256).png());
+    const image = await Transformer.fromRgbaPixels(pixels, 256, 256).png();
+    mockSourceImage(image);
+    mockSourceImage(image);
     const low = await request("image.png", defaultOptions.replace("quality=80", "quality=1"));
     const high = await request("image.png", defaultOptions.replace("quality=80", "quality=100"));
     expect(low.status).toBe(200);
     expect(high.status).toBe(200);
-    expect(Buffer.from(await low.arrayBuffer())).not.toEqual(Buffer.from(await high.arrayBuffer()));
+    expect(low.image()).not.toEqual(high.image());
   });
 
   it("EXIF の向きを補正してから指定サイズに収める", async () => {
@@ -133,32 +136,33 @@ describe("開発用サムネイル配信", () => {
       "ffe1002245786966000049492a0008000000010012010300010000000600000000000000",
       "hex",
     );
-    images.set("/rotated.jpg", Buffer.concat([jpeg.subarray(0, 2), exif, jpeg.subarray(2)]));
+    mockSourceImage(Buffer.concat([jpeg.subarray(0, 2), exif, jpeg.subarray(2)]));
     const response = await request("rotated.jpg");
     expect(response.status).toBe(200);
-    expect(
-      await new Transformer(Buffer.from(await response.arrayBuffer())).metadata(),
-    ).toMatchObject({ width: 120, height: 240 });
+    expect(await new Transformer(response.image()).metadata()).toMatchObject({
+      width: 120,
+      height: 240,
+    });
   });
 
   it.each([false, true])(
     "日本語・予約文字とクエリを保持して取得する（絶対 URL: %s）",
     async (absolute) => {
       const source = `${encodeURIComponent("写真 1&2#3+?,%.png")}?version=2&name=a%3Fb`;
-      images.set(`/${source}`, await makeImage(100, 100));
+      mockSourceImage(await makeImage(100, 100));
       expect((await request(absolute ? `${origin}/${source}` : source)).status).toBe(200);
-      expect(sourceRequests).toEqual([`/${source}`]);
+      expectSourceRequests(`/${source}`);
     },
   );
 
   it("元画像の更新を次のリクエストに反映する", async () => {
-    images.set("/image.png", await makeImage(800, 400));
-    const before = Buffer.from(await (await request()).arrayBuffer());
-    images.set("/image.png", await makeImage(400, 800));
-    const after = Buffer.from(await (await request()).arrayBuffer());
+    mockSourceImage(await makeImage(800, 400));
+    const before = (await request()).image();
+    mockSourceImage(await makeImage(400, 800));
+    const after = (await request()).image();
     expect(await new Transformer(before).metadata()).toMatchObject({ width: 240, height: 120 });
     expect(await new Transformer(after).metadata()).toMatchObject({ width: 120, height: 240 });
-    expect(sourceRequests).toEqual(["/image.png", "/image.png"]);
+    expectSourceRequests("/image.png", "/image.png");
   });
 
   it.each([
@@ -179,7 +183,7 @@ describe("開発用サムネイル配信", () => {
     `${defaultOptions},`,
   ])("不正・未対応のオプション %s は取得前に拒否する", async (options) => {
     expect((await request("image.png", options)).status).toBe(400);
-    expect(sourceRequests).toEqual([]);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -190,14 +194,14 @@ describe("開発用サムネイル配信", () => {
     "%ZZ.png",
   ])("不正な元画像 %s を取得前に拒否する", async (source) => {
     expect((await request(source)).status).toBe(400);
-    expect(sourceRequests).toEqual([]);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("異なるポートの元画像は取得しない", async () => {
     const source = new URL("/image.png", origin);
     source.port = source.port === "80" ? "81" : "80";
     expect((await request(source.href)).status).toBe(400);
-    expect(sourceRequests).toEqual([]);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it.each([false, true])(
@@ -205,32 +209,55 @@ describe("開発用サムネイル配信", () => {
     async (absolute) => {
       const source = `/cdn-cgi/image/${defaultOptions}/image.png`;
       expect((await request(absolute ? `${origin}${source}` : source)).status).toBe(400);
-      expect(sourceRequests).toEqual([]);
+      expect(fetch).not.toHaveBeenCalled();
     },
   );
 
-  it.each(["redirect", "external-redirect", "unavailable", "disconnect"])(
-    "元画像の取得失敗 %s は 502 を返す",
-    async (source) => {
-      expect((await request(source)).status).toBe(502);
-      expect(sourceRequests).toEqual([`/${source}`]);
+  it.each(["/image.png", "https://example.com/image.png"])(
+    "元画像のリダイレクト先 %s を取得せず 502 を返す",
+    async (location) => {
+      vi.mocked(fetch).mockResolvedValueOnce(
+        new Response(null, {
+          status: 302,
+          headers: { location },
+        }),
+      );
+      expect((await request()).status).toBe(502);
+      expectSourceRequests("/image.png");
+      expect(fetch).toHaveBeenCalledWith(
+        new URL("/image.png", origin),
+        expect.objectContaining({
+          redirect: "manual",
+        }),
+      );
     },
   );
+
+  it("元画像の取得が 503 を返した場合は 502 を返す", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }));
+    expect((await request()).status).toBe(502);
+  });
+
+  it("元画像の取得で通信エラーが発生した場合は 502 を返す", async () => {
+    vi.mocked(fetch).mockRejectedValueOnce(new Error("Connection closed"));
+    expect((await request()).status).toBe(502);
+  });
 
   it("存在しない画像は 404 を返す", async () => {
     expect((await request("missing.png")).status).toBe(404);
   });
 
   it("変換できない画像は 500 を返す", async () => {
-    images.set("/broken.png", Buffer.from("not an image"));
+    mockSourceImage(Buffer.from("not an image"));
     expect((await request("broken.png")).status).toBe(500);
   });
 
   it.each(["/__thumbnail?src=image.png&size=240", "/cdn-cgi/other", "/other"])(
     "対象外の URL %s は後続に渡す",
     async (url) => {
-      expect(await (await fetch(`${origin}${url}`)).text()).toBe("next middleware");
-      expect(sourceRequests).toEqual([url]);
+      const { next } = await requestPath(url);
+      expect(next).toHaveBeenCalledOnce();
+      expect(fetch).not.toHaveBeenCalled();
     },
   );
 });
