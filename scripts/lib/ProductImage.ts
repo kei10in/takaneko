@@ -1,8 +1,39 @@
-import { Transformer } from "@napi-rs/image";
-import { createCanvas, loadImage } from "canvas";
+import { fork } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 import type { ImagePosition } from "~/features/products/product.ts";
 import { Size } from "~/utils/types/Size.ts";
+import type { RenderProductImageRequest } from "./renderProductImage.ts";
+
+const renderInChildProcess = (request: RenderProductImageRequest): Promise<Buffer> =>
+  new Promise((resolve, reject) => {
+    // macOS では canvas と sharp が同じ Objective-C クラスを登録する。
+    const script = path.resolve(import.meta.dirname, "renderProductImage.ts");
+    const renderer = fork(script, {
+      execArgv: [],
+      serialization: "advanced",
+    });
+    let result: unknown;
+    renderer.once("message", (message: unknown) => {
+      result = message;
+    });
+    renderer.once("error", reject);
+    renderer.once("close", (code, signal) => {
+      if (result instanceof Error) {
+        reject(result);
+      } else if (code === 0 && Buffer.isBuffer(result)) {
+        resolve(result);
+      } else {
+        reject(new Error(`画像生成プロセスから結果を受け取れませんでした (${signal ?? code})。`));
+      }
+    });
+    renderer.send(request, (error) => {
+      if (error) {
+        renderer.kill();
+        reject(error);
+      }
+    });
+  });
 
 export class ProductImage {
   readonly frame: Size;
@@ -82,32 +113,8 @@ export class ProductImage {
     positions: ImagePosition[];
     size: Size;
   }> {
-    const canvas = createCanvas(this.size.width, this.size.height);
-    const context = canvas.getContext("2d");
-    context.fillStyle = "white";
-    context.fillRect(0, 0, this.size.width, this.size.height);
-
     const positions = this.photoRects();
-
-    for (const [index, file] of this.files.entries()) {
-      const pos = positions[index];
-      const { x, y, width, height } = pos;
-
-      const image = await loadImage(file);
-      const scale = Math.min(image.naturalWidth / width, image.naturalHeight / height);
-
-      const crop = {
-        x: (image.naturalWidth - width * scale) / 2,
-        y: (image.naturalHeight - height * scale) / 2,
-        width: width * scale,
-        height: height * scale,
-      };
-
-      context.drawImage(image, crop.x, crop.y, crop.width, crop.height, x, y, width, height);
-    }
-
-    const png = canvas.toBuffer("image/png");
-    const buffer = await new Transformer(png).webp(95);
+    const buffer = await renderInChildProcess({ files: this.files, positions, size: this.size });
     return { buffer, positions, size: this.size };
   }
 
