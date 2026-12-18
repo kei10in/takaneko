@@ -37,16 +37,18 @@ export const meta: EventMetaDescriptor = {
         start: "18:30",
         end: "",
         lanes: ["日向端ひな", "籾山ひめり"],
+        costume: "A World in Our Colors 衣装",
       },
       {
         title: "2部 個別特典会",
         start: "19:30",
         end: "",
         lanes: ["橋本桃呼", "葉月紗蘭"],
+        costume: "A World in Our Colors 衣装",
       },
     ],
   },
-  updatedAt: "2026-11-20",
+  updatedAt: "2026-12-18",
 };
 
 export const content = /* md */ `
@@ -58,6 +60,8 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [開催報告 - 公式 X](https://x.com/takanenofficial/status/2133562866934657131)
+  - [#きょうのたかねこ - 公式 X](https://x.com/takanenofficial/status/2133419417686172106)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2123665141783019785)
   - [告知 - HMV&BOOKS SHIBUYA X](https://x.com/HmvBooksShibuya/status/2123612300883976589)
   - [イベント詳細 - HMV&BOOKS](https://www.hmv.co.jp/store/event/56722/)

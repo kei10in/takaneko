@@ -37,16 +37,18 @@ export const meta: EventMetaDescriptor = {
         start: "18:30",
         end: "",
         lanes: ["涼海すう", "松本ももな"],
+        costume: "A World in Our Colors 衣装",
       },
       {
         title: "2部 個別特典会",
         start: "19:30",
         end: "",
         lanes: ["城月菜央", "東山恵里沙"],
+        costume: "A World in Our Colors 衣装",
       },
     ],
   },
-  updatedAt: "2026-11-20",
+  updatedAt: "2026-12-18",
 };
 
 export const content = /* md */ `
@@ -58,6 +60,8 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [開催報告 - 公式 X](https://x.com/takanenofficial/status/2133174049744539975)
+  - [#きょうのたかねこ - 公式 X](https://x.com/takanenofficial/status/2133049480853508429)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2123665141783019785)
   - [告知 - HMV&BOOKS SHIBUYA X](https://x.com/HmvBooksShibuya/status/2123612300883976589)
   - [イベント詳細 - HMV&BOOKS](https://www.hmv.co.jp/store/event/56721/)
