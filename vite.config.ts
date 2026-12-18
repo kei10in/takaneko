@@ -4,6 +4,7 @@ import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import gfm from "remark-gfm";
 import { defineConfig } from "vite";
+import devtoolsJson from "vite-plugin-devtools-json";
 import Inspect from "vite-plugin-inspect";
 import { allowBrTags } from "./app/utils/rehype/allowBrTags.ts";
 import { gfmAlert } from "./app/utils/rehype/gfmAlert.ts";
@@ -15,6 +16,7 @@ export default defineConfig({
   },
   plugins: [
     Inspect(),
+    devtoolsJson(),
     takanekono(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tailwindcss(),
