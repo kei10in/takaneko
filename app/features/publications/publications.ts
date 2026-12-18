@@ -50,6 +50,7 @@ import {
   LARME_068,
   LARME_069,
   LARME_070,
+  LARME_071,
 } from "./publications/LARME.ts";
 import {
   MARQUEE_Vol148,
@@ -163,6 +164,7 @@ const publications: Publication[] = [
   LARME_068,
   LARME_069,
   LARME_070,
+  LARME_071,
   MARQUEE_Vol148,
   MARQUEE_Vol149,
   MARQUEE_Vol150,

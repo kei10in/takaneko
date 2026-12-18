@@ -1,5 +1,48 @@
 import { Publication } from "../types.ts";
 
+export const LARME_071: Publication = {
+  slug: "LARME 071",
+  name: "LARME 071 Winter 2027",
+  date: "2026-12-17",
+  kind: "magazines",
+  publisher: "LARME",
+  listPrice: 891,
+  priceWithTax: 980,
+  code: [{ kind: "JAN", value: "4912193330276" }],
+  url: "https://larme.co/magazine/2694/",
+  coverImages: [
+    {
+      path: "/publications/2026/2026-12-17_LARME071.jpg",
+      ref: "https://larme.co/magazine/2694/",
+    },
+    {
+      path: "/publications/2026/2026-12-17_LARME071_逃げ水あむ特装版.png",
+      ref: "https://larme.co/topic/2690/",
+    },
+    {
+      path: "/publications/2026/2026-12-17_LARME071_百瀬羽唯花特装版.jpg",
+      ref: "https://larme-bite.com/collections/book/products/larme071-momose-uika",
+    },
+    {
+      path: "/publications/2026/2026-12-17_LARME071_ME-I特装版.jpg",
+      ref: "https://x.com/larmemagazine/status/2133034385142370435",
+    },
+    {
+      path: "/publications/2026/2026-12-17_LARME071_逃げ水あむ特装版_裏表紙.png",
+      ref: "https://larme.co/topic/2690/",
+    },
+  ],
+  ebooks: undefined,
+  featuredMembers: ["城月菜央", "松本ももな"],
+  officialTwitter: "https://x.com/takanenofficial/status/2133464713468272736",
+  links: [
+    {
+      text: "発売告知 - LARME X",
+      url: "https://x.com/larmemagazine/status/2132717299006333072",
+    },
+  ],
+};
+
 export const LARME_070: Publication = {
   slug: "LARME 070",
   name: "LARME 070",
