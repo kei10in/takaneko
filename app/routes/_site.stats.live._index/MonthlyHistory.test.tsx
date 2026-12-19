@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "~/components/charts/chartTestUtils.ts";
 import { MonthlyHistory } from "./MonthlyHistory.tsx";
 
 const readYAxisTicks = () =>
@@ -8,13 +9,11 @@ const readYAxisTicks = () =>
   ).map((tick) => tick.textContent);
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    if (this.tagName === "SPAN") {
+  mockChartLayout((element) => {
+    if (element.tagName === "SPAN") {
       return new DOMRect(0, 0, 24, 12);
     }
-    return new DOMRect(0, 0, 640, this.classList.contains("recharts-legend-wrapper") ? 24 : 256);
+    return new DOMRect(0, 0, 640, element.classList.contains("recharts-legend-wrapper") ? 24 : 256);
   });
 });
 afterEach(() => {

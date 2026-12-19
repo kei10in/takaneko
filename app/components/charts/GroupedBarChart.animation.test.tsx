@@ -1,13 +1,12 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "./chartTestUtils.ts";
 import { GroupedBarChart } from "./GroupedBarChart.tsx";
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    return new DOMRect(0, 0, 640, this.classList.contains("recharts-legend-wrapper") ? 24 : 256);
+  mockChartLayout((element) => {
+    return new DOMRect(0, 0, 640, element.classList.contains("recharts-legend-wrapper") ? 24 : 256);
   });
 });
 

@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "./chartTestUtils.ts";
 import { PercentStackedBarChart } from "./PercentStackedBarChart.tsx";
 import type { ChartRow, PercentChartSeries } from "./types.ts";
 
@@ -18,10 +19,8 @@ const data: ChartRow[] = [
 ];
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    return new DOMRect(0, 0, 640, this.classList.contains("recharts-legend-wrapper") ? 24 : 256);
+  mockChartLayout((element) => {
+    return new DOMRect(0, 0, 640, element.classList.contains("recharts-legend-wrapper") ? 24 : 256);
   });
 });
 afterEach(() => {

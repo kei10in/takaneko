@@ -11,6 +11,7 @@ import {
 import { createRoutesStub } from "react-router";
 import { AnimationControllerProvider, type AnimationController } from "recharts";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "~/components/charts/chartTestUtils.ts";
 import * as SongStatsRoute from "./route.tsx";
 
 vi.mock("~/features/songs/songs.ts", async () => {
@@ -195,13 +196,11 @@ it("選択した日付に該当する曲がない場合は両方のグラフを�
 });
 
 const mockChartDimensions = () => {
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    if (this.tagName === "SPAN") {
+  mockChartLayout((element) => {
+    if (element.tagName === "SPAN") {
       return new DOMRect(0, 0, 28, 12);
     }
-    return new DOMRect(0, 0, 280, this.classList.contains("recharts-legend-wrapper") ? 24 : 320);
+    return new DOMRect(0, 0, 280, element.classList.contains("recharts-legend-wrapper") ? 24 : 320);
   });
 };
 

@@ -1,13 +1,12 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "./chartTestUtils.ts";
 import { GroupedBarChart } from "./GroupedBarChart.tsx";
 import { StackedBarChart } from "./StackedBarChart.tsx";
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    return new DOMRect(0, 0, 640, this.classList.contains("recharts-legend-wrapper") ? 24 : 256);
+  mockChartLayout((element) => {
+    return new DOMRect(0, 0, 640, element.classList.contains("recharts-legend-wrapper") ? 24 : 256);
   });
 });
 afterEach(() => {
@@ -26,14 +25,12 @@ const barWidth = (name: string) =>
 it.each([320, 960])(
   "幅 %i pxで同じ期間数と系列数のグループ棒と積み上げ棒の太さがそろう",
   async (width) => {
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-      this: HTMLElement,
-    ) {
+    mockChartLayout((element) => {
       return new DOMRect(
         0,
         0,
         width,
-        this.classList.contains("recharts-legend-wrapper") ? 24 : 320,
+        element.classList.contains("recharts-legend-wrapper") ? 24 : 320,
       );
     });
     const props = {

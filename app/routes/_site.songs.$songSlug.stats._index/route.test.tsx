@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Outlet, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { mockChartLayout } from "~/components/charts/chartTestUtils.ts";
 import type { LiveType } from "~/features/events/EventType.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { LivesForSong, SimpleSongActivity } from "~/features/stats/songs/lives.ts";
@@ -10,9 +11,7 @@ import Component from "./route.tsx";
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(2026, 9, 31, 12));
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(0, 0, 640, 256),
-  );
+  mockChartLayout(() => new DOMRect(0, 0, 640, 256));
 });
 afterEach(() => {
   cleanup();

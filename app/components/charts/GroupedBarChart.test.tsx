@@ -1,16 +1,15 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { AnimationControllerProvider, type AnimationController } from "recharts";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "./chartTestUtils.ts";
 import { GroupedBarChart } from "./GroupedBarChart.tsx";
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    if (this.getAttribute("role") === "tooltip") {
+  mockChartLayout((element) => {
+    if (element.getAttribute("role") === "tooltip") {
       return new DOMRect(0, 0, 180, 64);
     }
-    return new DOMRect(0, 0, 640, this.classList.contains("recharts-legend-wrapper") ? 24 : 256);
+    return new DOMRect(0, 0, 640, element.classList.contains("recharts-legend-wrapper") ? 24 : 256);
   });
 });
 
@@ -294,14 +293,12 @@ it("バーには数値ラベルを表示せず、チップで各系列の値を�
 it.each([320, 640, 1200])(
   "画面幅 %i pxでも、バーの75％を重ねて左右順と最大幅を維持する",
   async (width) => {
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-      this: HTMLElement,
-    ) {
+    mockChartLayout((element) => {
       return new DOMRect(
         0,
         0,
         width,
-        this.classList.contains("recharts-legend-wrapper") ? 24 : 256,
+        element.classList.contains("recharts-legend-wrapper") ? 24 : 256,
       );
     });
     render(
