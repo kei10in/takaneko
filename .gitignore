@@ -19,6 +19,7 @@ node_modules
 /public/build
 .env
 
+/.cloudflare/
 .wrangler
 
 # pnpm
