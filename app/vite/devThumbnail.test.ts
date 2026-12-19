@@ -33,7 +33,7 @@ describe("開発用サムネイル配信", () => {
     expect(requests).toEqual(paths.map((path) => new URL(path, origin)));
   };
 
-  const requestPath = async (path: string) => {
+  const requestPath = async (path: string, prepareResponse?: (res: ServerResponse) => void) => {
     const socket = Object.defineProperties(new Socket(), {
       localAddress: { value: address },
       localPort: { value: port },
@@ -45,7 +45,16 @@ describe("開発用サムネイル配信", () => {
     const end = vi.spyOn(res, "end");
     const next = vi.fn();
 
-    await middleware(req, res, next);
+    await new Promise<void>((resolve) => {
+      end.mockImplementation(() => {
+        resolve();
+        return res;
+      });
+      next.mockImplementation(() => resolve());
+      prepareResponse?.(res);
+
+      middleware(req, res, next);
+    });
 
     return {
       status: res.statusCode,
@@ -81,6 +90,7 @@ describe("開発用サムネイル配信", () => {
       expect(response.status).toBe(200);
       expect(response.headers["content-type"]).toBe("image/webp");
       expect(response.headers["cache-control"]).toBe("no-store");
+      expect(response.next).not.toHaveBeenCalled();
       const output = response.image();
       expect(output.subarray(8, 12).toString()).toBe("WEBP");
       expect(await new Transformer(output).metadata()).toMatchObject({
@@ -252,11 +262,23 @@ describe("開発用サムネイル配信", () => {
     expect((await request("broken.png")).status).toBe(500);
   });
 
+  it("非同期処理中の予期しないエラーを後続のエラーハンドラーに渡す", async () => {
+    mockSourceImage(await makeImage(100, 100));
+    const error = new Error("Failed to send thumbnail");
+    const { next } = await requestPath(`/cdn-cgi/image/${defaultOptions}/image.png`, (res) => {
+      vi.spyOn(res, "end").mockImplementationOnce(() => {
+        throw error;
+      });
+    });
+
+    expect(next).toHaveBeenCalledExactlyOnceWith(error);
+  });
+
   it.each(["/__thumbnail?src=image.png&size=240", "/cdn-cgi/other", "/other"])(
     "対象外の URL %s は後続に渡す",
     async (url) => {
       const { next } = await requestPath(url);
-      expect(next).toHaveBeenCalledOnce();
+      expect(next).toHaveBeenCalledExactlyOnceWith();
       expect(fetch).not.toHaveBeenCalled();
     },
   );
