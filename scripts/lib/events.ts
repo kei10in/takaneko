@@ -6,9 +6,14 @@ import { EventRepository } from "~/features/events/EventRepository.ts";
 const importGlob = (): Record<string, () => Promise<unknown>> => {
   const scriptDir = import.meta.dirname;
   const eventsDir = path.resolve(scriptDir, "..", "..", "app", "features", "events");
+  // イベントの索引が従来どおり新しい日付から並ぶよう、パスを降順にそろえる。
+  const files = glob
+    .sync(`${eventsDir.replace(/\\/gu, "/")}/*/**/*.{mdx,tsx,ts}`)
+    .toSorted()
+    .toReversed();
 
   return Object.fromEntries(
-    glob.sync(`${eventsDir.replace(/\\/gu, "/")}/*/**/*.{mdx,tsx,ts}`).map((f) => {
+    files.map((f) => {
       return [path.basename(f), () => import(pathToFileURL(f).href)];
     }),
   );
