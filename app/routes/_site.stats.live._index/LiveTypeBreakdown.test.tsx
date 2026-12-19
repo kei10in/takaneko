@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "~/components/charts/chartTestUtils.ts";
 import type { EventHistoryData } from "~/features/live-stats/eventHistory.ts";
 import { LiveTypeBreakdown } from "./LiveTypeBreakdown.tsx";
 
@@ -66,10 +67,8 @@ const data: EventHistoryData = {
 };
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    return new DOMRect(0, 0, 640, this.classList.contains("recharts-legend-wrapper") ? 24 : 256);
+  mockChartLayout((element) => {
+    return new DOMRect(0, 0, 640, element.classList.contains("recharts-legend-wrapper") ? 24 : 256);
   });
 });
 

@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import { mockChartLayout } from "~/components/charts/chartTestUtils.ts";
 import { RepertoireHistory } from "./RepertoireHistory.tsx";
 
 afterEach(() => {
@@ -14,13 +15,11 @@ const yAxisLabels = () =>
   );
 
 it("活動年と西暦の積み上げ最大値が異なっても、Y軸の目盛りをそろえる", async () => {
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
-    this: HTMLElement,
-  ) {
-    if (this.tagName === "SPAN") {
+  mockChartLayout((element) => {
+    if (element.tagName === "SPAN") {
       return new DOMRect(0, 0, 20, 12);
     }
-    return new DOMRect(0, 0, 640, this.classList.contains("recharts-legend-wrapper") ? 24 : 320);
+    return new DOMRect(0, 0, 640, element.classList.contains("recharts-legend-wrapper") ? 24 : 320);
   });
   render(
     <RepertoireHistory
