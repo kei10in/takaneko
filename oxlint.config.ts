@@ -18,11 +18,10 @@ export default defineConfig({
   },
   ignorePatterns: [
     ".react-router/",
-    ".wrangler/",
+    ".cloudflare/",
     "build/",
     "images/",
     "oxlint.config.ts",
-    "worker-configuration.d.ts",
     "!**/.server",
     "!**/.client",
     "**/*-template.tsx",

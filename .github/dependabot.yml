@@ -22,7 +22,7 @@ updates:
       cloudflare:
         patterns:
           - "@cloudflare/vite-plugin"
-          - "wrangler"
+          - "cf"
       react-and-react-dom:
         patterns:
           - "react"
