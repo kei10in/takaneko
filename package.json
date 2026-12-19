@@ -6,6 +6,7 @@
   "scripts": {
     "build": "react-router build",
     "deploy": "cf deploy",
+    "preview": "cf previews deploy",
     "dev": "react-router dev",
     "format": "prettier --write app",
     "lint": "oxlint app/ scripts/",
