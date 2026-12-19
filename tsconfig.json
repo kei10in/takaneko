@@ -1,5 +1,6 @@
 {
   "include": [
+    ".cloudflare/types/index.d.ts",
     ".react-router/types/**/*",
     "app/**/*.ts",
     "app/**/*.tsx",
@@ -7,6 +8,7 @@
     "app/**/.server/**/*.tsx",
     "app/**/.client/**/*.ts",
     "app/**/.client/**/*.tsx",
+    "cloudflare.config.ts",
     "workers/**/*.ts",
     "env.d.ts",
     "oxlint.config.ts",
@@ -18,7 +20,7 @@
   "exclude": [],
   "compilerOptions": {
     "lib": ["DOM", "ES2023"],
-    "types": ["vite/client", "mdx", "./worker-configuration.d.ts"],
+    "types": ["vite/client", "mdx"],
     "isolatedModules": true,
     "esModuleInterop": true,
     "jsx": "react-jsx",

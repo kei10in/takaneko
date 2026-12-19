@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
-    "deploy": "wrangler deploy",
+    "deploy": "cf deploy",
     "dev": "react-router dev",
     "format": "prettier --write app",
     "lint": "oxlint app/ scripts/",
     "start": "vite preview",
-    "cf-typegen": "wrangler types",
+    "cf-typegen": "cf workers types",
     "typecheck": "pnpm run cf-typegen && react-router typegen && tsc"
   },
   "dependencies": {
@@ -50,7 +50,7 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.1",
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@fast-csv/format": "^5.0.8",
     "@googleapis/youtube": "^40.0.2",
     "@mdx-js/mdx": "^3.1.1",
@@ -72,6 +72,7 @@
     "@types/twitter-text": "^3.1.10",
     "@types/ua-parser-js": "^0.7.39",
     "canvas": "^3.2.3",
+    "cf": "^1.1.0",
     "cli-progress": "^3.12.0",
     "commander": "^15.0.0",
     "embla-carousel": "9.0.0-rc04",
@@ -100,8 +101,7 @@
     "vite": "^8.3.7",
     "vite-plugin-devtools-json": "^1.1.2",
     "vite-plugin-inspect": "^12.1.0",
-    "vitest": "^5.0.5",
-    "wrangler": "^4.171.1"
+    "vitest": "^5.0.5"
   },
   "packageManager": "pnpm@11.25.0",
   "devEngines": {

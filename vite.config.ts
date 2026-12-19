@@ -18,7 +18,7 @@ export default defineConfig({
     Inspect(),
     devtoolsJson(),
     takanekono(),
-    cloudflare({ viteEnvironment: { name: "ssr" } }),
+    cloudflare(),
     tailwindcss(),
     mdx({
       remarkPlugins: [gfm, allowBrTags],

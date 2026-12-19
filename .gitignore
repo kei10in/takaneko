@@ -19,8 +19,8 @@ node_modules
 /public/build
 .env
 
+/.cloudflare/
 .wrangler
-/worker-configuration.d.ts
 
 # pnpm
 .pnpm-store
