@@ -20,6 +20,7 @@ node_modules
 .env
 
 .wrangler
+/worker-configuration.d.ts
 
 # pnpm
 .pnpm-store

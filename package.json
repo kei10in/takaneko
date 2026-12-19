@@ -11,7 +11,7 @@
     "lint": "oxlint app/ scripts/",
     "start": "vite preview",
     "cf-typegen": "wrangler types",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "pnpm run cf-typegen && react-router typegen && tsc"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
