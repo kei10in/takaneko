@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
-    "deploy": "pnpm run build && wrangler deploy",
+    "deploy": "wrangler deploy",
     "dev": "react-router dev",
     "format": "prettier --write app",
     "lint": "oxlint app/ scripts/",
