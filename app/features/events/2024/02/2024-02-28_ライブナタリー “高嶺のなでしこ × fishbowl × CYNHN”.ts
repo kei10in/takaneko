@@ -30,7 +30,7 @@ export const meta: EventMetaDescriptor = {
       "すきっちゅーの！",
       "ファンサ",
       "アンコール",
-      "[コラボ]可愛くてごめん: 高嶺のなでしこ、星野一成",
+      "[コラボ]可愛くてごめん (高嶺のなでしこ、星野一成)",
     ],
     url: "https://x.com/Mikuru_hositani/status/1762822434271772984",
     links: [

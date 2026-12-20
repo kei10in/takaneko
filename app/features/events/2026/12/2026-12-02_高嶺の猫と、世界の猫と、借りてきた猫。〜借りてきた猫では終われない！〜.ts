@@ -53,7 +53,7 @@ export const meta: EventMetaDescriptor = {
         "花は誓いを忘れない",
         "I’M YOUR IDOL",
         "セクション: コラボステージ",
-        "[コラボ][撮影可能]ファンサ: 高嶺のなでしこ、なみだ色の消しごむ",
+        "[コラボ][撮影可能]ファンサ (高嶺のなでしこ、なみだ色の消しごむ)",
       ],
       links: ["https://x.com/takanenofficial/status/2128100619856609434"],
     },
