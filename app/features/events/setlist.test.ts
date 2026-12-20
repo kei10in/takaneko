@@ -147,9 +147,9 @@ describe("parseSetlist", () => {
   );
 
   it.each([
-    " [初披露] [Cover: Original Artist] Song F: 葉月紗蘭、東山恵里沙",
-    "[カバー: Original Artist][初披露]Song F: 葉月紗蘭、東山恵里沙",
-    "[タグ1][初披露][タグ2: 補足][Cover: Original Artist]Song F: 葉月紗蘭、東山恵里沙",
+    " [初披露] [Cover: Original Artist] Song F (葉月紗蘭、東山恵里沙)",
+    "[カバー: Original Artist][初披露]Song F (葉月紗蘭、東山恵里沙)",
+    "[タグ1][初披露][タグ2: 補足][Cover: Original Artist]Song F (葉月紗蘭、東山恵里沙)",
   ])("%s から初披露、カバー、歌唱メンバーを読み取る", (input) => {
     const result = parseSetlist([input]);
     expect(result).toMatchObject([
@@ -170,36 +170,86 @@ describe("parseSetlist", () => {
   });
 
   it("曲名の後ろに出演者名がなければ出演者指定を省略する", () => {
-    expect(parseSetlist(["Song A: ", "Song B"])).toMatchObject([
+    expect(parseSetlist(["Song A ()", "Song B"])).toMatchObject([
       { kind: "song", songTitle: "Song A", performers: undefined },
       { kind: "song", songTitle: "Song B", performers: undefined },
     ]);
   });
 
-  it("曲名の後ろのコロンから所属グループ付きの個人とたかねこのメンバーを読み取る", () => {
+  it("末尾の括弧から所属グループ付きの個人とたかねこのメンバーを読み取る", () => {
     const result = parseSetlist([
-      "めおと: ハコニワリリィ (Hanon)、可憐なアイボリー (小田桐ななさ、柴咲あかり、土屋玲実、橘美空)、橋本桃呼、葉月紗蘭",
+      "[コラボ: 藤田ことね]世界一可愛い私 (ハコニワリリィ: Kotoha; 可憐なアイボリー: 一ノ瀬直緒、橘美空、波左間美晴; 城月菜央、涼海すう、松本ももな)",
     ]);
 
     expect(result).toMatchObject([
       {
         kind: "song",
-        songTitle: "めおと",
+        songTitle: "世界一可愛い私",
+        performanceType: "collaboration",
+        originalArtist: "藤田ことね",
         performers: [
-          { kind: "member", name: "Hanon", group: "ハコニワリリィ" },
-          { kind: "member", name: "小田桐ななさ", group: "可憐なアイボリー" },
-          { kind: "member", name: "柴咲あかり", group: "可憐なアイボリー" },
-          { kind: "member", name: "土屋玲実", group: "可憐なアイボリー" },
+          { kind: "member", name: "Kotoha", group: "ハコニワリリィ" },
+          { kind: "member", name: "一ノ瀬直緒", group: "可憐なアイボリー" },
           { kind: "member", name: "橘美空", group: "可憐なアイボリー" },
-          { kind: "takaneko", member: "橋本桃呼" },
+          { kind: "member", name: "波左間美晴", group: "可憐なアイボリー" },
+          { kind: "takaneko", member: "城月菜央" },
+          { kind: "takaneko", member: "涼海すう" },
+          { kind: "takaneko", member: "松本ももな" },
+        ],
+      },
+    ]);
+  });
+
+  it("引用符で囲んだグループ名の括弧やセミコロンを維持する", () => {
+    expect(
+      parseSetlist(['Song A (高嶺のなでしこ、"ILY:1"; "Group (2); Unit、Team": Alice、Bob)']),
+    ).toMatchObject([
+      {
+        songTitle: "Song A",
+        performers: [
+          { kind: "takaneko" },
+          { kind: "artist", name: "ILY:1" },
+          { kind: "member", name: "Alice", group: "Group (2); Unit、Team" },
+          { kind: "member", name: "Bob", group: "Group (2); Unit、Team" },
+        ],
+      },
+    ]);
+  });
+
+  it("出演者名に含まれるスラッシュを区切りとして扱わない", () => {
+    expect(parseSetlist(["Song A (Artist A / Artist B; 葉月紗蘭)"])).toMatchObject([
+      {
+        songTitle: "Song A",
+        performers: [
+          { kind: "artist", name: "Artist A / Artist B" },
           { kind: "takaneko", member: "葉月紗蘭" },
         ],
       },
     ]);
   });
 
+  it("引用符で囲んだ曲名の括弧は出演者指定として扱わない", () => {
+    expect(
+      parseSetlist(['"メドレー (曲 A / 曲 B)"', '"Song A: Live (Mix)" (橋本桃呼)']),
+    ).toMatchObject([
+      { kind: "song", songTitle: "メドレー (曲 A / 曲 B)", performers: undefined },
+      {
+        kind: "song",
+        songTitle: "Song A: Live (Mix)",
+        performers: [{ kind: "takaneko", member: "橋本桃呼" }],
+      },
+    ]);
+  });
+
+  it.each(["Song A: 橋本桃呼", "[コラボ]Song A:TEAM SHACHI (大黒柚姫)"])(
+    "従来の出演者記法 %s を拒否する",
+    (input) => {
+      expect(() => parseSetlist([input])).toThrow("Invalid setlist song");
+    },
+  );
+
   it("二重引用符で囲んだかっこ付きのグループ名を読み取る", () => {
-    expect(parseSetlist(['可愛くてごめん: "アップアップガールズ (2)"'])).toMatchObject([
+    expect(parseSetlist(['可愛くてごめん ("アップアップガールズ (2)")'])).toMatchObject([
       {
         kind: "song",
         songTitle: "可愛くてごめん",
@@ -210,7 +260,7 @@ describe("parseSetlist", () => {
 
   it("二重引用符の外側で所属メンバーと共演者を読み取る", () => {
     expect(
-      parseSetlist(['Song A: 橋本桃呼, "Group (2), Unit、Team" (Alice、Bob)、TEAM SHACHI']),
+      parseSetlist(['Song A (橋本桃呼; "Group (2), Unit、Team": Alice、Bob; TEAM SHACHI)']),
     ).toMatchObject([
       {
         performers: [
@@ -224,20 +274,23 @@ describe("parseSetlist", () => {
   });
 
   it("二重引用符が閉じていない出演者指定を省略する", () => {
-    expect(parseSetlist(['Song A: 橋本桃呼、"Group, TEAM SHACHI'])).toMatchObject([
-      { kind: "song", songTitle: "Song A", performers: undefined },
+    const input = 'Song A (橋本桃呼、"Group, TEAM SHACHI)';
+    expect(parseSetlist([input])).toMatchObject([
+      { kind: "song", songTitle: input, performers: undefined },
     ]);
   });
 
   it.each(GroupIdEnum.options)("単独でも共演でも %s をたかねこ全体として読み取る", (groupId) => {
-    expect(parseSetlist([`Song A: ${groupId}`, `Song B: ${groupId}、TEAM SHACHI`])).toMatchObject([
-      { performers: [{ kind: "takaneko" }] },
-      { performers: [{ kind: "takaneko" }, { kind: "artist", name: "TEAM SHACHI" }] },
-    ]);
+    expect(parseSetlist([`Song A (${groupId})`, `Song B (${groupId}、TEAM SHACHI)`])).toMatchObject(
+      [
+        { performers: [{ kind: "takaneko" }] },
+        { performers: [{ kind: "takaneko" }, { kind: "artist", name: "TEAM SHACHI" }] },
+      ],
+    );
   });
 
   it.each(["feat", "Feat"])("[%s] の曲で指定された出演者だけを読み取る", (tag) => {
-    expect(parseSetlist([`[${tag}] Song A: Guest Artist`])).toMatchObject([
+    expect(parseSetlist([`[${tag}] Song A (Guest Artist)`])).toMatchObject([
       {
         kind: "song",
         songTitle: "Song A",
@@ -254,7 +307,7 @@ describe("parseSetlist", () => {
     "[カバー: Original Artist] [Feat]",
     "[Cover: Original Artist][feat: Guest Artist]",
   ])("%s の曲でカバーとゲスト共演を読み取る", (tags) => {
-    expect(parseSetlist([`${tags} Song A: 高嶺のなでしこ、Guest Artist`])).toMatchObject([
+    expect(parseSetlist([`${tags} Song A (高嶺のなでしこ、Guest Artist)`])).toMatchObject([
       {
         kind: "song",
         songTitle: "Song A",
@@ -268,7 +321,7 @@ describe("parseSetlist", () => {
 
   it("かっこのない出演者名からたかねこのメンバーと他のアーティストを読み取る", () => {
     const result = parseSetlist([
-      " [Cover: Original Artist] Song F (Live): TEAM SHACHI, すう、涼海すう ",
+      " [Cover: Original Artist] Song F (Live) (TEAM SHACHI, すう、涼海すう) ",
     ]);
 
     expect(result).toMatchObject([
@@ -302,7 +355,7 @@ describe("parseSetlist", () => {
     const setlist = [
       "[撮影可能]Song A",
       "Song B",
-      "  [初披露] [撮影可能] [Cover: Original Artist] Song C: 葉月紗蘭",
+      "  [初披露] [撮影可能] [Cover: Original Artist] Song C (葉月紗蘭)",
       "Song D [撮影可能]",
     ];
 
@@ -336,7 +389,7 @@ describe("parseSetlist", () => {
   });
 
   it("カバー曲の曲名に含まれる括弧を保持する", () => {
-    const result = parseSetlist(["[Cover: Original Artist]Song F (Live)"]);
+    const result = parseSetlist(['[Cover: Original Artist]"Song F (Live)"']);
     expect(result).toMatchObject([
       {
         kind: "song",

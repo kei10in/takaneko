@@ -195,28 +195,25 @@ const parseLeadingTags = (part: string): { tags: string[]; rest: string } => {
   return { tags: matches.map((match) => match[1]), rest: part.slice(restStart) };
 };
 
-const parseSongPerformers = (lineup: string): Performer[] | undefined => {
+const parseGroupMembers = (group: string, members: string): Performer[] =>
+  members
+    .split(/[,、]/u)
+    .map((name) => name.trim())
+    .filter(Boolean)
+    .map((name) => ({ kind: "member", name, group }));
+
+const parseCommaSeparatedPerformers = (lineup: string): Performer[] | undefined => {
   // 二重引用符内のかっこや区切り文字はグループ名に含める。
-  const entries = [
-    ...lineup.matchAll(/(?:\s*"([^"]+)"\s*|((?!\s*")[^(),、]+))(?:\(([^()]*)\))?\s*(?:[,、]|$)/guy),
-  ];
+  const entries = [...lineup.matchAll(/(?:\s*"([^"]+)"|([^"(),、]+))\s*(?:[,、]|$)/guy)];
   const lastEntry = entries.at(-1);
   if (!lastEntry || lastEntry.index + lastEntry[0].length !== lineup.length) {
     return undefined;
   }
 
-  const performers = entries.flatMap<Performer>(([, quotedName, unquotedName, memberNames]) => {
+  const performers = entries.flatMap<Performer>(([, quotedName, unquotedName]) => {
     const name = (quotedName ?? unquotedName).trim();
     if (!name) {
       return [];
-    }
-
-    if (memberNames !== undefined) {
-      return memberNames
-        .split(/[,、]/u)
-        .map((memberName) => memberName.trim())
-        .filter(Boolean)
-        .map((memberName) => ({ kind: "member", name: memberName, group: name }));
     }
 
     if (isGroupId(name)) {
@@ -227,6 +224,46 @@ const parseSongPerformers = (lineup: string): Performer[] | undefined => {
   });
 
   return performers.length ? performers : undefined;
+};
+
+const parsePerformerList = (lineup: string): Performer[] | undefined => {
+  // 引用符で囲まれたアーティスト名やグループ名に含まれるセミコロンは残す。
+  const entries = lineup.matchAll(/(?:"[^"]*"|[^";])+/gu);
+  const performers = [...entries].flatMap(([entry]) => {
+    const section = entry.trim();
+    const group = /^(?:"([^"]+)"|([^:",、]+?))\s*:\s*(.*)$/u.exec(section);
+    if (group) {
+      const [, quotedName, name, members] = group;
+      return parseGroupMembers((quotedName ?? name).trim(), members);
+    }
+    return parseCommaSeparatedPerformers(section) ?? [];
+  });
+  return performers.length ? performers : undefined;
+};
+
+const parseSongTitleAndPerformers = (
+  song: string,
+): Pick<SongSegment, "songTitle" | "performers"> => {
+  const withLineup = /^(?:"([^"]+)"|([^:"]+?))\s+\(((?:"[^"]*"|[^"()])*)\)$/u.exec(song);
+  if (withLineup) {
+    const [, quotedTitle, title, lineup] = withLineup;
+    return {
+      songTitle: (quotedTitle ?? title).trim(),
+      performers: parsePerformerList(lineup),
+    };
+  }
+
+  const quotedTitle = /^"([^"]+)"$/u.exec(song)?.[1];
+  if (quotedTitle !== undefined) {
+    return { songTitle: quotedTitle.trim(), performers: undefined };
+  }
+
+  if (song.includes(":")) {
+    throw new Error(
+      `Invalid setlist song: ${song}. Use "Song (Performers)" and quote titles containing a colon.`,
+    );
+  }
+  return { songTitle: song, performers: undefined };
 };
 
 const performanceTypesByTagName = new Map<string, NonNullable<SongSegment["performanceType"]>>([
@@ -263,10 +300,6 @@ const parseSongSegment = (
   state: ParsingState,
 ): { nextState: ParsingState; segment: Segment } => {
   const { tags, rest: song } = parseLeadingTags(part);
-  const separator = song.indexOf(":");
-  const title = separator === -1 ? song : song.slice(0, separator);
-  const performers =
-    separator === -1 ? undefined : parseSongPerformers(song.slice(separator + 1).trim());
 
   return {
     nextState: { ...state, index: state.index + 1 },
@@ -275,8 +308,7 @@ const parseSongSegment = (
       section: state.section,
       costumeNames: state.costumeNames,
       index: state.index,
-      songTitle: title.trim(),
-      performers,
+      ...parseSongTitleAndPerformers(song.trim()),
       ...interpretSongTags(tags),
     },
   };

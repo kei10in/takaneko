@@ -17,7 +17,7 @@ describe("buildSetlistEvents", () => {
           slug: "2026-01-01_live",
           date: "2026-01-01",
           liveType: "SOLO",
-          acts: [makeAct(["Song A: 葉月紗蘭、東山恵里沙", "Song B"])],
+          acts: [makeAct(["Song A (葉月紗蘭、東山恵里沙)", "Song B"])],
         }),
       ],
       today,
@@ -47,7 +47,7 @@ describe("buildSetlistEvents", () => {
           summary: "合同公演",
           liveType: "FESTIVAL",
           acts: [
-            makeAct(["通常曲 (鈴木花)", "ユニット曲: 東山恵里沙"]),
+            makeAct(["通常曲 (鈴木花)", "ユニット曲 (東山恵里沙)"]),
             {
               ...makeAct([]),
               setlist: [

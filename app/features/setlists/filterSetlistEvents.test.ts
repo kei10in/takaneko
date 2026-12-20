@@ -177,8 +177,8 @@ describe("filterSetlistEvents", () => {
           date: "2026-01-01",
           liveType: "JOINT",
           acts: [
-            makeAct(["[feat] Song A: 高嶺のなでしこ、Guest Artist"]),
-            makeAct(["[Cover][feat] Song B: 高嶺のなでしこ、Guest Artist"]),
+            makeAct(["[feat] Song A (高嶺のなでしこ、Guest Artist)"]),
+            makeAct(["[Cover][feat] Song B (高嶺のなでしこ、Guest Artist)"]),
           ],
         }),
       ],

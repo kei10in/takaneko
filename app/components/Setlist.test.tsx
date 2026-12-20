@@ -15,7 +15,7 @@ describe("Setlist", () => {
             "[Cover] Song A",
             "[コラボ] Song B",
             "[楽曲交換] Song C",
-            "[feat] Song D: Guest Artist",
+            "[feat] Song D (Guest Artist)",
             "Song E",
           ])}
           links={[]}
@@ -37,8 +37,8 @@ describe("Setlist", () => {
       <MemoryRouter>
         <Setlist
           setlist={parseSetlist([
-            "[コラボ] Song A: ハコニワリリィ (Hanon)、葉月紗蘭",
-            "[Feat] Song B: ハコニワリリィ (Hanon)、葉月紗蘭",
+            "[コラボ] Song A (ハコニワリリィ: Hanon; 葉月紗蘭)",
+            "[Feat] Song B (ハコニワリリィ: Hanon; 葉月紗蘭)",
           ])}
           links={[]}
         />
@@ -54,7 +54,7 @@ describe("Setlist", () => {
       <MemoryRouter>
         <Setlist
           setlist={parseSetlist([
-            "[Cover: Original Artist][feat] Song A: 高嶺のなでしこ、Guest Artist",
+            "[Cover: Original Artist][feat] Song A (高嶺のなでしこ、Guest Artist)",
           ])}
           links={[]}
         />
@@ -72,8 +72,8 @@ describe("Setlist", () => {
       <MemoryRouter>
         <Setlist
           setlist={parseSetlist([
-            "[feat] SongD: 高嶺のなでしこ、ほげ、ぴよ",
-            "[Feat] Song E: ハコニワリリィ (Hanon)、ぴよ",
+            "[feat] SongD (高嶺のなでしこ、ほげ、ぴよ)",
+            "[Feat] Song E (ハコニワリリィ: Hanon; ぴよ)",
           ])}
           links={[]}
         />
@@ -102,7 +102,7 @@ describe("Setlist", () => {
   it("曲行に指定されたメンバーを既存の順番で表示する", () => {
     render(
       <MemoryRouter>
-        <Setlist setlist={parseSetlist(["Song A: 葉月紗蘭、東山恵里沙", "Song B"])} links={[]} />
+        <Setlist setlist={parseSetlist(["Song A (葉月紗蘭、東山恵里沙)", "Song B"])} links={[]} />
       </MemoryRouter>,
     );
 
@@ -117,16 +117,16 @@ describe("Setlist", () => {
     ["高嶺のなでしこ", "Song A"],
     ["全員", "Song A (全員)"],
     ["TEAM SHACHI、Kotoha", "Song A (TEAM SHACHI、Kotoha)"],
-    ["Kotoha、0 (A)、葉月紗蘭、0 (B)", "Song A (Kotoha、0 (A、B)、葉月紗蘭)"],
+    ["Kotoha; 0: A; 葉月紗蘭; 0: B", "Song A (Kotoha、0 (A、B)、葉月紗蘭)"],
     ["高嶺のなでしこ、TEAM SHACHI", "Song A (高嶺のなでしこ、TEAM SHACHI)"],
     [
-      "ハコニワリリィ (Hanon)、葉月紗蘭、ハコニワリリィ (Kotoha)",
+      "ハコニワリリィ: Hanon; 葉月紗蘭; ハコニワリリィ: Kotoha",
       "Song A (ハコニワリリィ (Hanon、Kotoha)、葉月紗蘭)",
     ],
   ])("出演者が「%s」のとき曲名を「%s」と表示する", (performers, title) => {
     render(
       <MemoryRouter>
-        <Setlist setlist={parseSetlist([`Song A: ${performers}`])} links={[]} />
+        <Setlist setlist={parseSetlist([`Song A (${performers})`])} links={[]} />
       </MemoryRouter>,
     );
 
