@@ -80,7 +80,7 @@
     "glob": "^15.0.5",
     "handlebars": "^4.7.10",
     "happy-dom": "^21.0.4",
-    "icon-gen": "^5.0.0",
+    "icon-gen": "^6.0.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.10.2",
