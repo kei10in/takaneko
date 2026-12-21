@@ -48,26 +48,9 @@ describe("buildSetlistEvents", () => {
           liveType: "FESTIVAL",
           acts: [
             makeAct(["通常曲 (鈴木花)", "ユニット曲 (東山恵里沙)"]),
-            {
-              ...makeAct([]),
-              setlist: [
-                {
-                  kind: "song",
-                  index: 0,
-                  section: "main",
-                  songTitle: "共演曲",
-                  performers: [
-                    { kind: "artist", name: "TEAM SHACHI" },
-                    { kind: "member", name: "Hanon", group: "ハコニワリリィ" },
-                    { kind: "artist", name: "Kotoha" },
-                    { kind: "member", name: "城月菜央", group: "高嶺のなでしこ" },
-                    { kind: "takaneko" },
-                    { kind: "takaneko", member: "葉月紗蘭" },
-                    { kind: "artist", name: "高嶺のなでしこ" },
-                  ],
-                },
-              ],
-            },
+            makeAct([
+              "共演曲 (TEAM SHACHI、Kotoha、高嶺のなでしこ、葉月紗蘭; ハコニワリリィ: Hanon; 高嶺のなでしこ: なおちゃん)",
+            ]),
             makeAct(["別枠曲"]),
           ],
         }),

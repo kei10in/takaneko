@@ -1,7 +1,55 @@
 import { describe, expect, it } from "vitest";
 import { GroupIdEnum } from "../profile/types.ts";
 import { Act } from "./act.ts";
-import { formatSetlist, parseSetlist, Segment } from "./setlist.ts";
+import { formatSetlist, getTakanekoParticipation, parseSetlist, Segment } from "./setlist.ts";
+
+describe("getTakanekoParticipation", () => {
+  it.each([
+    ["Song A", "solo"],
+    ["Song A (高嶺のなでしこ)", "solo"],
+    ["Song A (葉月紗蘭、東山恵里沙)", "solo"],
+    ["Song A (高嶺のなでしこ: 葉月紗蘭、東山恵里沙)", "solo"],
+    ["Song A (高嶺のなでしこ、TEAM SHACHI)", "collaboration"],
+    ["Song A (高嶺のなでしこ2: 葉月紗蘭; TEAM SHACHI)", "collaboration"],
+    ["Song A (TEAM SHACHI)", "absent"],
+    ["Song A (TEAM SHACHI: 葉月紗蘭)", "absent"],
+    ["[コラボ] Song A (葉月紗蘭)", "solo"],
+    ["[楽曲交換] Song A (高嶺のなでしこ、TEAM SHACHI)", "collaboration"],
+    ["[楽曲交換] Song A (TEAM SHACHI)", "absent"],
+    ["[楽曲交換: TEAM SHACHI] Song A", "solo"],
+  ])("曲の行「%s」から高嶺のなでしこの単独出演・共演・未出演を判定する（%s）", (row, expected) => {
+    const song = parseSetlist([row]).find((segment) => segment.kind === "song");
+
+    expect(song && getTakanekoParticipation(song)).toBe(expected);
+  });
+
+  it("出演者の空配列を高嶺のなでしこのみと判定する", () => {
+    expect(
+      getTakanekoParticipation({
+        kind: "song",
+        index: 0,
+        section: "main",
+        songTitle: "Song A",
+        performers: [],
+      }),
+    ).toBe("solo");
+  });
+
+  it.each([
+    { kind: "artist", name: "高嶺のなでしこ" },
+    { kind: "member", name: "葉月紗蘭", group: "高嶺のなでしこ" },
+  ])("構造化された $kind は出演者名や所属名で再分類しない", (performer) => {
+    const song = Segment.parse({
+      kind: "song",
+      index: 0,
+      section: "main",
+      songTitle: "Song A",
+      performers: [performer],
+    });
+
+    expect(song.kind === "song" && getTakanekoParticipation(song)).toBe("absent");
+  });
+});
 
 describe("parseSetlist", () => {
   it("parses a simple stage plan with songs and MCs", () => {
@@ -430,6 +478,36 @@ describe("parseSetlist", () => {
       ],
     );
   });
+
+  it.each(GroupIdEnum.options)("%s の所属付きメンバー名をメンバーIDに解決する", (groupId) => {
+    expect(
+      parseSetlist([
+        `セクション: ("${groupId}": りちゃん)`,
+        "Song A",
+        `Song B (${groupId}: 葉月紗蘭、すう; TEAM SHACHI: 葉月紗蘭)`,
+      ]),
+    ).toMatchObject([
+      { kind: "section-heading" },
+      { kind: "song", performers: [{ kind: "takaneko", member: "東山恵里沙" }] },
+      {
+        kind: "song",
+        performers: [
+          { kind: "takaneko", member: "葉月紗蘭" },
+          { kind: "takaneko", member: "涼海すう" },
+          { kind: "member", name: "葉月紗蘭", group: "TEAM SHACHI" },
+        ],
+      },
+    ]);
+  });
+
+  it.each(["Song A", "セクション: ユニット"])(
+    "%s で指定された高嶺のなでしこの未登録メンバーを拒否する",
+    (title) => {
+      expect(() => parseSetlist([`${title} (高嶺のなでしこ: 未登録メンバー)`])).toThrow(
+        "Invalid member name: 未登録メンバー",
+      );
+    },
+  );
 
   it.each(["feat", "Feat"])("[%s] の曲で指定された出演者だけを読み取る", (tag) => {
     expect(parseSetlist([`[${tag}] Song A (Guest Artist)`])).toMatchObject([

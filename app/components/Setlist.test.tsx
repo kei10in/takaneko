@@ -102,15 +102,26 @@ describe("Setlist", () => {
   it("曲行に指定されたメンバーを既存の順番で表示する", () => {
     render(
       <MemoryRouter>
-        <Setlist setlist={parseSetlist(["Song A (葉月紗蘭、東山恵里沙)", "Song B"])} links={[]} />
+        <Setlist
+          setlist={parseSetlist([
+            "Song A (葉月紗蘭、東山恵里沙)",
+            "Song B",
+            "Song C (高嶺のなでしこ: 葉月紗蘭、東山恵里沙)",
+          ])}
+          links={[]}
+        />
       </MemoryRouter>,
     );
 
-    const [withMembers, withoutMembers] = within(screen.getByRole("list")).getAllByRole("listitem");
+    const [withMembers, withoutMembers, withGroupedMembers] = within(
+      screen.getByRole("list"),
+    ).getAllByRole("listitem");
     expect(within(withMembers).getByText("Song A")).toBeTruthy();
     expect(within(withoutMembers).getByText("Song B")).toBeTruthy();
     expect(within(withMembers).getByText("🤍🧡")).toBeTruthy();
     expect(within(withoutMembers).queryByText("🤍🧡")).toBeNull();
+    expect(within(withGroupedMembers).getByText("Song C")).toBeTruthy();
+    expect(within(withGroupedMembers).getByText("🤍🧡")).toBeTruthy();
   });
 
   it.each([
@@ -119,6 +130,7 @@ describe("Setlist", () => {
     ["TEAM SHACHI、Kotoha", "Song A (TEAM SHACHI、Kotoha)"],
     ["Kotoha; 0: A; 葉月紗蘭; 0: B", "Song A (Kotoha、0 (A、B)、葉月紗蘭)"],
     ["高嶺のなでしこ、TEAM SHACHI", "Song A (高嶺のなでしこ、TEAM SHACHI)"],
+    ["高嶺のなでしこ: 葉月紗蘭; TEAM SHACHI", "Song A (TEAM SHACHI、葉月紗蘭)"],
     [
       "ハコニワリリィ: Hanon; 葉月紗蘭; ハコニワリリィ: Kotoha",
       "Song A (ハコニワリリィ (Hanon、Kotoha)、葉月紗蘭)",
@@ -132,6 +144,31 @@ describe("Setlist", () => {
 
     expect(screen.getByText(title)).toBeTruthy();
     expect(screen.queryByText("🤍")).toBeNull();
+  });
+
+  it("構造化された出演者は同名でもアーティストとして表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={[
+            {
+              kind: "song",
+              section: "main",
+              index: 0,
+              songTitle: "Song A",
+              isFeatured: true,
+              performers: [
+                { kind: "artist", name: "高嶺のなでしこ" },
+                { kind: "artist", name: "TEAM SHACHI" },
+              ],
+            },
+          ]}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Song A (ゲスト: 高嶺のなでしこ、TEAM SHACHI)")).toBeTruthy();
   });
 
   it("セクションを曲番のない見出しとして表示し、後続の曲番をリセットして曲数を維持する", () => {

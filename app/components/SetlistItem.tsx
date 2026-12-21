@@ -16,7 +16,8 @@ import {
 } from "~/components/IconChip.tsx";
 import {
   getTakanekoMembers,
-  isTakanekoSoloPerformance,
+  getTakanekoParticipation,
+  isTakanekoGroupPerformer,
   type Segment,
   type SongSegment,
 } from "~/features/events/setlist.ts";
@@ -30,27 +31,20 @@ interface Props {
 }
 
 const formatPerformers = (song: SongSegment) => {
-  if (isTakanekoSoloPerformance(song)) {
+  const members = getTakanekoMembers(song) ?? [];
+  if (getTakanekoParticipation(song) === "solo") {
     return {
       titlePerformerText: "",
-      memberEmojis: getTakanekoMembers(song)?.map(memberNameToEmoji).join("") ?? "",
+      memberEmojis: members.map(memberNameToEmoji).join(""),
     };
   }
 
-  const takanekoPerformers = song.performers?.filter((p) => p.kind === "takaneko") ?? [];
-  const joinAsTakaneko = takanekoPerformers.some((p) => p.member == undefined);
-  const members = takanekoPerformers.flatMap((p) =>
-    p.kind === "takaneko" && p.member != undefined ? [p.member] : [],
-  );
+  const joinAsTakaneko = song.performers?.some(isTakanekoGroupPerformer);
 
-  const coPerformers = song.performers?.filter((p) => p.kind !== "takaneko") ?? [];
-  const groups = groupBy(coPerformers, (performer) => {
-    if (performer.kind === "artist") {
-      return performer.name;
-    } else if (performer.kind === "member") {
-      return performer.group;
-    }
-  });
+  const coPerformers = song.performers?.filter((performer) => performer.kind !== "takaneko") ?? [];
+  const groups = groupBy(coPerformers, (performer) =>
+    performer.kind === "artist" ? performer.name : performer.group,
+  );
   const coPerformerTexts = [...groups].map(([artist, performers]) => {
     const membersStr = performers.flatMap((p) => (p.kind === "member" ? [p.name] : [])).join("、");
 

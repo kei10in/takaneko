@@ -113,10 +113,7 @@ const getPerformerSearchTerms = (performers: SongSegment["performers"]): string[
       if (performer.kind === "takaneko") {
         return performer.member == undefined ? [] : [performer.member];
       }
-      if (performer.kind === "artist" && performer.name === "高嶺のなでしこ") {
-        return [];
-      }
-      if (performer.kind === "member" && performer.group !== "高嶺のなでしこ") {
+      if (performer.kind === "member") {
         return [performer.name, performer.group];
       }
       return [performer.name];

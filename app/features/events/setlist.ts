@@ -60,21 +60,30 @@ export type SongSegment = Extract<Segment, { kind: "song" }>;
 
 /**
  * 高嶺のなでしこのレパートリー楽曲の披露かを判定します。
- * コラボ披露、楽曲交換、カバーは対象外です。
+ * コラボ、楽曲交換、カバーのタグが付いた披露は対象外です。
  */
 export const isTakanekoRepertoirePerformance = (song: SongSegment): boolean => {
   return song.performanceType == undefined;
 };
 
-const isTakanekoGroupPerformer = (performer: Performer): boolean =>
+export const isTakanekoGroupPerformer = (performer: Performer): boolean =>
   performer.kind === "takaneko" && performer.member === undefined;
 
-export const isTakanekoSoloPerformance = (song: SongSegment): boolean =>
-  song.performers?.every((performer) => performer.kind === "takaneko") ?? true;
+const isTakanekoPerformer = (performer: Performer): boolean => performer.kind === "takaneko";
+
+export const getTakanekoParticipation = (
+  song: SongSegment,
+): "solo" | "collaboration" | "absent" => {
+  const performers = song.performers ?? [];
+  if (performers.every(isTakanekoPerformer)) {
+    return "solo";
+  }
+  return performers.some(isTakanekoPerformer) ? "collaboration" : "absent";
+};
 
 export const getTakanekoMembers = (song: SongSegment): MemberId[] | undefined => {
   const members = song.performers?.flatMap((performer) =>
-    performer.kind === "takaneko" && performer.member != undefined ? [performer.member] : [],
+    performer.kind === "takaneko" && performer.member !== undefined ? [performer.member] : [],
   );
   return members?.length ? members : undefined;
 };
@@ -119,13 +128,7 @@ const parseSegment = (
       .trim()
       .split("、")
       .flatMap((x) => x.split(","))
-      .map((x) => {
-        const memberName = parseMemberName(x.trim());
-        if (memberName == undefined) {
-          throw new Error(`Invalid member name: ${x}`);
-        }
-        return memberName;
-      });
+      .map(parseSetlistMember);
 
     return {
       nextState: state,
@@ -210,12 +213,24 @@ const parseLeadingTags = (part: string): { tags: string[]; rest: string } => {
   return { tags: matches.map((match) => match[1]), rest: part.slice(restStart) };
 };
 
-const parseGroupMembers = (group: string, members: string): Performer[] =>
-  members
+const parseSetlistMember = (name: string): MemberId => {
+  const member = parseMemberName(name);
+  if (member === undefined) {
+    throw new Error(`Invalid member name: ${name}`);
+  }
+  return member;
+};
+
+const parseGroupMembers = (group: string, members: string): Performer[] => {
+  const names = members
     .split(/[,、]/u)
     .map((name) => name.trim())
-    .filter(Boolean)
-    .map((name) => ({ kind: "member", name, group }));
+    .filter(Boolean);
+  if (isGroupId(group)) {
+    return names.map((name) => ({ kind: "takaneko", member: parseSetlistMember(name) }));
+  }
+  return names.map((name) => ({ kind: "member", name, group }));
+};
 
 const parseCommaSeparatedPerformers = (lineup: string): Performer[] | undefined => {
   // 二重引用符内のかっこや区切り文字はグループ名に含める。

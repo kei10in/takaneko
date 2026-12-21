@@ -123,9 +123,11 @@ describe("buildLivesForSongs", () => {
     const events = [
       event("solo", "2026-01-01", [liveAct(["ファンサ"])]),
       event("featured", "2026-01-02", [liveAct(["[feat] ファンサ"])]),
-      event("guest-listed", "2026-01-03", [liveAct(["[feat] ファンサ (Guest Artist)"])]),
+      event("guest-listed", "2026-01-03", [
+        liveAct(["[feat] ファンサ (高嶺のなでしこ、Guest Artist)"]),
+      ]),
       event("guest-cover", "2026-01-04", [
-        liveAct(["[Cover: mona][feat] ファンサ (Guest Artist)"]),
+        liveAct(["[Cover: mona][feat] ファンサ (高嶺のなでしこ、Guest Artist)"]),
       ]),
     ];
     const songs = buildLivesForSongs(events, new NaiveDate(2026, 2, 1));
