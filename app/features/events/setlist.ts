@@ -66,6 +66,9 @@ export const isTakanekoRepertoirePerformance = (song: SongSegment): boolean => {
   return song.performanceType == undefined;
 };
 
+const isTakanekoGroupPerformer = (performer: Performer): boolean =>
+  performer.kind === "takaneko" && performer.member === undefined;
+
 export const isTakanekoSoloPerformance = (song: SongSegment): boolean =>
   song.performers?.every((performer) => performer.kind === "takaneko") ?? true;
 
@@ -82,6 +85,7 @@ export const hasCameraCaptureAllowedSong = (setlist: Segment[]): boolean =>
 interface ParsingState {
   section: "main" | "encore";
   costumeNames?: string[] | undefined;
+  defaultPerformer: Performer | undefined;
   index: number;
 }
 
@@ -95,7 +99,7 @@ export const parseSetlist = (startPlan: string[]): Segment[] => {
       };
     },
     {
-      state: { section: "main", costumeNames: undefined, index: 0 },
+      state: { section: "main", defaultPerformer: undefined, index: 0 },
       result: [],
     },
   );
@@ -137,7 +141,7 @@ const parseSegment = (
   if (encore) {
     const subtitle = encore[1]?.trim();
     return {
-      nextState: { section: "encore", index: 0, costumeNames: state.costumeNames },
+      nextState: { ...state, section: "encore", index: 0, defaultPerformer: undefined },
       segment: {
         kind: "section-heading",
         title: subtitle ? `アンコール: ${subtitle}` : "アンコール",
@@ -146,9 +150,20 @@ const parseSegment = (
   }
 
   if (p.startsWith("セクション:")) {
-    const { tags, rest } = parseLeadingTags(p.slice("セクション:".length));
+    const { title, lineup } = splitTrailingLineup(p);
+    const { tags, rest } = parseLeadingTags(title.slice("セクション:".length));
+    const [defaultPerformer, extraPerformer] =
+      lineup === undefined ? [] : (parsePerformerList(lineup) ?? []);
+    if (extraPerformer !== undefined) {
+      throw new Error(`Invalid setlist section: ${p}. Specify at most one default performer.`);
+    }
+
     return {
-      nextState: { ...state, index: 0 },
+      nextState: {
+        ...state,
+        index: 0,
+        defaultPerformer,
+      },
       segment: {
         kind: "section-heading",
         title: rest.trim(),
@@ -241,21 +256,23 @@ const parsePerformerList = (lineup: string): Performer[] | undefined => {
   return performers.length ? performers : undefined;
 };
 
+const splitTrailingLineup = (text: string) => {
+  const match = /\s+\(((?:"[^"]*"|[^"()])*)\)$/u.exec(text);
+  return match === null
+    ? { title: text, lineup: undefined }
+    : { title: text.slice(0, match.index), lineup: match[1] };
+};
+
 const parseSongTitleAndPerformers = (
   song: string,
 ): Pick<SongSegment, "songTitle" | "performers"> => {
-  const withLineup = /^(?:"([^"]+)"|([^:"]+?))\s+\(((?:"[^"]*"|[^"()])*)\)$/u.exec(song);
-  if (withLineup) {
-    const [, quotedTitle, title, lineup] = withLineup;
+  const { title, lineup } = splitTrailingLineup(song);
+  const quotedTitle = /^"([^"]+)"$/u.exec(title)?.[1];
+  if (quotedTitle !== undefined || (lineup !== undefined && /^[^:"]+$/u.test(title))) {
     return {
       songTitle: (quotedTitle ?? title).trim(),
-      performers: parsePerformerList(lineup),
+      performers: lineup === undefined ? undefined : parsePerformerList(lineup),
     };
-  }
-
-  const quotedTitle = /^"([^"]+)"$/u.exec(song)?.[1];
-  if (quotedTitle !== undefined) {
-    return { songTitle: quotedTitle.trim(), performers: undefined };
   }
 
   if (song.includes(":")) {
@@ -300,6 +317,12 @@ const parseSongSegment = (
   state: ParsingState,
 ): { nextState: ParsingState; segment: Segment } => {
   const { tags, rest: song } = parseLeadingTags(part);
+  const { songTitle, performers } = parseSongTitleAndPerformers(song.trim());
+  const { defaultPerformer } = state;
+  const inheritedPerformers =
+    defaultPerformer === undefined || isTakanekoGroupPerformer(defaultPerformer)
+      ? undefined
+      : [defaultPerformer];
 
   return {
     nextState: { ...state, index: state.index + 1 },
@@ -308,7 +331,8 @@ const parseSongSegment = (
       section: state.section,
       costumeNames: state.costumeNames,
       index: state.index,
-      ...parseSongTitleAndPerformers(song.trim()),
+      songTitle,
+      performers: performers ?? inheritedPerformers,
       ...interpretSongTags(tags),
     },
   };

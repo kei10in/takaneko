@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GroupIdEnum } from "../profile/types.ts";
+import { Act } from "./act.ts";
 import { formatSetlist, parseSetlist, Segment } from "./setlist.ts";
 
 describe("parseSetlist", () => {
@@ -83,6 +84,147 @@ describe("parseSetlist", () => {
         tags: ["コラボ", "出演: グループA"],
       },
       { kind: "section-heading", title: "高嶺のなでしこ" },
+    ]);
+  });
+
+  it.each([
+    ["セクション: (TEAM SHACHI)", ""],
+    ["セクション: コラボパート (TEAM SHACHI)", "コラボパート"],
+  ])("%s の曲に出演者を引き継ぐ", (heading, title) => {
+    const setlist = parseSetlist([
+      "Song A",
+      heading,
+      "衣装: アンチファン衣装",
+      "Song B",
+      "MC",
+      "Song C (葉月紗蘭、東山恵里沙)",
+      "Song D ()",
+    ]);
+
+    expect(setlist).toMatchObject([
+      { kind: "song", index: 0, songTitle: "Song A", performers: undefined },
+      { kind: "section-heading", title },
+      { kind: "costume" },
+      {
+        kind: "song",
+        index: 0,
+        songTitle: "Song B",
+        performers: [{ kind: "artist", name: "TEAM SHACHI" }],
+        costumeNames: ["アンチファン衣装"],
+      },
+      { kind: "talk" },
+      {
+        kind: "song",
+        index: 1,
+        songTitle: "Song C",
+        performers: [
+          { kind: "takaneko", member: "葉月紗蘭" },
+          { kind: "takaneko", member: "東山恵里沙" },
+        ],
+      },
+      { kind: "song", performers: [{ kind: "artist", name: "TEAM SHACHI" }] },
+    ]);
+  });
+
+  it.each(["セクション: 本編", "アンコール", "セクション:"])(
+    "%s でセクションの出演者の適用を終了する",
+    (heading) => {
+      expect(
+        parseSetlist(["セクション: (TEAM SHACHI)", "Song A", heading, "Song B"]),
+      ).toMatchObject([
+        { kind: "section-heading" },
+        { kind: "song", performers: [{ kind: "artist", name: "TEAM SHACHI" }] },
+        { kind: "section-heading" },
+        { kind: "song", performers: undefined },
+      ]);
+    },
+  );
+
+  it.each(GroupIdEnum.options)("セクションに指定された %s は省略時と同じ扱いにする", (groupId) => {
+    expect(parseSetlist([`セクション: (${groupId})`, "Song A", `Song B (${groupId})`])).toEqual(
+      parseSetlist(["セクション:", "Song A", `Song B (${groupId})`]),
+    );
+  });
+
+  it("次のセクションは見出しの出演者をデフォルトにする", () => {
+    expect(
+      parseSetlist([
+        "セクション: コラボ: 第1部 (TEAM SHACHI)",
+        "Song A",
+        'セクション: [コラボ] コラボ: 第2部 ("Group (2)": Alice)',
+        "Song B",
+      ]),
+    ).toMatchObject([
+      { kind: "section-heading", title: "コラボ: 第1部" },
+      { kind: "song", performers: [{ kind: "artist", name: "TEAM SHACHI" }] },
+      { kind: "section-heading", title: "コラボ: 第2部", tags: ["コラボ"] },
+      {
+        kind: "song",
+        performers: [{ kind: "member", name: "Alice", group: "Group (2)" }],
+      },
+    ]);
+  });
+
+  it("セクションの見出しに複数のデフォルト出演者が指定されるとエラーにする", () => {
+    expect(() => parseSetlist(["セクション: (高嶺のなでしこ、TEAM SHACHI)"])).toThrow(
+      "Invalid setlist section",
+    );
+  });
+
+  it.each([
+    { types: ["LIVE"] },
+    { types: ["COLLABORATION LIVE"] },
+    { types: ["LIVE", "COLLABORATION LIVE"] },
+    { types: ["MUSIC SESSION"] },
+  ])("アクト種別 $types でもセクションと曲の記述から出演者を読み取る", ({ types }) => {
+    const { setlist } = Act.parse({
+      types,
+      setlist: [
+        "Song A",
+        "セクション: (TEAM SHACHI)",
+        "Song B",
+        "Song C (葉月紗蘭、東山恵里沙)",
+        "アンコール: 本編",
+        "Song D",
+      ],
+    });
+
+    expect(setlist).toMatchObject([
+      { kind: "song", performers: undefined },
+      { kind: "section-heading" },
+      { kind: "song", performers: [{ kind: "artist", name: "TEAM SHACHI" }] },
+      {
+        kind: "song",
+        performers: [
+          { kind: "takaneko", member: "葉月紗蘭" },
+          { kind: "takaneko", member: "東山恵里沙" },
+        ],
+      },
+      { kind: "section-heading" },
+      { kind: "song", performers: undefined },
+    ]);
+  });
+
+  it("コロンがないセクションは曲として読み取る", () => {
+    expect(parseSetlist(["セクション", "セクション (TEAM SHACHI)", "Song A"])).toMatchObject([
+      { kind: "song", songTitle: "セクション", performers: undefined },
+      {
+        kind: "song",
+        songTitle: "セクション",
+        performers: [{ kind: "artist", name: "TEAM SHACHI" }],
+      },
+      { kind: "song", songTitle: "Song A", performers: undefined },
+    ]);
+  });
+
+  it("セッションを曲名として読み取る", () => {
+    expect(parseSetlist(["セッション (TEAM SHACHI)", "Song A"])).toMatchObject([
+      {
+        kind: "song",
+        songTitle: "セッション",
+        performers: [{ kind: "artist", name: "TEAM SHACHI" }],
+      },
+      { kind: "song", songTitle: "Song A", performers: undefined },
     ]);
   });
 
