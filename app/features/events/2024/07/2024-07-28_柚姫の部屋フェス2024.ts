@@ -21,7 +21,7 @@ export const meta: EventMetaDescriptor = {
       "可愛くてごめん",
       "ヒロインは平均以下。",
       "すきっちゅーの！",
-      "[feat]男の子の目的は何？ (TEAM SHACHI: 大黒柚姫)",
+      "[feat]男の子の目的は何？ (高嶺のなでしこ; TEAM SHACHI: 大黒柚姫)",
       "MC",
       "LOVE ANTHEM",
       "ファンサ",
