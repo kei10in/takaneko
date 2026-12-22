@@ -26,7 +26,10 @@ export const meta: EventMetaDescriptor = {
     url: "https://takanenonadeshiko.jp/?p=5557",
   },
   ticket: "https://eplus.jp/takanenonadeshiko/",
-  streamings: undefined,
+  streamings: {
+    text: "ニコニコ生放送",
+    url: "https://live.nicovideo.jp/watch/lv351945196",
+  },
   goods: {
     time: undefined,
     lineup: undefined,
@@ -46,12 +49,13 @@ export const meta: EventMetaDescriptor = {
       start: "19:30",
     },
   ],
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-22",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [配信告知 - 公式 X](https://x.com/takanenofficial/status/2134574529720524808)
   - [たかねこリクエストアワード2026 告知 - 公式 X](https://x.com/takanenofficial/status/2130641115120627738)
   - [チケット一般販売開始告知 - 公式 X](https://x.com/takanenofficial/status/2113797623719014512)
   - [イベント詳細 - 公式ニュース](https://takanenonadeshiko.jp/?p=5557)
