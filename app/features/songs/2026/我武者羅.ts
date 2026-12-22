@@ -10,9 +10,10 @@ export const 我武者羅: SongMetaDescriptor = {
   arrangedBy: "HoneyWorks",
 
   // https://x.com/NaokiGunzHUNT/status/2099077817812263086
+  // https://x.com/NaokiGunzHUNT/status/2135337086932889654
   choreographedBy: "NAOKI",
 
-  videoRelease: undefined,
+  videoRelease: "2026-12-22",
   digitalRelease: "2026-11-18",
   liveDebut: "2026-09-13",
   repertoireSince: "2026-09-13",
@@ -23,6 +24,12 @@ export const 我武者羅: SongMetaDescriptor = {
 
   officialSite: "",
   youtube: [
+    {
+      type: "dance-performance",
+      text: "Dance Performance Video",
+      videoId: "https://www.youtube.com/watch?v=G96nzBZz9LQ",
+      publishedAt: "2026-12-22",
+    },
     {
       type: "original",
       text: "Official MV",
