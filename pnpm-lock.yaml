@@ -320,8 +320,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.8
       '@googleapis/youtube':
-        specifier: ^40.0.2
-        version: 40.0.2(supports-color@10.2.2)
+        specifier: ^42.0.0
+        version: 42.0.0(supports-color@10.2.2)
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1(supports-color@10.2.2)
@@ -853,8 +853,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@googleapis/youtube@40.0.2':
-    resolution: {integrity: sha512-kbm+3uRcezP5skGBIBAaQKDRzla+LQWh9rRXbTyzpuXxBmJQKKLHkZMBwvYwkWQ5+RiVgEvLBvPPgs3FTiu3PA==}
+  '@googleapis/youtube@42.0.0':
+    resolution: {integrity: sha512-8/cBadD5tFia66/C1RTZavWUKuAKhw/8mhEM2/wER9L8+ET5/5uzb8fDBag/WCaqePOxTm9i6TXcMtyn40zV/Q==}
     engines: {node: '>=22.0.0'}
 
   '@headlessui/react@2.2.10':
@@ -4731,7 +4731,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@googleapis/youtube@40.0.2(supports-color@10.2.2)':
+  '@googleapis/youtube@42.0.0(supports-color@10.2.2)':
     dependencies:
       googleapis-common: 9.1.0(supports-color@10.2.2)
     transitivePeerDependencies:
