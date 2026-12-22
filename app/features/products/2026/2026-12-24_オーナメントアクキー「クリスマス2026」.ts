@@ -1,0 +1,36 @@
+import { RandomGoods, TradeTextType } from "~/features/products/product.ts";
+
+export const クリスマス2026_オーナメントアクキー: RandomGoods = {
+  id: "オーナメントアクキー「クリスマス2026」",
+  slug: "オーナメントアクキー「クリスマス2026」",
+  name: "ランダムオーナメントアクキー「クリスマス2026」",
+  year: 2026,
+  series: "クリスマス2026",
+  category: "アクリルキーホルダー",
+  tradeTitle: "オーナメントアクキー クリスマス2026",
+  tradeText: TradeTextType.NameOnly,
+  url: "/takaneko/goods/2026/2026-12-24_オーナメントアクキー「クリスマス2026」.webp",
+  width: 511,
+  height: 323,
+  variants: [
+    { id: 1, name: "城月菜央", description: "" },
+    { id: 2, name: "涼海すう", description: "" },
+    { id: 3, name: "橋本桃呼", description: "" },
+    { id: 4, name: "葉月紗蘭", description: "" },
+    { id: 5, name: "東山恵里沙", description: "" },
+    { id: 6, name: "日向端ひな", description: "" },
+    { id: 7, name: "松本ももな", description: "" },
+    { id: 8, name: "籾山ひめり", description: "" },
+  ],
+  withFrame: true,
+  positions: [
+    { id: 1, x: 27, y: 58, width: 108, height: 116 },
+    { id: 2, x: 142, y: 58, width: 108, height: 116 },
+    { id: 3, x: 257, y: 58, width: 108, height: 116 },
+    { id: 4, x: 372, y: 58, width: 108, height: 116 },
+    { id: 5, x: 27, y: 181, width: 108, height: 116 },
+    { id: 6, x: 142, y: 181, width: 108, height: 116 },
+    { id: 7, x: 257, y: 181, width: 108, height: 116 },
+    { id: 8, x: 372, y: 181, width: 108, height: 116 },
+  ],
+};
