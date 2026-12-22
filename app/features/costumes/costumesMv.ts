@@ -1,5 +1,50 @@
 import { MvCostume } from "./types.ts";
 
+export const 我武者羅DPV衣装 = {
+  kind: "mv",
+  name: "「我武者羅」DPV 衣装",
+  slug: "我武者羅DPV衣装",
+
+  images: [
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装.jpg",
+      ref: "https://x.com/MomokoHashimoto/status/2135345045066891391",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_城月菜央.jpg",
+      ref: "https://x.com/nao_kizuki/status/2135333200226632021",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_涼海すう.jpg",
+      ref: "https://x.com/su_suzumi_/status/2135337872282800627",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_橋本桃呼.jpg",
+      ref: "https://x.com/MomokoHashimoto/status/2135345045066891391",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_葉月紗蘭.jpg",
+      ref: "https://x.com/saara_hazuki/status/2135330562546311282",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_東山恵里沙.jpg",
+      ref: "https://x.com/erisahigasiyama/status/2135336756270469329",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_日向端ひな.jpg",
+      ref: "https://x.com/hina_hinahata/status/2135341773493076285",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_松本ももな.jpg",
+      ref: "https://x.com/momonamatsumoto/status/2135347856022339635",
+    },
+    {
+      path: "/takaneko/costumes/mv/我武者羅/我武者羅DPV衣装_籾山ひめり.jpg",
+      ref: "https://x.com/himeri_momiyama/status/2135333457505173859",
+    },
+  ],
+} satisfies MvCostume;
+
 export const 純情乙女のイタズラ宣言MV衣装 = {
   kind: "mv",
   name: "「純情乙女のイタズラ宣言」MV 衣装",
@@ -918,6 +963,7 @@ export const ユメムスビMV衣装 = {
 } satisfies MvCostume;
 
 export const AllMvCostumes: MvCostume[] = [
+  我武者羅DPV衣装,
   純情乙女のイタズラ宣言MV衣装,
   僕らの青MV衣装,
   ハートブーケDPV衣装,
