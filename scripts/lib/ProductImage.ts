@@ -68,7 +68,7 @@ export class ProductImage {
       height: 220,
     };
 
-    // 商品生成側の既存レイアウトは、枚数指定がない場合に維持する。
+    // 枚数の指定がない場合は、従来の 6 列 × 5 行のレイアウトを使う。
     this.columns = (option.photosPerMember ?? 3) * 2;
     const rows = option.photosPerMember == undefined ? 5 : Math.ceil(files.length / this.columns);
     this.size = {
