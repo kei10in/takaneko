@@ -37,7 +37,7 @@ export const meta: EventMetaDescriptor = {
       types: ["COLLABORATION LIVE"],
       setlist: [
         "衣装: 美しく生きろ衣装",
-        "[コラボ][撮影可能]可愛くてごめん: 高嶺のなでしこ、JamsCollection、ILY:1",
+        '[コラボ][撮影可能]可愛くてごめん (高嶺のなでしこ、JamsCollection、"ILY:1")',
       ],
     },
   ],

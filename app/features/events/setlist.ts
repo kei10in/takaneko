@@ -60,18 +60,30 @@ export type SongSegment = Extract<Segment, { kind: "song" }>;
 
 /**
  * 高嶺のなでしこのレパートリー楽曲の披露かを判定します。
- * コラボ披露、楽曲交換、カバーは対象外です。
+ * コラボ、楽曲交換、カバーのタグが付いた披露は対象外です。
  */
 export const isTakanekoRepertoirePerformance = (song: SongSegment): boolean => {
   return song.performanceType == undefined;
 };
 
-export const isTakanekoSoloPerformance = (song: SongSegment): boolean =>
-  song.performers?.every((performer) => performer.kind === "takaneko") ?? true;
+export const isTakanekoGroupPerformer = (performer: Performer): boolean =>
+  performer.kind === "takaneko" && performer.member === undefined;
+
+const isTakanekoPerformer = (performer: Performer): boolean => performer.kind === "takaneko";
+
+export const getTakanekoParticipation = (
+  song: SongSegment,
+): "solo" | "collaboration" | "absent" => {
+  const performers = song.performers ?? [];
+  if (performers.every(isTakanekoPerformer)) {
+    return "solo";
+  }
+  return performers.some(isTakanekoPerformer) ? "collaboration" : "absent";
+};
 
 export const getTakanekoMembers = (song: SongSegment): MemberId[] | undefined => {
   const members = song.performers?.flatMap((performer) =>
-    performer.kind === "takaneko" && performer.member != undefined ? [performer.member] : [],
+    performer.kind === "takaneko" && performer.member !== undefined ? [performer.member] : [],
   );
   return members?.length ? members : undefined;
 };
@@ -82,6 +94,7 @@ export const hasCameraCaptureAllowedSong = (setlist: Segment[]): boolean =>
 interface ParsingState {
   section: "main" | "encore";
   costumeNames?: string[] | undefined;
+  defaultPerformer: Performer | undefined;
   index: number;
 }
 
@@ -95,7 +108,7 @@ export const parseSetlist = (startPlan: string[]): Segment[] => {
       };
     },
     {
-      state: { section: "main", costumeNames: undefined, index: 0 },
+      state: { section: "main", defaultPerformer: undefined, index: 0 },
       result: [],
     },
   );
@@ -115,13 +128,7 @@ const parseSegment = (
       .trim()
       .split("、")
       .flatMap((x) => x.split(","))
-      .map((x) => {
-        const memberName = parseMemberName(x.trim());
-        if (memberName == undefined) {
-          throw new Error(`Invalid member name: ${x}`);
-        }
-        return memberName;
-      });
+      .map(parseSetlistMember);
 
     return {
       nextState: state,
@@ -137,7 +144,7 @@ const parseSegment = (
   if (encore) {
     const subtitle = encore[1]?.trim();
     return {
-      nextState: { section: "encore", index: 0, costumeNames: state.costumeNames },
+      nextState: { ...state, section: "encore", index: 0, defaultPerformer: undefined },
       segment: {
         kind: "section-heading",
         title: subtitle ? `アンコール: ${subtitle}` : "アンコール",
@@ -146,9 +153,20 @@ const parseSegment = (
   }
 
   if (p.startsWith("セクション:")) {
-    const { tags, rest } = parseLeadingTags(p.slice("セクション:".length));
+    const { title, lineup } = splitTrailingLineup(p);
+    const { tags, rest } = parseLeadingTags(title.slice("セクション:".length));
+    const [defaultPerformer, extraPerformer] =
+      lineup === undefined ? [] : (parsePerformerList(lineup) ?? []);
+    if (extraPerformer !== undefined) {
+      throw new Error(`Invalid setlist section: ${p}. Specify at most one default performer.`);
+    }
+
     return {
-      nextState: { ...state, index: 0 },
+      nextState: {
+        ...state,
+        index: 0,
+        defaultPerformer,
+      },
       segment: {
         kind: "section-heading",
         title: rest.trim(),
@@ -195,28 +213,37 @@ const parseLeadingTags = (part: string): { tags: string[]; rest: string } => {
   return { tags: matches.map((match) => match[1]), rest: part.slice(restStart) };
 };
 
-const parseSongPerformers = (lineup: string): Performer[] | undefined => {
+const parseSetlistMember = (name: string): MemberId => {
+  const member = parseMemberName(name);
+  if (member === undefined) {
+    throw new Error(`Invalid member name: ${name}`);
+  }
+  return member;
+};
+
+const parseGroupMembers = (group: string, members: string): Performer[] => {
+  const names = members
+    .split(/[,、]/u)
+    .map((name) => name.trim())
+    .filter(Boolean);
+  if (isGroupId(group)) {
+    return names.map((name) => ({ kind: "takaneko", member: parseSetlistMember(name) }));
+  }
+  return names.map((name) => ({ kind: "member", name, group }));
+};
+
+const parseCommaSeparatedPerformers = (lineup: string): Performer[] | undefined => {
   // 二重引用符内のかっこや区切り文字はグループ名に含める。
-  const entries = [
-    ...lineup.matchAll(/(?:\s*"([^"]+)"\s*|((?!\s*")[^(),、]+))(?:\(([^()]*)\))?\s*(?:[,、]|$)/guy),
-  ];
+  const entries = [...lineup.matchAll(/(?:\s*"([^"]+)"|([^"(),、]+))\s*(?:[,、]|$)/guy)];
   const lastEntry = entries.at(-1);
   if (!lastEntry || lastEntry.index + lastEntry[0].length !== lineup.length) {
     return undefined;
   }
 
-  const performers = entries.flatMap<Performer>(([, quotedName, unquotedName, memberNames]) => {
+  const performers = entries.flatMap<Performer>(([, quotedName, unquotedName]) => {
     const name = (quotedName ?? unquotedName).trim();
     if (!name) {
       return [];
-    }
-
-    if (memberNames !== undefined) {
-      return memberNames
-        .split(/[,、]/u)
-        .map((memberName) => memberName.trim())
-        .filter(Boolean)
-        .map((memberName) => ({ kind: "member", name: memberName, group: name }));
     }
 
     if (isGroupId(name)) {
@@ -227,6 +254,48 @@ const parseSongPerformers = (lineup: string): Performer[] | undefined => {
   });
 
   return performers.length ? performers : undefined;
+};
+
+const parsePerformerList = (lineup: string): Performer[] | undefined => {
+  // 引用符で囲まれたアーティスト名やグループ名に含まれるセミコロンは残す。
+  const entries = lineup.matchAll(/(?:"[^"]*"|[^";])+/gu);
+  const performers = [...entries].flatMap(([entry]) => {
+    const section = entry.trim();
+    const group = /^(?:"([^"]+)"|([^:",、]+?))\s*:\s*(.*)$/u.exec(section);
+    if (group) {
+      const [, quotedName, name, members] = group;
+      return parseGroupMembers((quotedName ?? name).trim(), members);
+    }
+    return parseCommaSeparatedPerformers(section) ?? [];
+  });
+  return performers.length ? performers : undefined;
+};
+
+const splitTrailingLineup = (text: string) => {
+  const match = /\s+\(((?:"[^"]*"|[^"()])*)\)$/u.exec(text);
+  return match === null
+    ? { title: text, lineup: undefined }
+    : { title: text.slice(0, match.index), lineup: match[1] };
+};
+
+const parseSongTitleAndPerformers = (
+  song: string,
+): Pick<SongSegment, "songTitle" | "performers"> => {
+  const { title, lineup } = splitTrailingLineup(song);
+  const quotedTitle = /^"([^"]+)"$/u.exec(title)?.[1];
+  if (quotedTitle !== undefined || (lineup !== undefined && /^[^:"]+$/u.test(title))) {
+    return {
+      songTitle: (quotedTitle ?? title).trim(),
+      performers: lineup === undefined ? undefined : parsePerformerList(lineup),
+    };
+  }
+
+  if (song.includes(":")) {
+    throw new Error(
+      `Invalid setlist song: ${song}. Use "Song (Performers)" and quote titles containing a colon.`,
+    );
+  }
+  return { songTitle: song, performers: undefined };
 };
 
 const performanceTypesByTagName = new Map<string, NonNullable<SongSegment["performanceType"]>>([
@@ -263,10 +332,12 @@ const parseSongSegment = (
   state: ParsingState,
 ): { nextState: ParsingState; segment: Segment } => {
   const { tags, rest: song } = parseLeadingTags(part);
-  const separator = song.indexOf(":");
-  const title = separator === -1 ? song : song.slice(0, separator);
-  const performers =
-    separator === -1 ? undefined : parseSongPerformers(song.slice(separator + 1).trim());
+  const { songTitle, performers } = parseSongTitleAndPerformers(song.trim());
+  const { defaultPerformer } = state;
+  const inheritedPerformers =
+    defaultPerformer === undefined || isTakanekoGroupPerformer(defaultPerformer)
+      ? undefined
+      : [defaultPerformer];
 
   return {
     nextState: { ...state, index: state.index + 1 },
@@ -275,8 +346,8 @@ const parseSongSegment = (
       section: state.section,
       costumeNames: state.costumeNames,
       index: state.index,
-      songTitle: title.trim(),
-      performers,
+      songTitle,
+      performers: performers ?? inheritedPerformers,
       ...interpretSongTags(tags),
     },
   };

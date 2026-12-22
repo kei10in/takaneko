@@ -53,8 +53,8 @@ export const meta: EventMetaDescriptor = {
       description: "橋本桃呼、松本ももな",
       setlist: [
         "衣装: Bouquet of 9 Flowers 衣装",
-        "可愛くてごめん: 橋本桃呼、松本ももな",
-        "私は、わたしの事が好き。: 橋本桃呼、松本ももな",
+        "可愛くてごめん (橋本桃呼、松本ももな)",
+        "私は、わたしの事が好き。 (橋本桃呼、松本ももな)",
       ],
       url: "",
     },

@@ -23,7 +23,7 @@ export const meta: EventMetaDescriptor = {
       "乙女どもよ。",
       "女の子は強い",
       "アンコール",
-      "[コラボ]可愛くてごめん: 可憐なアイボリー",
+      "[コラボ]可愛くてごめん (可憐なアイボリー、高嶺のなでしこ)",
     ],
     url: "https://x.com/Mikuru_hositani/status/1664948209595351040",
     links: [

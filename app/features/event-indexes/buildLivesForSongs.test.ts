@@ -82,19 +82,17 @@ describe("buildLivesForSongs", () => {
   it("コラボ披露を履歴、披露回数、撮影可能回数、衣装別回数から除外する", () => {
     const songs = buildLivesForSongs(
       [
-        event("solo", "2026-01-01", [
-          liveAct(["衣装: 単独衣装", "[撮影可能]ファンサ"]),
-        ]),
+        event("solo", "2026-01-01", [liveAct(["衣装: 単独衣装", "[撮影可能]ファンサ"])]),
         event("mixed", "2026-01-02", [
           liveAct([
             "衣装: コラボ衣装",
-            "[コラボ][撮影可能]ファンサ: 葉月紗蘭、TEAM SHACHI",
+            "[コラボ][撮影可能]ファンサ (葉月紗蘭、TEAM SHACHI)",
             "衣装: ユニット衣装",
-            "[撮影可能]ファンサ: 葉月紗蘭",
+            "[撮影可能]ファンサ (葉月紗蘭)",
             "衣装: コラボ衣装",
-            "[コラボ][撮影可能]ファンサ: TEAM SHACHI",
+            "[コラボ][撮影可能]ファンサ (TEAM SHACHI)",
             "衣装: 単独衣装",
-            "ファンサ: 高嶺のなでしこ",
+            "ファンサ (高嶺のなでしこ)",
           ]),
         ]),
       ],
@@ -125,9 +123,11 @@ describe("buildLivesForSongs", () => {
     const events = [
       event("solo", "2026-01-01", [liveAct(["ファンサ"])]),
       event("featured", "2026-01-02", [liveAct(["[feat] ファンサ"])]),
-      event("guest-listed", "2026-01-03", [liveAct(["[feat] ファンサ: Guest Artist"])]),
+      event("guest-listed", "2026-01-03", [
+        liveAct(["[feat] ファンサ (高嶺のなでしこ、Guest Artist)"]),
+      ]),
       event("guest-cover", "2026-01-04", [
-        liveAct(["[Cover: mona][feat] ファンサ: Guest Artist"]),
+        liveAct(["[Cover: mona][feat] ファンサ (高嶺のなでしこ、Guest Artist)"]),
       ]),
     ];
     const songs = buildLivesForSongs(events, new NaiveDate(2026, 2, 1));

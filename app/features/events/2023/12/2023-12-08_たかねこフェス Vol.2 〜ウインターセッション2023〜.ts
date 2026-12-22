@@ -42,9 +42,9 @@ export const meta: EventMetaDescriptor = {
       types: ["COLLABORATION LIVE"],
       setlist: [
         "衣装:美しく生きろ衣装",
-        "[コラボ: FRUITS ZIPPER]超めでたいソング 〜こんなに幸せでいいのかな？〜: TEAM SHACHI (大黒柚姫)、FRUITS ZIPPER (月足天音、鎮西寿々歌、早瀬ノエル)、城月菜央、春野莉々、葉月紗蘭",
-        "[コラボ: TEAM SHACHI]沸き曲: FRUITS ZIPPER (仲川瑠夏、真中まな、松本かれん)、涼海すう",
-        "[コラボ]初恋のひと。: TEAM SHACHI (秋本帆華、咲良菜緒、坂本遥奈)、 FRUITS ZIPPER (櫻井優衣)、橋本桃呼、東山恵里沙、日向端ひな、星谷美来、松本ももな、籾山ひめり",
+        "[コラボ: FRUITS ZIPPER]超めでたいソング 〜こんなに幸せでいいのかな？〜 (TEAM SHACHI: 大黒柚姫; FRUITS ZIPPER: 月足天音、鎮西寿々歌、早瀬ノエル; 城月菜央、春野莉々、葉月紗蘭)",
+        "[コラボ: TEAM SHACHI]沸き曲 (FRUITS ZIPPER: 仲川瑠夏、真中まな、松本かれん; 涼海すう)",
+        "[コラボ]初恋のひと。 (TEAM SHACHI: 秋本帆華、咲良菜緒、坂本遥奈; FRUITS ZIPPER: 櫻井優衣; 橋本桃呼、東山恵里沙、日向端ひな、星谷美来、松本ももな、籾山ひめり)",
       ],
       links: [
         {

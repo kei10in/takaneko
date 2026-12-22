@@ -38,7 +38,7 @@ export const meta: EventMetaDescriptor = {
       types: ["COLLABORATION LIVE"],
       setlist: [
         "衣装:パジャマ",
-        "[コラボ: Suupeas]アイム・ノット・プリンセス: Suupeas、籾山ひめり",
+        "[コラボ: Suupeas]アイム・ノット・プリンセス (Suupeas、籾山ひめり)",
       ],
       links: [
         {

@@ -12,7 +12,7 @@ describe("makeSongPerformedList", () => {
           slug: "held-live",
           date: "2026-01-01",
           liveType: "SOLO",
-          acts: [makeAct(["Song A"]), makeAct(["[feat] Song A: 葉月紗蘭、TEAM SHACHI"])],
+          acts: [makeAct(["Song A"]), makeAct(["[feat] Song A (葉月紗蘭、TEAM SHACHI)"])],
         }),
         sourceEvent({
           slug: "non-repertoire-live",
@@ -21,8 +21,8 @@ describe("makeSongPerformedList", () => {
           acts: [
             makeAct([
               "[Cover: Original Artist] Song A",
-              "[コラボ] Song A: 葉月紗蘭、TEAM SHACHI",
-              "[楽曲交換] Song A: TEAM SHACHI",
+              "[コラボ] Song A (葉月紗蘭、TEAM SHACHI)",
+              "[楽曲交換] Song A (TEAM SHACHI)",
             ]),
             { ...makeAct(["Song A"]), status: "CANCELED" },
             { ...makeAct(["Song A"]), types: ["MUSIC SESSION"] },

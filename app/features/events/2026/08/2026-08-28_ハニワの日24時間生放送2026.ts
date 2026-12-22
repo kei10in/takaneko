@@ -69,8 +69,8 @@ export const meta: EventMetaDescriptor = {
       description: "日向端ひな、籾山ひめり",
       setlist: [
         "衣装: 見上げるたびに、恋をする。衣装",
-        "ハートブーケ: 日向端ひな、籾山ひめり",
-        "LOVE ANTHEM: 日向端ひな、籾山ひめり",
+        "ハートブーケ (日向端ひな、籾山ひめり)",
+        "LOVE ANTHEM (日向端ひな、籾山ひめり)",
       ],
       url: "",
     },
