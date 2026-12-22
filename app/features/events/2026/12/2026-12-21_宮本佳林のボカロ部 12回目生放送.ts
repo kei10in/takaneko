@@ -32,17 +32,20 @@ export const meta: EventMetaDescriptor = {
     url: undefined,
   },
   acts: [],
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-22",
 };
 
 export const content = /* md */ `
   ## 視聴方法
 
   - **本編のみ:** 月額 825 円でニコニコチャンネル「宮本佳林のボカロ部」に部員として入会
-  - **冒頭無料:** 月額 1980 円でニコニコチャンネル「宮本佳林のボカロ部」に選抜メンバーとして入会
+  - **本編アフタートーク:** 月額 1980 円でニコニコチャンネル「宮本佳林のボカロ部」に選抜メンバーとして入会
+
+  注意: アフタートークの出演はありません。
 
   ## リンク
 
   - [宮本佳林のボカロ部 ニコニコチャンネル](https://ch.nicovideo.jp/miyamoto-vocalo)
+  - [出演報告 - 公式 X](https://x.com/takanenofficial/status/2134992279362306507)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2129886135933694460)
 `;
