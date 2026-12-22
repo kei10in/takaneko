@@ -252,9 +252,6 @@ importers:
       react:
         specifier: ^19.3.1
         version: 19.3.1
-      react-chartjs-2:
-        specifier: ^5.3.1
-        version: 5.3.1(chart.js@4.6.3)(react@19.3.1)
       react-content-loader:
         specifier: ^7.1.2
         version: 7.1.2(react@19.3.1)
@@ -3498,12 +3495,6 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
       react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
-
-  react-chartjs-2@5.3.1:
-    resolution: {integrity: sha512-h5IPXKg9EXpjoBzUfyWJvllMjG2mQ4EiuHQFhms/AjUm0XSZHhyRy2xVmLXHKrtcdrPO4mnGqRtYoD0vp95A0A==}
-    peerDependencies:
-      chart.js: ^4.1.1
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
   react-content-loader@7.1.2:
     resolution: {integrity: sha512-naFG7OERUQNPKQt1QWHyBF0/y6Zmr7dOzqjs1U5yOnu4OZmcE3+b/blp40dEKa9lvYAzOuj5dvfTK1cg5YWJkA==}
@@ -7198,11 +7189,6 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-stately: 3.50.0(react@19.3.1)
       use-sync-external-store: 1.7.0(react@19.3.1)
-
-  react-chartjs-2@5.3.1(chart.js@4.6.3)(react@19.3.1):
-    dependencies:
-      chart.js: 4.6.3
-      react: 19.3.1
 
   react-content-loader@7.1.2(react@19.3.1):
     dependencies:
