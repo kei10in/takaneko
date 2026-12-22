@@ -35,6 +35,13 @@ const renderInChildProcess = (request: RenderProductImageRequest): Promise<Buffe
     });
   });
 
+interface MemberLayout {
+  columnsPerMember: number;
+  rowsPerMember: number;
+  membersPerRow: number;
+  centerMembers: boolean;
+}
+
 export class ProductImage {
   readonly frame: Size;
   readonly xMargin: number;
@@ -51,6 +58,7 @@ export class ProductImage {
   // 全体の画像サイズ
   readonly size: Size;
   readonly columns: number;
+  private readonly memberLayout: MemberLayout;
 
   constructor(
     private files: string[],
@@ -68,9 +76,23 @@ export class ProductImage {
       height: 220,
     };
 
+    this.memberLayout =
+      option.photosPerMember === 4
+        ? { columnsPerMember: 2, rowsPerMember: 2, membersPerRow: 3, centerMembers: true }
+        : {
+            columnsPerMember: option.photosPerMember ?? 3,
+            rowsPerMember: 1,
+            membersPerRow: 2,
+            centerMembers: false,
+          };
+    const { columnsPerMember, rowsPerMember, membersPerRow } = this.memberLayout;
+    this.columns = columnsPerMember * membersPerRow;
+    const photosPerRowOfMembers = this.columns * rowsPerMember;
     // 枚数の指定がない場合は、従来の 6 列 × 5 行のレイアウトを使う。
-    this.columns = (option.photosPerMember ?? 3) * 2;
-    const rows = option.photosPerMember == undefined ? 5 : Math.ceil(files.length / this.columns);
+    const rows =
+      option.photosPerMember == undefined
+        ? 5
+        : Math.ceil(files.length / photosPerRowOfMembers) * rowsPerMember;
     this.size = {
       width:
         this.frame.width * 2 +
@@ -82,9 +104,21 @@ export class ProductImage {
   }
 
   photoRects(): ImagePosition[] {
+    const { columnsPerMember, rowsPerMember, membersPerRow, centerMembers } = this.memberLayout;
+    const photosPerMember = columnsPerMember * rowsPerMember;
+    const memberCount = Math.ceil(this.files.length / photosPerMember);
     return this.files.map((_, index) => {
-      const row = Math.floor(index / this.columns);
-      const col = index % this.columns;
+      const member = Math.floor(index / photosPerMember);
+      const variation = index % photosPerMember;
+      const memberRow = Math.floor(member / membersPerRow);
+      const remainingMembers = memberCount - memberRow * membersPerRow;
+      const emptyMembers = centerMembers ? Math.max(0, membersPerRow - remainingMembers) : 0;
+      const leadingColumns = (emptyMembers * columnsPerMember) / 2;
+      const row = memberRow * rowsPerMember + Math.floor(variation / columnsPerMember);
+      const col =
+        leadingColumns +
+        (member % membersPerRow) * columnsPerMember +
+        (variation % columnsPerMember);
 
       const width = Math.min(this.image.width, this.box.width);
       const height = Math.min(this.image.height, this.box.height);

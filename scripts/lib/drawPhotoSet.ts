@@ -24,7 +24,9 @@ export const createDrawPhotoSetCommand = (
   action: (input: DrawPhotoSetInput) => Promise<void>,
 ): Command => {
   const command = new Command()
-    .description("PNG画像を1行に2人分ずつ並べ、指定ディレクトリ内のout/に出力します。")
+    .description(
+      "PNG画像を指定ディレクトリ内のout/に出力します。1人4枚の場合は2列×2行で横に3人ずつ、それ以外は1行に2人分ずつ並べます。",
+    )
     .argument("[directory]", "入力PNGのディレクトリ", "public/takaneko/goods/work")
     .option("--photos-per-member <count>", "1人あたりの枚数", "4")
     .action(async (directory: string, options: { photosPerMember: string }) => {

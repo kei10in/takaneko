@@ -1,10 +1,13 @@
+import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { promisify } from "node:util";
 import sharp from "sharp";
 import { afterEach, describe, expect, it } from "vitest";
 import { createDrawPhotoSetCommand, drawPhotoSet } from "./drawPhotoSet.ts";
 
+const run = promisify(execFile);
 const temporaryDirectories: string[] = [];
 const makeDirectory = async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "draw-photo-set-"));
@@ -53,6 +56,65 @@ describe("draw photo set arguments", () => {
 });
 
 describe("drawPhotoSet", () => {
+  it.each([
+    { script: "draw-photo-set", width: 154, inset: 0 },
+    { script: "draw-miniphoto-set", width: 138, inset: 8 },
+  ])(
+    "renders all four variations for eight members through $script",
+    async ({ script, width, inset }) => {
+      const directory = await makeDirectory();
+      await Promise.all(
+        Array.from({ length: 32 }, async (_, index) => {
+          const number = index + 1;
+          const brightness = number * 7;
+          await sharp({
+            create: {
+              width: 1,
+              height: 1,
+              channels: 3,
+              background: { r: brightness, g: brightness, b: brightness },
+            },
+          })
+            .png()
+            .toFile(path.join(directory, `${number}.png`));
+        }),
+      );
+
+      await run(process.execPath, ["--import", "tsx", `scripts/${script}.ts`, directory]);
+
+      const output = path.join(directory, "out");
+      const columns = [33, 205, 377, 549, 721, 893];
+      const rows = [33, 271, 509, 747, 985, 1223];
+      const slots = [
+        [1, 2, 5, 6, 9, 10],
+        [3, 4, 7, 8, 11, 12],
+        [13, 14, 17, 18, 21, 22],
+        [15, 16, 19, 20, 23, 24],
+        [0, 25, 26, 29, 30, 0],
+        [0, 27, 28, 31, 32, 0],
+      ].flatMap((ids, row) =>
+        ids.map((id, column) => ({
+          id,
+          x: columns[column] + inset,
+          y: rows[row],
+          width,
+          height: 220,
+        })),
+      );
+      const positions = JSON.parse(await readFile(path.join(output, "positions.json"), "utf8"));
+      expect(positions).toEqual(slots.filter(({ id }) => id > 0).toSorted((a, b) => a.id - b.id));
+
+      const image = sharp(path.join(output, "generated.webp"));
+      expect(await image.metadata()).toMatchObject({ width: 1080, height: 1476, format: "webp" });
+      const { data, info } = await image.raw().toBuffer({ resolveWithObject: true });
+      slots.forEach(({ id, x, y }) => {
+        const offset = ((y + 110) * info.width + x + Math.floor(width / 2)) * info.channels;
+        // WebP の非可逆圧縮による明るさのわずかな変化を許容する。
+        expect(data[offset]).toBeCloseTo(id === 0 ? 255 : id * 7, -1);
+      });
+    },
+  );
+
   it.each([154, 138])(
     "renders %ipx photos in numeric order with a white empty slot",
     async (width) => {
@@ -76,34 +138,39 @@ describe("drawPhotoSet", () => {
       const output = path.join(directory, "out");
       expect((await readdir(output)).toSorted()).toEqual(["generated.webp", "positions.json"]);
       const positions = JSON.parse(await readFile(path.join(output, "positions.json"), "utf8"));
+      const inset = (154 - width) / 2;
       expect(positions).toEqual(
-        [0, 1, 2].map((index) => ({
+        [
+          [377, 33],
+          [549, 33],
+          [377, 271],
+        ].map(([x, y], index) => ({
           id: index + 1,
-          x: 33 + index * 172 + (154 - width) / 2,
-          y: 33,
+          x: x + inset,
+          y,
           width,
           height: 220,
         })),
       );
       const image = sharp(await readFile(path.join(output, "generated.webp")));
-      expect(await image.metadata()).toMatchObject({ width: 1424, height: 286, format: "webp" });
-      const sample = async (left: number) =>
+      expect(await image.metadata()).toMatchObject({ width: 1080, height: 524, format: "webp" });
+      const sample = async (left: number, top: number) =>
         Array.from(
           await image
             .clone()
-            .extract({ left, top: 100, width: 1, height: 1 })
+            .extract({ left, top, width: 1, height: 1 })
             .removeAlpha()
             .raw()
             .toBuffer(),
         );
-      const first = await sample(100);
-      const second = await sample(272);
-      const third = await sample(444);
+      const first = await sample(444, 100);
+      const second = await sample(616, 100);
+      const third = await sample(444, 338);
       expect(first[2]).toBeGreaterThan(240);
       expect(first[0]).toBeLessThan(10);
       expect(second[1]).toBeGreaterThan(100);
       expect(third[0]).toBeGreaterThan(240);
-      expect(await sample(616)).toEqual([255, 255, 255]);
+      expect(await sample(616, 338)).toEqual([255, 255, 255]);
       await writeFile(path.join(output, "positions.json"), "stale");
       expect((await drawPhotoSet(input)).ok).toBe(true);
       expect(JSON.parse(await readFile(path.join(output, "positions.json"), "utf8"))).toEqual(
