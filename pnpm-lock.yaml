@@ -314,8 +314,8 @@ importers:
         specifier: ^2.0.3
         version: 2.0.3(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.4.5))(workerd@1.20261208.1)
       '@fast-csv/format':
-        specifier: ^5.0.8
-        version: 5.0.8
+        specifier: ^6.1.1
+        version: 6.1.1
       '@googleapis/youtube':
         specifier: ^42.0.0
         version: 42.0.0(supports-color@10.2.2)
@@ -826,8 +826,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fast-csv/format@5.0.8':
-    resolution: {integrity: sha512-ipZW+PF3T/28gpHMkgy1j24aQO3ZHCai5LzxotrECw7csd0+6GAA24q7zS6fqeQMzHsCNDyzAE1AdXodqn5Gzw==}
+  '@fast-csv/format@6.1.1':
+    resolution: {integrity: sha512-mQlvXz2IBCJ3vGfyRwablRKnKpk2QBaemxkAQ/Uw5eduFfL325aqTIxMd1cjElojVxAaev9DcXc4finmfoXGeQ==}
 
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
@@ -4548,7 +4548,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fast-csv/format@5.0.8': {}
+  '@fast-csv/format@6.1.1': {}
 
   '@floating-ui/core@1.8.0':
     dependencies:
