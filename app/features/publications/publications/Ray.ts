@@ -52,6 +52,10 @@ export const Ray_2027年2月号: Publication = {
   officialTwitter: "https://x.com/takanenofficial/status/2125461982761328890",
   links: [
     {
+      text: "発売スタート - 公式 X",
+      url: "https://x.com/takanenofficial/status/2135754804471230598",
+    },
+    {
       text: "高嶺のなでしこ 特別付録の告知 - Ray編集部 X",
       url: "https://x.com/mag_ray/status/2125424240249778676",
     },
