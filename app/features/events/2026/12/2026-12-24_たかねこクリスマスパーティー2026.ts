@@ -1,7 +1,7 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "たかねこクリスマスパーティ2026",
+  summary: "たかねこクリスマスパーティー2026",
   category: "LIVE",
   liveType: "SOLO",
   date: "2026-12-24",
@@ -13,15 +13,15 @@ export const meta: EventMetaDescriptor = {
   present: ["高嶺のなでしこ3"],
   images: [
     {
-      path: "/events/2026/2026-12-24_たかねこクリスマスパーティ2026_2.jpg",
+      path: "/events/2026/2026-12-24_たかねこクリスマスパーティー2026_2.jpg",
       ref: "https://x.com/takanenofficial/status/2113797623719014512",
     },
     {
-      path: "/events/2026/2026-12-24_たかねこクリスマスパーティ2026.jpg",
+      path: "/events/2026/2026-12-24_たかねこクリスマスパーティー2026.jpg",
       ref: "https://x.com/takanenofficial/status/2099031644103668121",
     },
     {
-      path: "/takaneko/live-goods/2026-12-24_たかねこクリスマスパーティ2026_グッズメニュー.jpg",
+      path: "/takaneko/live-goods/2026-12-24_たかねこクリスマスパーティー2026_グッズメニュー.jpg",
       ref: "https://x.com/takanenofficial/status/2135344610805457244",
     },
   ],
