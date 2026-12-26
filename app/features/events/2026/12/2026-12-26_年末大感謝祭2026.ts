@@ -42,14 +42,24 @@ export const meta: EventMetaDescriptor = {
         start: "11:00",
         end: "12:00",
         lastEntry: "11:40",
-        lanes: ["城月菜央", "橋本桃呼", "東山恵里沙", "日向端ひな"],
+        lanes: [
+          { member: "城月菜央", costume: "バレンタイン 2025 衣装" },
+          { member: "橋本桃呼", costume: "「メイド☆至上主義」衣装" },
+          { member: "東山恵里沙", costume: "「メランコリックハニー」MV 衣装" },
+          { member: "日向端ひな", costume: "「メランコリックハニー」MV 衣装" },
+        ],
       },
       {
         title: "2 部 個別 2 ショット撮影会",
         start: "12:10",
         end: "13:10",
         lastEntry: "12:50",
-        lanes: ["涼海すう", "葉月紗蘭", "松本ももな", "籾山ひめり"],
+        lanes: [
+          { member: "涼海すう", costume: "「メイド☆至上主義」衣装" },
+          { member: "葉月紗蘭", costume: "I’M YOUR IDOL 衣装" },
+          { member: "松本ももな", costume: "バレンタイン 2025 衣装" },
+          { member: "籾山ひめり", costume: "「メランコリックハニー」MV 衣装" },
+        ],
       },
       {
         title: "3 部 個別 TikTok 撮影会",
@@ -85,7 +95,7 @@ export const meta: EventMetaDescriptor = {
       },
     ],
   },
-  updatedAt: "2026-11-30",
+  updatedAt: "2026-12-26",
 };
 
 export const content = /* md */ `
@@ -137,6 +147,7 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [#きょうのたかねこ](https://x.com/takanenofficial/status/2136597869775729087)
   - [当日販売のお知らせ - 公式ニュース](https://takanenonadeshiko.jp/?p=5953)
   - [当日券情報 - 公式 X](https://x.com/takanenofficial/status/2136474717292994601)
   - [詳細決定 - 公式ニュース](https://takanenonadeshiko.jp/?p=5950)
