@@ -1,8 +1,5 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
-const officialNews = "https://takanenonadeshiko.jp/?p=5885";
-const ticket = "https://ch.chara-ani.com/";
-
 export const meta: EventMetaDescriptor = {
   summary: "年末大感謝祭 2026",
   title: "高嶺のなでしこ 年末大感謝祭 2026 個別 2 ショット撮影会・個別 TikTok 撮影会",
@@ -15,22 +12,22 @@ export const meta: EventMetaDescriptor = {
   end: "18:20",
   region: "東京",
   location: "TOC 有明 Convention Hall WEST ホール",
-  present: ["高嶺のなでしこ2"],
+  present: ["高嶺のなでしこ3"],
   images: [
     {
       path: "/events/2026/2026-12-26_年末大感謝祭2026_個別2ショット撮影会.webp",
-      ref: officialNews,
+      ref: "https://takanenonadeshiko.jp/?p=5885",
     },
     {
       path: "/events/2026/2026-12-26_年末大感謝祭2026_個別TikTok撮影会.webp",
-      ref: officialNews,
+      ref: "https://takanenonadeshiko.jp/?p=5885",
     },
   ],
   link: {
     text: "イベント詳細 - 公式ニュース",
-    url: officialNews,
+    url: "https://takanenonadeshiko.jp/?p=5885",
   },
-  ticket,
+  ticket: "https://ch.chara-ani.com/",
   streamings: undefined,
   goods: {
     time: undefined,
@@ -60,6 +57,7 @@ export const meta: EventMetaDescriptor = {
         end: "14:40",
         lastEntry: "14:20",
         lanes: ["城月菜央", "橋本桃呼", "東山恵里沙", "日向端ひな"],
+        costume: "「純情乙女のイタズラ宣言」MV 衣装",
       },
       {
         title: "4 部 個別 TikTok 撮影会",
@@ -67,6 +65,7 @@ export const meta: EventMetaDescriptor = {
         end: "15:50",
         lastEntry: "15:30",
         lanes: ["涼海すう", "葉月紗蘭", "松本ももな", "籾山ひめり"],
+        costume: "「純情乙女のイタズラ宣言」MV 衣装",
       },
       {
         title: "5 部 個別 2 ショット撮影会",
@@ -74,6 +73,7 @@ export const meta: EventMetaDescriptor = {
         end: "17:10",
         lastEntry: "16:50",
         lanes: ["城月菜央", "橋本桃呼", "東山恵里沙", "日向端ひな"],
+        costume: "私服",
       },
       {
         title: "6 部 個別 2 ショット撮影会",
@@ -81,6 +81,7 @@ export const meta: EventMetaDescriptor = {
         end: "18:20",
         lastEntry: "18:00",
         lanes: ["涼海すう", "葉月紗蘭", "松本ももな", "籾山ひめり"],
+        costume: "私服",
       },
     ],
   },
@@ -136,7 +137,10 @@ export const content = /* md */ `
 
   ## リンク
 
-  - [開催・抽選受付のお知らせ - 公式ニュース](${officialNews})
-  - [抽選受付 - キャラアニ・チャンス](${ticket})
+  - [当日販売のお知らせ - 公式ニュース](https://takanenonadeshiko.jp/?p=5953)
+  - [当日券情報 - 公式 X](https://x.com/takanenofficial/status/2136474717292994601)
+  - [詳細決定 - 公式ニュース](https://takanenonadeshiko.jp/?p=5950)
+  - [開催・抽選受付のお知らせ - 公式ニュース](https://takanenonadeshiko.jp/?p=5885)
+  - [抽選受付 - キャラアニ・チャンス](https://ch.chara-ani.com/)
   - [TikTok 撮影会の説明動画 - YouTube](https://youtu.be/r-TDDHomDic)
 `;
