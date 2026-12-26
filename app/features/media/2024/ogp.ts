@@ -55,7 +55,7 @@ export const Ogp2024: OgpMediaDescriptor[] = [
     officialTwitter: "https://x.com/takanenofficial/status/1866686924095885559",
   },
   {
-    mediaUrl: "https://www.oricon.co.jp/news/2358400/",
+    mediaUrl: "https://www.oricon.co.jp/news/2358400/full/",
     publishedAt: "2024-12-11",
     category: "article",
     presents: ["橋本桃呼", "東山恵里沙", "籾山ひめり"],
@@ -67,7 +67,7 @@ export const Ogp2024: OgpMediaDescriptor[] = [
     presents: [],
   },
   {
-    mediaUrl: "https://www.oricon.co.jp/news/2357995/",
+    mediaUrl: "https://www.oricon.co.jp/news/2357995/full/",
     publishedAt: "2024-12-08",
     category: "article",
     presents: [],

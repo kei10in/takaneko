@@ -124,12 +124,12 @@ export const metadata2024: MediaDetails[] = [
   },
   {
     kind: "ogp",
-    key: "https://www.oricon.co.jp/news/2358400/",
+    key: "https://www.oricon.co.jp/news/2358400/full/",
     title:
       "【インタビュー】高嶺のなでしこ“らしさ”とは？ メンバーが語るグループの方向性とそれぞれの個性 ",
     authorName: "オリコンニュース（ORICON NEWS）",
     publishedAt: "2024-12-11",
-    mediaUrl: "https://www.oricon.co.jp/news/2358400/",
+    mediaUrl: "https://www.oricon.co.jp/news/2358400/full/",
     imageUrl:
       "https://contents.oricon.co.jp/upimg/news/2359000/2358400/20241210_131044_p_o_52657688.jpg",
     category: "article",
@@ -161,12 +161,12 @@ export const metadata2024: MediaDetails[] = [
   },
   {
     kind: "ogp",
-    key: "https://www.oricon.co.jp/news/2357995/",
+    key: "https://www.oricon.co.jp/news/2357995/full/",
     title:
       "高嶺のなでしこ、グループ結成から2年の現在地語る「家族みたいな存在」　新曲リリース&“過去最大規模”ワンマンに意気込み ",
     authorName: "オリコンニュース（ORICON NEWS）",
     publishedAt: "2024-12-08",
-    mediaUrl: "https://www.oricon.co.jp/news/2357995/",
+    mediaUrl: "https://www.oricon.co.jp/news/2357995/full/",
     imageUrl:
       "https://contents.oricon.co.jp/upimg/news/2358000/2357995/20241208_104753_p_o_94401895.jpg",
     category: "article",

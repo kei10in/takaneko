@@ -84,7 +84,7 @@ export const Ogp2026: OgpMediaDescriptor[] = [
     presents: ["高嶺のなでしこ2"],
   },
   {
-    mediaUrl: "https://www.oricon.co.jp/news/2493767/",
+    mediaUrl: "https://www.oricon.co.jp/news/2493767/full/",
     publishedAt: "2026-11-19",
     category: "article",
     presents: ["城月菜央", "葉月紗蘭", "籾山ひめり"],
