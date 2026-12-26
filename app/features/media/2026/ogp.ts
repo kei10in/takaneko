@@ -2,6 +2,20 @@ import { OgpMediaDescriptor } from "../types.ts";
 
 export const Ogp2026: OgpMediaDescriptor[] = [
   {
+    mediaUrl: "https://entamenext.com/articles/detail/49505",
+    siteName: "ENTAME next",
+    publishedAt: "2026-12-24",
+    category: "article",
+    presents: ["松本ももな"],
+  },
+  {
+    mediaUrl: "https://entamenext.com/articles/detail/49504",
+    siteName: "ENTAME next",
+    publishedAt: "2026-12-24",
+    category: "article",
+    presents: ["松本ももな"],
+  },
+  {
     mediaUrl: "https://strmweb.jp/archives/23502/",
     publishedAt: "2026-12-02",
     category: "article",

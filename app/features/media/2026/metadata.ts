@@ -3,6 +3,32 @@ import { MediaDetails } from "~/features/media/types.ts";
 export const metadata2026: MediaDetails[] = [
   {
     kind: "ogp",
+    key: "https://entamenext.com/articles/detail/49505",
+    title:
+      "高嶺のなでしこ・松本ももな、SNSのプロフ“可愛いは作れる”への思い「最初から完璧じゃなかった」 | ENTAME next - アイドル情報総合ニュースサイト",
+    authorName: "ENTAME next",
+    publishedAt: "2026-12-24",
+    mediaUrl: "https://entamenext.com/articles/detail/49505",
+    imageUrl:
+      "https://images.entamenext.com/articles/49000/49505/OG/886e9662c7aa2cee9f461ce3be52eefc.jpg",
+    category: "article",
+    presents: ["松本ももな"],
+  },
+  {
+    kind: "ogp",
+    key: "https://entamenext.com/articles/detail/49504",
+    title:
+      "高嶺のなでしこ・松本ももな、真夏のライブでも崩れない前髪の秘密「最初に防ぐのが大事」 | ENTAME next - アイドル情報総合ニュースサイト",
+    authorName: "ENTAME next",
+    publishedAt: "2026-12-24",
+    mediaUrl: "https://entamenext.com/articles/detail/49504",
+    imageUrl:
+      "https://images.entamenext.com/articles/49000/49504/OG/8375e7d0935c63e189197d3628bb26e8.jpg",
+    category: "article",
+    presents: ["松本ももな"],
+  },
+  {
+    kind: "ogp",
     key: "https://strmweb.jp/archives/23502/",
     title:
       "高嶺のなでしこ 「1曲バズって有名になるなど色々な成功の仕方がある今の時代に、高嶺のなでしこらしい成功や正解を見つけ出したい」INTERVIEW",
@@ -11,7 +37,7 @@ export const metadata2026: MediaDetails[] = [
     mediaUrl: "https://strmweb.jp/archives/23502/",
     imageUrl: "https://strmweb.jp/home/wp-content/uploads/2026/12/DSC01773.jpg",
     category: "article",
-    presents: ["東山恵里沙", "日向端ひな", "涼海すう", "橋本桃呼"],
+    presents: ["涼海すう", "橋本桃呼", "東山恵里沙", "日向端ひな"],
   },
   {
     kind: "youtube",
