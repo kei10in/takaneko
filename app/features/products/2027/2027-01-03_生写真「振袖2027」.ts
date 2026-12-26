@@ -5,7 +5,7 @@ export const 振袖2027_生写真: RandomGoods = {
   slug: "生写真「振袖2027」",
   name: "生写真セット「振袖2027」",
   year: 2027,
-  series: "振袖2027",
+  series: "新春ライブ2027",
   category: "生写真",
   set: { kind: ProductLine.Photo, setName: "振袖2027" },
   tradeText: TradeTextType.Numbering,

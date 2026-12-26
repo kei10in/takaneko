@@ -5,7 +5,7 @@ export const 振袖2027_ミニフォト: RandomGoods = {
   slug: "ミニフォトカード「振袖2027」",
   name: "ミニフォトカードセット「振袖2027」",
   year: 2027,
-  series: "振袖2027",
+  series: "新春ライブ2027",
   category: "ミニフォトカード",
   set: { kind: ProductLine.MiniPhotoCard, setName: "振袖2027" },
   tradeText: TradeTextType.Numbering,

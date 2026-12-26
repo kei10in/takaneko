@@ -196,13 +196,17 @@ import { AWorldInOurColors_楽天ブックス限定特典缶バッジ } from "./
 import { クリスマス2026_ミニフォト } from "./2026/2026-12-14_ミニフォトカード「クリスマス2026」.ts";
 import { クリスマス2026_オーナメントアクキー } from "./2026/2026-12-24_オーナメントアクキー「クリスマス2026」.ts";
 import { クリスマス2026_生写真 } from "./2026/2026-12-24_生写真「クリスマス2026」.ts";
+import { 新春ライブ2027_お守りアクキー } from "./2027/2027-01-03_お守りアクリルキーホルダー「新春ライブ2027」.ts";
 import { 振袖2027_ミニフォト } from "./2027/2027-01-03_ミニフォトカード「振袖2027」.ts";
+import { 新春ライブ2027_年賀状 } from "./2027/2027-01-03_年賀状「新春ライブ2027」.ts";
 import { 振袖2027_生写真 } from "./2027/2027-01-03_生写真「振袖2027」.ts";
 import { ItemDescription, ProductLine, RandomGoods, TradeTextType } from "./product.ts";
 
 export const TAKANEKO_PHOTOS_FEATURED: RandomGoods[] = [
   振袖2027_生写真,
   振袖2027_ミニフォト,
+  新春ライブ2027_年賀状,
+  新春ライブ2027_お守りアクキー,
   クリスマス2026_生写真,
   クリスマス2026_オーナメントアクキー,
   ももにゃメモリーズ,
@@ -215,6 +219,8 @@ export const TAKANEKO_PHOTOS_FEATURED: RandomGoods[] = [
 export const TAKANEKO_PHOTOS: RandomGoods[] = [
   振袖2027_生写真,
   振袖2027_ミニフォト,
+  新春ライブ2027_年賀状,
+  新春ライブ2027_お守りアクキー,
   クリスマス2026_生写真,
   クリスマス2026_オーナメントアクキー,
   クリスマス2026_ミニフォト,

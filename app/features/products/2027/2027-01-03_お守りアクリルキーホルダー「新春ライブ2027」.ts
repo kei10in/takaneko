@@ -1,0 +1,36 @@
+import { RandomGoods, TradeTextType } from "~/features/products/product.ts";
+
+export const 新春ライブ2027_お守りアクキー: RandomGoods = {
+  id: "お守りアクリルキーホルダー「新春ライブ2027」",
+  slug: "お守りアクリルキーホルダー「新春ライブ2027」",
+  name: "ランダムお守りアクリルキーホルダー (新春ライブ 2027 ver.)",
+  year: 2027,
+  series: "新春ライブ2027",
+  category: "アクリルキーホルダー",
+  tradeTitle: "お守りアクキー 新春ライブ2027",
+  tradeText: TradeTextType.NameOnly,
+  url: "/takaneko/goods/2027/2027-01-03_お守りアクリルキーホルダー「新春ライブ2027」.webp",
+  width: 786,
+  height: 213,
+  variants: [
+    { id: 1, name: "城月菜央" },
+    { id: 2, name: "涼海すう" },
+    { id: 3, name: "橋本桃呼" },
+    { id: 4, name: "葉月紗蘭" },
+    { id: 5, name: "東山恵里沙" },
+    { id: 6, name: "日向端ひな" },
+    { id: 7, name: "松本ももな" },
+    { id: 8, name: "籾山ひめり" },
+  ],
+  withFrame: true,
+  positions: [
+    { id: 1, x: 1, y: 10, width: 96, height: 192 },
+    { id: 2, x: 98, y: 10, width: 96, height: 192 },
+    { id: 3, x: 195, y: 10, width: 96, height: 192 },
+    { id: 4, x: 295, y: 10, width: 96, height: 192 },
+    { id: 5, x: 394, y: 10, width: 96, height: 192 },
+    { id: 6, x: 495, y: 10, width: 96, height: 192 },
+    { id: 7, x: 597, y: 10, width: 96, height: 192 },
+    { id: 8, x: 689, y: 10, width: 96, height: 192 },
+  ],
+};
