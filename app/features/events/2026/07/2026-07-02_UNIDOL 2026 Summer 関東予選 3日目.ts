@@ -9,8 +9,8 @@ export const meta: EventMetaDescriptor = {
   open: "18:00",
   start: "18:45",
   end: undefined,
-  region: "",
-  location: "",
+  region: "東京",
+  location: "新宿 ReNY",
   present: ["高嶺のなでしこ2"],
   images: [
     {

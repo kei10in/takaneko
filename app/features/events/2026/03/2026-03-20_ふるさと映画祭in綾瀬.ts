@@ -10,7 +10,7 @@ export const meta: EventMetaDescriptor = {
   end: undefined,
   region: "神奈川",
   location: "綾瀬市オーエンス文化会館小ホール",
-  present: ["高嶺のなでしこ2"],
+  present: [],
   images: [
     {
       path: "/events/2025/2025-12-26_ふるさと映画祭2025_おばあちゃんのかかりつけ医.jpg",

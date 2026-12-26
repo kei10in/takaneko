@@ -11,7 +11,7 @@ export const meta: EventMetaDescriptor = {
   end: "17:30",
   region: "東京",
   location: "渋谷 109",
-  present: ["高嶺のなでしこ2"],
+  present: ["松本ももな"],
   images: [
     {
       path: "/events/2026/2026-06-13_松本ももなちゃん× ROJITA チェキ会_更新情報1.jpg",
