@@ -1,5 +1,67 @@
 import { SpecialCostume } from "./types.ts";
 
+export const クリスマス2026衣装 = {
+  kind: "special",
+  name: "クリスマス 2026 衣装",
+  slug: "クリスマス2026衣装",
+
+  images: [
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装.jpg",
+      ref: "https://x.com/takanenofficial/status/2136095801378050487",
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_城月菜央.jpg",
+      ref: "https://x.com/nao_kizuki/status/2132482711445176764",
+      square: { offsetY: 20 },
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_涼海すう.jpg",
+      ref: "https://x.com/su_suzumi_/status/2136287150249595333",
+      square: { offsetY: 20 },
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_橋本桃呼.jpg",
+      ref: "https://x.com/MomokoHashimoto/status/2132488274052858050",
+      square: { offsetY: 30 },
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_葉月紗蘭.jpg",
+      ref: "https://x.com/saara_hazuki/status/2133442391789211977",
+      square: { offsetY: 10 },
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_東山恵里沙.jpg",
+      ref: "https://x.com/erisahigasiyama/status/2135884543295201452",
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_日向端ひな.jpg",
+      ref: "https://x.com/hina_hinahata/status/2135911256410472862",
+      square: { offsetY: 35 },
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_松本ももな.jpg",
+      ref: "https://www.instagram.com/momona.1012/p/Dg7kMrcE1dQ/?img_index=2",
+    },
+    {
+      path: "/takaneko/costumes/specials/クリスマス2026衣装/クリスマス2026衣装_籾山ひめり.jpg",
+      ref: "https://x.com/himeri_momiyama/status/2136452170774139151",
+      square: { offsetY: 30 },
+    },
+  ],
+  links: [
+    "https://x.com/takanenofficial/status/2132430410529300838",
+    "https://x.com/takanenofficial/status/2132430650753859766",
+    "https://x.com/takanenofficial/status/2132430902273995115",
+    "https://x.com/takanenofficial/status/2132431153827381420",
+    "https://x.com/takanenofficial/status/2132431405489758520",
+    "https://x.com/takanenofficial/status/2132431657852436934",
+    "https://x.com/takanenofficial/status/2132433391933182136",
+    "https://x.com/takanenofficial/status/2132433585286398088",
+    "https://x.com/takanenofficial/status/2132434175302971851",
+  ],
+} satisfies SpecialCostume;
+
 export const たかねこハロウィン2026囚人衣装 = {
   kind: "special",
   name: "たかねこハロウィン2026 囚人衣装",
@@ -442,6 +504,7 @@ export const ハロウィンコスプレ = {
 } satisfies SpecialCostume;
 
 export const AllSpecialCostumes = [
+  クリスマス2026衣装,
   たかねこハロウィン2026囚人衣装,
   高嶺のなでしこ2024衣装_24時間テレビ2026Tシャツ,
   _2026浴衣,

@@ -61,6 +61,7 @@ export interface SpecialCostume {
   slug: string;
 
   images?: ImageDescriptionWithOffset[];
+  links?: string[];
 }
 
 export type Costume = StageCostume | MvCostume | TShirtCostume | SpecialCostume;
