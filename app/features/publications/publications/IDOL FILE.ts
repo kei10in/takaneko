@@ -27,6 +27,10 @@ export const IDOL_FILE_Vol44: Publication = {
   ],
   links: [
     {
+      text: "東山恵里沙 コメント動画 - IDOL FILE 編集部 X",
+      url: "https://x.com/idolfile_jp/status/2134279861980266730",
+    },
+    {
       text: "発売情報 - シンコーミュージック・エンタテイメント",
       url: "https://prtimes.jp/main/html/rd/p/000000043.000157078.html",
     },
