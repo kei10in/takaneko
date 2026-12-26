@@ -380,6 +380,12 @@ export const Ogp2025: OgpMediaDescriptor[] = [
     publishedAt: "2025-06-30",
     category: "article",
     presents: ["松本ももな"],
+    title: "前髪、触角…日本独自のテクニックも　アイドルの前髪は、なぜ崩れない？ ",
+    siteName: "オリコンニュース（ORICON NEWS）",
+    image: {
+      path: "https://contents.oricon.co.jp/special/img/71000/71624/social/img1200/1751248587411.jpg",
+      ref: "https://www.oricon.co.jp/special/71624/",
+    },
   },
   {
     mediaUrl: "https://asageimuse.com/excerpt/26588",
