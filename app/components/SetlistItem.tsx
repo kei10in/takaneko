@@ -50,9 +50,9 @@ const formatCoPerformers = (song: SongSegment, members: MemberId[]): string => {
     return [...members, `ゲスト: ${coPerformerTexts.join("、")}`].join("、");
   }
   if (song.performers?.some(isTakanekoGroupPerformer)) {
-    return ["高嶺のなでしこ", ...coPerformerTexts].join("、");
+    return [...coPerformerTexts, "高嶺のなでしこ"].join("、");
   }
-  return [...coPerformerTexts, ...members].join("、");
+  return [...coPerformerTexts, `高嶺のなでしこ (${members.join("、")})`].join("、");
 };
 
 export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
@@ -143,9 +143,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
       </div>
       <div className="w-full min-w-0 flex-1 space-y-1 self-center py-2">
         <p className={clsx("line-clamp-1 leading-tight", slug && "text-nadeshiko-900")}>{name}</p>
-        {performerText && (
-          <p className="line-clamp-3 text-xs leading-tight text-zinc-700">{performerText}</p>
-        )}
+        {performerText && <p className="text-xs leading-tight text-zinc-700">{performerText}</p>}
         {unitMembers.length > 0 && (
           <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-none text-zinc-700">
             {unitMembers.map((member, index) => (
