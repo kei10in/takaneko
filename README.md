@@ -32,8 +32,8 @@ URL: https://takanekofan.app/
 
 ### 必要環境
 
-- Node.js 22
-- pnpm 11
+- Node.js
+- pnpm
 
 ### インストール
 
