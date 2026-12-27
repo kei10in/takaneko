@@ -143,9 +143,9 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
       </div>
       <div className="w-full min-w-0 flex-1 space-y-1 self-center py-2">
         <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>{name}</p>
-        {performerText && <p className="text-xs text-zinc-700">{performerText}</p>}
+        {performerText && <p className="text-xs leading-tight text-zinc-700">{performerText}</p>}
         {unitMembers.length > 0 && (
-          <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-zinc-700">
+          <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-none text-zinc-700">
             {unitMembers.map((member, index) => (
               <span key={index} className="max-w-full">
                 <span aria-hidden="true">{memberNameToEmoji(member)}</span> {member}
@@ -153,7 +153,9 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
             ))}
           </div>
         )}
-        {showCostume && <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>}
+        {showCostume && (
+          <p className="line-clamp-1 text-xs leading-tight text-zinc-500">{costume}</p>
+        )}
         {part.isFirstPerformance || part.isCameraCaptureAllowed || originalArtist ? (
           <div className="flex flex-wrap items-center gap-1">
             {part.isFirstPerformance && <FirstPerformanceBadge />}
