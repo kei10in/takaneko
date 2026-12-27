@@ -22,6 +22,7 @@ import {
   type SongSegment,
 } from "~/features/events/setlist.ts";
 import { memberNameToEmoji } from "~/features/profile/memberNameToEmoji.ts";
+import type { MemberId } from "~/features/profile/types.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { groupBy } from "~/utils/map/groupBy.ts";
 import { ThumbnailImage } from "./thumbnail-image/ThumbnailImage.tsx";
@@ -30,17 +31,7 @@ interface Props {
   part: Segment;
 }
 
-const formatPerformers = (song: SongSegment) => {
-  const members = getTakanekoMembers(song) ?? [];
-  if (getTakanekoParticipation(song) === "solo") {
-    return {
-      titlePerformerText: "",
-      memberEmojis: members.map(memberNameToEmoji).join(""),
-    };
-  }
-
-  const joinAsTakaneko = song.performers?.some(isTakanekoGroupPerformer);
-
+const formatCoPerformers = (song: SongSegment, members: MemberId[]): string => {
   const coPerformers = song.performers?.filter((performer) => performer.kind !== "takaneko") ?? [];
   const groups = groupBy(coPerformers, (performer) =>
     performer.kind === "artist" ? performer.name : performer.group,
@@ -55,27 +46,13 @@ const formatPerformers = (song: SongSegment) => {
     }
   });
 
-  if (song.isFeatured && joinAsTakaneko) {
-    return {
-      titlePerformerText: `高嶺のなでしこ、ゲスト: ${coPerformerTexts.join("、")}`,
-      memberEmojis: "",
-    };
-  } else if (song.isFeatured) {
-    return {
-      titlePerformerText: [...members, `ゲスト: ${coPerformerTexts.join("、")}`].join("、"),
-      memberEmojis: "",
-    };
-  } else if (joinAsTakaneko) {
-    return {
-      titlePerformerText: ["高嶺のなでしこ", ...coPerformerTexts].join("、"),
-      memberEmojis: "",
-    };
-  } else {
-    return {
-      titlePerformerText: [...coPerformerTexts, ...members].join("、"),
-      memberEmojis: "",
-    };
+  if (song.isFeatured) {
+    return [...members, `ゲスト: ${coPerformerTexts.join("、")}`].join("、");
   }
+  if (song.performers?.some(isTakanekoGroupPerformer)) {
+    return [...coPerformerTexts, "高嶺のなでしこ"].join("、");
+  }
+  return [...coPerformerTexts, `高嶺のなでしこ (${members.join("、")})`].join("、");
 };
 
 export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
@@ -115,8 +92,11 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   const n = `${part.index + 1}`;
   const name = part.songTitle;
   const { performanceType, originalArtist } = part;
-  const { titlePerformerText, memberEmojis } = formatPerformers(part);
-  const showCostume = getTakanekoParticipation(part) !== "absent";
+  const participation = getTakanekoParticipation(part);
+  const members = getTakanekoMembers(part) ?? [];
+  const unitMembers = participation === "solo" ? members : [];
+  const performerText = participation === "solo" ? "" : formatCoPerformers(part, members);
+  const showCostume = participation !== "absent";
   const costume = part.costumeNames?.join("、") || "衣装不明";
   const track = ALL_SONGS.find((song) => song.name === name);
   const slug = track?.slug;
@@ -129,10 +109,12 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   } as const;
 
   const component = (
-    <div className={clsx("group flex items-stretch gap-4")}>
-      <p className="flex w-7 flex-none items-center text-right text-lg font-semibold text-zinc-500">
-        <span className="flex-1">{n}</span>
-      </p>
+    <div className={clsx("group flex items-stretch gap-3 hover:bg-zinc-100")}>
+      <div className="flex-none py-2">
+        <div className="flex h-15 w-6 items-center justify-end text-right text-lg font-semibold text-zinc-500">
+          <p className="shrink-0">{n}</p>
+        </div>
+      </div>
       <div className="flex-none py-2">
         <div className="relative flex items-center justify-center overflow-hidden rounded-lg shadow">
           {img ? (
@@ -153,28 +135,39 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
             </div>
           )}
           {performanceType && (
-            <div className="absolute inset-x-0 bottom-0 bg-zinc-500 px-1 text-center text-xs text-white">
+            <div className="absolute inset-x-0 bottom-0 bg-black/30 px-1 text-center text-xs leading-tight text-white backdrop-blur-[1px]">
               {PerformanceTypeLabels[performanceType]}
             </div>
           )}
         </div>
       </div>
-      <div className="w-full min-w-0 flex-1 space-y-1 self-center">
-        <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>
-          {titlePerformerText ? `${name} (${titlePerformerText})` : name}
-        </p>
-        {showCostume && <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>}
-        <div className="flex flex-wrap items-center gap-1">
-          {part.isFirstPerformance && <FirstPerformanceBadge />}
-          {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
-          {originalArtist && <CoverBadge originalArtist={originalArtist} />}
-          {memberEmojis != "" && <div className="text-xs text-nowrap">{memberEmojis}</div>}
-        </div>
+      <div className="w-full min-w-0 flex-1 space-y-1 self-center py-2">
+        <p className={clsx("line-clamp-1 leading-tight", slug && "text-nadeshiko-900")}>{name}</p>
+        {performerText && <p className="text-xs leading-tight text-zinc-700">{performerText}</p>}
+        {unitMembers.length > 0 && (
+          <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs leading-none text-zinc-700">
+            {unitMembers.map((member, index) => (
+              <span key={index} className="max-w-full">
+                <span aria-hidden="true">{memberNameToEmoji(member)}</span> {member}
+              </span>
+            ))}
+          </div>
+        )}
+        {showCostume && (
+          <p className="line-clamp-1 text-xs leading-tight text-zinc-400">{costume}</p>
+        )}
+        {part.isFirstPerformance || part.isCameraCaptureAllowed || originalArtist ? (
+          <div className="flex flex-wrap items-center gap-1">
+            {part.isFirstPerformance && <FirstPerformanceBadge />}
+            {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
+            {originalArtist && <CoverBadge originalArtist={originalArtist} />}
+          </div>
+        ) : null}
       </div>
       {slug && (
-        <div className="flex flex-none items-center justify-center px-1">
-          <div className="flex items-center rounded-full p-1.5 text-gray-500 group-hover:bg-gray-100">
-            <BsChevronRight className="h-4 w-4" />
+        <div className="flex flex-none items-center justify-center">
+          <div className="flex items-center rounded-full px-1 text-zinc-500">
+            <BsChevronRight className="size-4" />
           </div>
         </div>
       )}
@@ -230,17 +223,17 @@ const SimpleListItem: React.FC<SimpleListItemProps> = ({
 
   return (
     <li>
-      <div className={clsx("group flex items-center justify-stretch gap-4 pl-11")}>
+      <div className={clsx("group flex items-center justify-stretch gap-3 ps-10")}>
         <div className="flex-none">
           <div className="flex items-center justify-center overflow-hidden">
             <div className={clsx("flex h-13 w-15 items-center justify-center px-3")}>
-              {Icon && <Icon className="h-5 w-5 flex-none text-nadeshiko-500" />}
+              {Icon && <Icon className="h-5 w-5 flex-none text-zinc-400" />}
             </div>
           </div>
         </div>
         <div className="w-full min-w-0 flex-1 py-2">
-          <p className={clsx("line-clamp-1 text-nadeshiko-700")}>{text}</p>
-          <p className="line-clamp-1 text-xs text-gray-400">{subtext}</p>
+          <p className={clsx("line-clamp-1 text-zinc-700")}>{text}</p>
+          <p className="line-clamp-1 text-xs text-zinc-400">{subtext}</p>
         </div>
       </div>
     </li>
