@@ -230,7 +230,7 @@ const SimpleListItem: React.FC<SimpleListItemProps> = ({
 
   return (
     <li>
-      <div className={clsx("group flex items-center justify-stretch gap-4 pl-12")}>
+      <div className={clsx("group flex items-center justify-stretch gap-4 pl-11")}>
         <div className="flex-none">
           <div className="flex items-center justify-center overflow-hidden">
             <div className={clsx("flex h-13 w-15 items-center justify-center px-3")}>
