@@ -116,6 +116,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   const name = part.songTitle;
   const { performanceType, originalArtist } = part;
   const { titlePerformerText, memberEmojis } = formatPerformers(part);
+  const showCostume = getTakanekoParticipation(part) !== "absent";
   const costume = part.costumeNames?.join("、") || "衣装不明";
   const track = ALL_SONGS.find((song) => song.name === name);
   const slug = track?.slug;
@@ -162,7 +163,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
         <p className={clsx("line-clamp-1 leading-none", slug && "text-nadeshiko-900")}>
           {titlePerformerText ? `${name} (${titlePerformerText})` : name}
         </p>
-        <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>
+        {showCostume && <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>}
         <div className="flex flex-wrap items-center gap-1">
           {part.isFirstPerformance && <FirstPerformanceBadge />}
           {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}

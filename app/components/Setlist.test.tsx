@@ -171,6 +171,33 @@ describe("Setlist", () => {
     expect(screen.getByText("Song A (ゲスト: 高嶺のなでしこ、TEAM SHACHI)")).toBeTruthy();
   });
 
+  it("高嶺のなでしこが参加した曲にだけ衣装を表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "Song A (TEAM SHACHI)",
+            "Song B",
+            "衣装: アンチファン衣装",
+            "セクション: ゲストパート (TEAM SHACHI)",
+            "Song C",
+            "[コラボ] Song D (TEAM SHACHI、葉月紗蘭)",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const [guest, group, , guestSection, collaboration] = screen.getAllByRole("listitem");
+    expect(within(guest).getByText("Song A (TEAM SHACHI)")).toBeTruthy();
+    expect(within(guest).queryByText("衣装不明")).toBeNull();
+    expect(within(group).getByText("衣装不明")).toBeTruthy();
+    expect(within(guestSection).getByText("Song C (TEAM SHACHI)")).toBeTruthy();
+    expect(within(guestSection).queryByText("アンチファン衣装")).toBeNull();
+    expect(within(guestSection).queryByText("衣装不明")).toBeNull();
+    expect(within(collaboration).getByText("アンチファン衣装")).toBeTruthy();
+  });
+
   it("セクションを曲番のない見出しとして表示し、後続の曲番をリセットして曲数を維持する", () => {
     render(
       <MemoryRouter>
