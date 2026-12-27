@@ -2,9 +2,9 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
+import { AllStageCostumes, 見上げるたびに恋をする衣装 } from "~/features/costumes/costumesStage.ts";
 import { parseSetlist } from "~/features/events/setlist.ts";
-import { SetlistEvents } from "~/features/setlists/searchData.ts";
+import type { SetlistEvents } from "~/features/setlists/searchData.ts";
 import { PerformedSongs } from "~/features/songs/songsFiltered.ts";
 import Component, { shouldRevalidate } from "./route.tsx";
 
@@ -133,7 +133,11 @@ describe("セットリストの URL 同期", () => {
     // happy-domではCSSのトランジションが動かないため、完了を手動で通知する。
     const closingAnimation = new Animation();
     const getAnimations = vi.spyOn(dialog, "getAnimations").mockReturnValue([closingAnimation]);
-    fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
+    act(() => {
+      fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
+      songList.scrollTop = 210;
+      fireEvent.scroll(songList);
+    });
     await waitFor(() => expect(getAnimations).toHaveBeenCalled());
     songList.scrollTop = 240;
     fireEvent.scroll(songList);
@@ -206,6 +210,30 @@ describe("セットリストの URL 同期", () => {
     expect(await screen.findByText("指定されたセットリストは見つかりません。")).toBeTruthy();
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByRole("link", { name: /テストライブ/u })).toBeTruthy();
+  });
+
+  it("不正な絞り込み条件を引き継がず、使った条件でカードのリンク先を開く", async () => {
+    const params = new URLSearchParams(
+      "q=テスト&q=該当なし&y=invalid&y=2025&y=2025&t=solo&t=all&s=missing&costume=missing&first=1&capture=1&cover=false&ref=a&ref=b",
+    );
+    params.append("event", "");
+    params.append("event", events[0].slug);
+    renderPage([`/setlists?${params}#section`]);
+
+    expect((await searchInput()).value).toBe("テスト");
+    expect(screen.getByText("指定されたセットリストは見つかりません。")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const card = screen.getByRole("link", { name: /テストライブ/u });
+    const destination = new URL(card.getAttribute("href") ?? "", "https://example.com");
+    expect([...destination.searchParams]).toEqual([
+      ["q", "テスト"],
+      ["y", "2025"],
+      ["t", "solo"],
+      ["ref", "a"],
+      ["ref", "b"],
+      ["event", events[0].slug],
+    ]);
+    expect(destination.hash).toBe("#section");
   });
 
   it("ダイアログ内のイベントリンクから戻ると、同じダイアログが開く", async () => {
@@ -315,6 +343,24 @@ describe("セットリストの URL 同期", () => {
     });
     expect(screen.getByLabelText("楽曲")).toHaveProperty("value", PerformedSongs[0].slug);
     expect(screen.getByLabelText("衣装")).toHaveProperty("value", AllStageCostumes[0].slug);
+  });
+
+  it("URL の衣装スラッグを対応する衣装名に変換して検索する", async () => {
+    const costume = 見上げるたびに恋をする衣装;
+    const items = [
+      { ...events[0], title: "通常公演" },
+      {
+        ...events[0],
+        slug: "2025-01-01_衣装公演",
+        title: "衣装公演",
+        acts: [{ ...events[0].acts[0], costumeNames: [costume.name] }],
+      },
+    ];
+    const params = new URLSearchParams({ costume: costume.slug });
+    renderPage([`/setlists?${params}`], items);
+
+    expect(await screen.findByRole("link", { name: /衣装公演/u })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /通常公演/u })).toBeNull();
   });
 
   it("入力で結果と URL を更新し、履歴を追加せず loader も再実行しない", async () => {

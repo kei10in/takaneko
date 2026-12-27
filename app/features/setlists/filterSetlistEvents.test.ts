@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { buildSetlistEvents } from "~/features/event-indexes/buildSetlistEvents.ts";
 import { LiveType, LiveTypeEnum } from "~/features/events/EventType.ts";
-import type { LiveCategory } from "~/features/events/LiveCategory.ts";
+import { LiveCategoryEnum, type LiveCategory } from "~/features/events/LiveCategory.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "../../../scripts/lib/events.ts";
 import { filterSetlistEvents } from "./filterSetlistEvents.ts";
-import { SetlistLiveFilters, SetlistSearchFilters } from "./searchFilters.ts";
-import { readSetlistSearchParams } from "./searchParams.ts";
 import { makeAct, sourceEvent } from "./testFixtures.ts";
 
 const today = new NaiveDate(2026, 1, 10);
@@ -36,20 +34,17 @@ describe("filterSetlistEvents", () => {
       ],
       today,
     );
-    const matchingFilters = SetlistLiveFilters.filter(({ name }) => {
-      const selected = readSetlistSearchParams(new URLSearchParams({ t: name }));
-      return filterSetlistEvents(items, selected).length === 1;
-    });
-    expect(matchingFilters.map((filter) => filter.name)).toEqual([
-      "all",
-      expectedFilters[liveType],
-    ]);
+    const matchingCategories = LiveCategoryEnum.options.filter(
+      (category) => filterSetlistEvents(items, { liveCategories: [category] }).length === 1,
+    );
+    expect(filterSetlistEvents(items, {})).toHaveLength(1);
+    expect(matchingCategories).toEqual([expectedFilters[liveType]]);
   });
 
   it("finds the performances wearing the A World in Our Colors costume", async () => {
     const sourceEvents = await Events.importAllEventModules();
     const events = buildSetlistEvents(sourceEvents, new NaiveDate(2026, 10, 21));
-    const result = filterSetlistEvents(events, filters({ costume: "A World in Our Colors 衣装" }));
+    const result = filterSetlistEvents(events, { costumeName: "A World in Our Colors 衣装" });
 
     expect(result).toHaveLength(9);
     expect(result.reduce((count, event) => count + event.matchedActIndexes.length, 0)).toBe(13);
@@ -100,72 +95,72 @@ describe("filterSetlistEvents", () => {
   );
 
   it("matches multiple normalized search tokens with AND semantics", () => {
-    const result = filterSetlistEvents(events, filters({ q: "tif　song a" }));
+    const result = filterSetlistEvents(events, { query: "tif　song a" });
 
     expect(result.map(({ event }) => event.slug)).toEqual(["2026-01-01_festival"]);
     expect(result[0]?.matchedActIndexes).toEqual([0]);
   });
 
   it("searches event names, act names, locations, regions, songs, and costumes", () => {
-    expect(filterSetlistEvents(events, filters({ q: "christmas" }))).toHaveLength(1);
-    expect(filterSetlistEvents(events, filters({ q: "クリパ" }))).toHaveLength(1);
-    expect(filterSetlistEvents(events, filters({ q: "hot stage" }))).toHaveLength(1);
-    expect(filterSetlistEvents(events, filters({ q: "なんば" }))).toHaveLength(1);
-    expect(filterSetlistEvents(events, filters({ q: "東京" }))).toHaveLength(1);
-    expect(filterSetlistEvents(events, filters({ q: "ファンサ" }))).toHaveLength(1);
-    expect(filterSetlistEvents(events, filters({ q: "アンチファン衣装" }))).toHaveLength(1);
+    expect(filterSetlistEvents(events, { query: "christmas" })).toHaveLength(1);
+    expect(filterSetlistEvents(events, { query: "クリパ" })).toHaveLength(1);
+    expect(filterSetlistEvents(events, { query: "hot stage" })).toHaveLength(1);
+    expect(filterSetlistEvents(events, { query: "なんば" })).toHaveLength(1);
+    expect(filterSetlistEvents(events, { query: "東京" })).toHaveLength(1);
+    expect(filterSetlistEvents(events, { query: "ファンサ" })).toHaveLength(1);
+    expect(filterSetlistEvents(events, { query: "アンチファン衣装" })).toHaveLength(1);
   });
 
   it("filters by year, live type, song, and costume", () => {
-    expect(filterSetlistEvents(events, filters({ year: ["2025"] })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { years: [2025] }).map(toSlug)).toEqual([
       "2025-12-24_solo",
       "2025-12-01_missing",
     ]);
-    expect(filterSetlistEvents(events, filters({ year: ["2025", "2026"] })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { years: [2025, 2026] }).map(toSlug)).toEqual([
       "2026-01-01_festival",
       "2025-12-24_solo",
       "2025-12-01_missing",
     ]);
-    expect(filterSetlistEvents(events, filters({ type: ["solo"] })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { liveCategories: ["solo"] }).map(toSlug)).toEqual([
       "2025-12-24_solo",
     ]);
-    expect(filterSetlistEvents(events, filters({ type: ["joint"] })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { liveCategories: ["joint"] }).map(toSlug)).toEqual([
       "2026-01-01_festival",
       "2025-12-01_missing",
     ]);
-    expect(filterSetlistEvents(events, filters({ type: ["solo", "joint"] })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { liveCategories: ["solo", "joint"] }).map(toSlug)).toEqual([
       "2026-01-01_festival",
       "2025-12-24_solo",
       "2025-12-01_missing",
     ]);
-    expect(filterSetlistEvents(events, filters({ song: "ファンサ" })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { songTitle: "ファンサ" }).map(toSlug)).toEqual([
+      "2026-01-01_festival",
+    ]);
+    expect(filterSetlistEvents(events, { costumeName: "アンチファン衣装" }).map(toSlug)).toEqual([
       "2026-01-01_festival",
     ]);
     expect(
-      filterSetlistEvents(events, filters({ costume: "アンチファン衣装" })).map(toSlug),
-    ).toEqual(["2026-01-01_festival"]);
-    expect(
-      filterSetlistEvents(events, filters({ costume: "見上げるたびに恋をする衣装" })).map(toSlug),
+      filterSetlistEvents(events, { costumeName: "見上げるたびに、恋をする。衣装" }).map(toSlug),
     ).toEqual(["2026-01-01_festival", "2025-12-24_solo"]);
-    expect(filterSetlistEvents(events, filters({ isFirstPerformance: true })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { firstPerformance: true }).map(toSlug)).toEqual([
       "2025-12-24_solo",
     ]);
-    expect(filterSetlistEvents(events, filters({ isCover: true })).map(toSlug)).toEqual([
+    expect(filterSetlistEvents(events, { cover: true }).map(toSlug)).toEqual([
       "2026-01-01_festival",
     ]);
   });
 
   it("matches costume and song filters against the same song segment", () => {
     expect(
-      filterSetlistEvents(events, filters({ song: "ファンサ", costume: "アンチファン衣装" })).map(
+      filterSetlistEvents(events, { songTitle: "ファンサ", costumeName: "アンチファン衣装" }).map(
         toSlug,
       ),
     ).toEqual(["2026-01-01_festival"]);
     expect(
-      filterSetlistEvents(
-        events,
-        filters({ song: "ファンサ", costume: "見上げるたびに恋をする衣装" }),
-      ).map(toSlug),
+      filterSetlistEvents(events, {
+        songTitle: "ファンサ",
+        costumeName: "見上げるたびに、恋をする。衣装",
+      }).map(toSlug),
     ).toEqual([]);
   });
 
@@ -185,25 +180,12 @@ describe("filterSetlistEvents", () => {
       today,
     );
 
-    const result = filterSetlistEvents(guestEvents, filters({ isCover: true }));
+    const result = filterSetlistEvents(guestEvents, { cover: true });
 
     expect(result.map(toSlug)).toEqual(["2026-01-01_guest"]);
     expect(result[0]?.matchedActIndexes).toEqual([1]);
   });
 });
-
-const filters = (input: Partial<SetlistSearchFilters>): SetlistSearchFilters => {
-  return {
-    q: input.q ?? "",
-    year: input.year ?? [],
-    type: input.type ?? [],
-    song: input.song ?? "",
-    costume: input.costume ?? "",
-    isFirstPerformance: input.isFirstPerformance ?? false,
-    isCameraCaptureAllowed: input.isCameraCaptureAllowed ?? false,
-    isCover: input.isCover ?? false,
-  };
-};
 
 const toSlug = ({ event }: { event: { slug: string } }): string => {
   return event.slug;

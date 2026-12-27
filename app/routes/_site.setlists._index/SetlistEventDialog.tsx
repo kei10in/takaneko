@@ -4,14 +4,17 @@ import { clsx } from "clsx";
 import { memo, useRef, useState } from "react";
 import { dialogBackdropStyle } from "~/components/styles.ts";
 import { XMarkButton } from "~/components/XMarkButton.tsx";
-import { SetlistSearchResult } from "~/features/setlists/types.ts";
+import type { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { SetlistEventDetail } from "./SetlistEventDetail.tsx";
 import { useSetlistCarousel } from "./useSetlistCarousel.ts";
 
+export interface SetlistEventDialogSelection {
+  slides: readonly { event: SetlistEvent; highlightedActIndexes: readonly number[] }[];
+  index: number;
+}
+
 interface SetlistEventDialogContentProps {
-  results: SetlistSearchResult[];
-  showMatchedAct: boolean;
-  selectedSlideIndex: number | undefined;
+  selection: SetlistEventDialogSelection | undefined;
   scrollRestoreKey: string;
   scrollTopsBySlug: Record<string, number>;
   onScrollPositionChange: (slug: string, scrollTop: number) => void;
@@ -24,7 +27,7 @@ interface SetlistEventDialogProps extends SetlistEventDialogContentProps {
 
 export const SetlistEventDialog = ({ onClose, ...props }: SetlistEventDialogProps) => (
   <Drawer.Root
-    open={props.selectedSlideIndex != undefined}
+    open={props.selection != undefined}
     swipeDirection="down"
     onOpenChange={(nextOpen) => {
       if (!nextOpen) {
@@ -49,21 +52,20 @@ export const SetlistEventDialog = ({ onClose, ...props }: SetlistEventDialogProp
 
 // Drawerが閉じ終わると内容もアンマウントされ、次回は選んだカードから初期化する。
 const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
-  results,
-  showMatchedAct,
-  selectedSlideIndex,
+  selection,
   scrollRestoreKey,
   scrollTopsBySlug,
   onScrollPositionChange,
   onSelectedEventChange,
 }: SetlistEventDialogContentProps) {
   const popupRef = useRef<HTMLDivElement>(null);
-  const [lastOpenResults, setLastOpenResults] = useState(results);
-  // URL が一覧に戻った後も、閉じるアニメーションには開いていた詳細を使う。
-  if (selectedSlideIndex != undefined && lastOpenResults !== results) {
-    setLastOpenResults(results);
+  const [lastOpenSlides, setLastOpenSlides] = useState(selection?.slides ?? []);
+  // 選択を解除した後も、閉じるアニメーションには開いていた詳細を使う。
+  if (selection != undefined && lastOpenSlides !== selection.slides) {
+    setLastOpenSlides(selection.slides);
   }
-  const slides = selectedSlideIndex == undefined ? lastOpenResults : results;
+  const slides = selection?.slides ?? lastOpenSlides;
+  const selectedSlideIndex = selection?.index;
   const { carouselRef, renderedSlideRange } = useSetlistCarousel(
     selectedSlideIndex,
     slides.length,
@@ -111,8 +113,8 @@ const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
         >
           <div className="flex h-full touch-pan-y touch-pinch-zoom">
             {/* Emblaが測定する枠は維持し、範囲外の画像付き詳細だけを破棄する。 */}
-            {slides.map((result, index) => (
-              <div key={result.event.slug} className="h-full min-w-0 flex-none basis-full">
+            {slides.map(({ event, highlightedActIndexes }, index) => (
+              <div key={event.slug} className="h-full min-w-0 flex-none basis-full">
                 {index >= renderedSlideRange.first && index <= renderedSlideRange.last && (
                   <div
                     className="flex h-full flex-col overflow-hidden bg-white"
@@ -121,9 +123,9 @@ const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
                   >
                     <SetlistEventDetail
                       key={scrollRestoreKey}
-                      result={result}
-                      showMatchedAct={showMatchedAct}
-                      scrollTop={scrollTopsBySlug[result.event.slug]}
+                      event={event}
+                      highlightedActIndexes={highlightedActIndexes}
+                      scrollTop={scrollTopsBySlug[event.slug]}
                       onScrollPositionChange={onScrollPositionChange}
                     />
                   </div>

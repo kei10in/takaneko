@@ -22,7 +22,7 @@ export const useSetlistCarousel = (
   onSelectedEventChange: (index: number) => void,
 ) => {
   const preloadSlideRadius = 3;
-  // startSnap を URL の更新ごとに変えると、スワイプ中の Embla が再初期化される。
+  // startSnap を選択の更新ごとに変えると、スワイプ中の Embla が再初期化される。
   const [initialSlideIndex] = useState(() => selectedSlideIndex ?? 0);
   const [renderedSlideRange, setRenderedSlideRange] = useState(() =>
     getPreloadRange([initialSlideIndex], slideCount, 0),
@@ -34,17 +34,17 @@ export const useSetlistCarousel = (
     loop: false,
   });
   const notifySelectedEventChange = useEffectEvent(onSelectedEventChange);
-  const movingToUrlSelection = useRef(false);
+  const syncingSelection = useRef(false);
   const syncCarouselPosition = useCallback(() => {
     if (
       carouselApi != undefined &&
       selectedSlideIndex != undefined &&
       carouselApi.selectedSnap() !== selectedSlideIndex
     ) {
-      // goTo の選択通知は URL を起点とするため、履歴に書き戻さない。
-      movingToUrlSelection.current = true;
+      // 外部から選択を変更した場合は、操作による選択変更として通知しない。
+      syncingSelection.current = true;
       carouselApi.goTo(selectedSlideIndex, true);
-      movingToUrlSelection.current = false;
+      syncingSelection.current = false;
     }
   }, [carouselApi, selectedSlideIndex]);
   const syncAfterReInit = useEffectEvent(syncCarouselPosition);
@@ -68,7 +68,7 @@ export const useSetlistCarousel = (
           ? previous
           : getPreloadRange([index], slideCount, isPreloadReady ? preloadSlideRadius : 0),
       );
-      if (!movingToUrlSelection.current) {
+      if (!syncingSelection.current) {
         notifySelectedEventChange(index);
       }
     };

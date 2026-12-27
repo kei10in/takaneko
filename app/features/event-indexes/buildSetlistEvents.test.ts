@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { EventStatus } from "~/features/events/eventMeta.ts";
 import { filterSetlistEvents } from "~/features/setlists/filterSetlistEvents.ts";
 import { SetlistEvents } from "~/features/setlists/searchData.ts";
-import { defaultSetlistSearchFilters } from "~/features/setlists/searchFilters.ts";
 import { makeAct, sourceEvent } from "~/features/setlists/testFixtures.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { buildSetlistEvents } from "./buildSetlistEvents.ts";
@@ -68,8 +67,7 @@ describe("buildSetlistEvents", () => {
     expect(mixed.acts[1].searchText).toContain("hanon");
     expect(mixed.acts[1].searchText).not.toContain("高嶺のなでしこ");
 
-    const search = (q: string) =>
-      filterSetlistEvents(events, { ...defaultSetlistSearchFilters(), q });
+    const search = (query: string) => filterSetlistEvents(events, { query });
     ["鈴木花", "東山恵里沙", "東山恵里沙 ユニット曲"].forEach((q) => {
       expect(search(q)).toMatchObject([{ event: { slug: "mixed" }, matchedActIndexes: [0] }]);
     });
@@ -247,11 +245,10 @@ describe("buildSetlistEvents", () => {
         acts: [{ songTitles: ["Live Song"] }, { songTitles: ["Collaboration Song"] }],
       },
     ]);
-    const filters = defaultSetlistSearchFilters();
-    expect(filterSetlistEvents(events, { ...filters, q: "Live Song" })).toMatchObject([
+    expect(filterSetlistEvents(events, { query: "Live Song" })).toMatchObject([
       { event: { slug: "2026-01-01_mixed" }, matchedActIndexes: [0] },
     ]);
-    expect(filterSetlistEvents(events, { ...filters, q: "Collaboration Song" })).toMatchObject([
+    expect(filterSetlistEvents(events, { query: "Collaboration Song" })).toMatchObject([
       { event: { slug: "2026-01-03_both_types" }, matchedActIndexes: [0] },
       { event: { slug: "2026-01-02_collaboration_only" }, matchedActIndexes: [0] },
       { event: { slug: "2026-01-01_mixed" }, matchedActIndexes: [1] },

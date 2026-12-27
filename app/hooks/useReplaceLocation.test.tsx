@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { createMemoryRouter, RouterProvider, useLocation } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useLocationState } from "./useLocationState.ts";
+import { useReplaceLocation } from "./useReplaceLocation.ts";
 
 const readCount = (value: unknown): number => {
   if (typeof value == "number") {
@@ -14,16 +14,19 @@ const readCount = (value: unknown): number => {
 };
 
 const Page = () => {
-  const [state, setState] = useLocationState();
+  const location = useLocation();
+  const replaceLocation = useReplaceLocation(location);
+  const increment = () =>
+    replaceLocation((previous) => ({ ...previous, state: readCount(previous.state) + 1 }));
   return (
     <>
-      <output>{readCount(state)}</output>
-      <button onClick={() => setState((previous) => readCount(previous) + 1)}>増やす</button>
-      <button onClick={() => setState((previous) => previous)}>変更なし</button>
+      <output>{readCount(location.state)}</output>
+      <button onClick={increment}>増やす</button>
+      <button onClick={() => replaceLocation((previous) => previous)}>変更なし</button>
       <button
         onClick={() => {
-          setState((previous) => readCount(previous) + 1);
-          setState((previous) => readCount(previous) + 1);
+          increment();
+          increment();
         }}
       >
         連続更新
@@ -34,7 +37,7 @@ const Page = () => {
 
 afterEach(cleanup);
 
-describe("useLocationState", () => {
+describe("useReplaceLocation", () => {
   it("同じ描画の間に行う関数形式の更新を順番に適用する", async () => {
     const loader = vi.fn(() => null);
     const router = createMemoryRouter(

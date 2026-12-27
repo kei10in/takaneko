@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 interface ReplaceableLocation {
   pathname: string;
@@ -8,18 +8,16 @@ interface ReplaceableLocation {
   state: unknown;
 }
 
-export const useLocationState = () => {
-  const location = useLocation();
+export const useReplaceLocation = <T extends ReplaceableLocation>(location: T) => {
   const navigate = useNavigate();
-  const state: unknown = location.state;
-  const latestLocation = useRef<ReplaceableLocation>(location);
+  const latestLocation = useRef(location);
 
   useLayoutEffect(() => {
     latestLocation.current = location;
   }, [location]);
 
-  const replaceLocation = useCallback(
-    (update: (previous: ReplaceableLocation) => ReplaceableLocation) => {
+  return useCallback(
+    (update: (previous: T) => T) => {
       const previous = latestLocation.current;
       const next = update(previous);
       if (next === previous) {
@@ -38,15 +36,4 @@ export const useLocationState = () => {
     },
     [navigate],
   );
-  const setState = useCallback(
-    (update: (previous: unknown) => unknown) => {
-      replaceLocation((previous) => {
-        const nextState = update(previous.state);
-        return Object.is(nextState, previous.state) ? previous : { ...previous, state: nextState };
-      });
-    },
-    [replaceLocation],
-  );
-
-  return [state, setState, replaceLocation] as const;
 };

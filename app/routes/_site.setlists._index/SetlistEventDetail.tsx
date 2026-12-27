@@ -9,24 +9,23 @@ import { LiveCategoryBadge } from "~/components/SmallBadges.tsx";
 import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
 import { getLiveCategory } from "~/features/events/LiveCategory.ts";
 import { hasCameraCaptureAllowedSong } from "~/features/events/setlist.ts";
-import { SetlistSearchResult } from "~/features/setlists/types.ts";
+import type { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 
 interface SetlistEventDetailProps {
-  result: SetlistSearchResult;
-  showMatchedAct: boolean;
+  event: SetlistEvent;
+  highlightedActIndexes: readonly number[];
   scrollTop: number | undefined;
   onScrollPositionChange: (slug: string, scrollTop: number) => void;
 }
 
 export const SetlistEventDetail = memo(function SetlistEventDetail({
-  result,
-  showMatchedAct,
+  event,
+  highlightedActIndexes,
   scrollTop,
   onScrollPositionChange,
 }: SetlistEventDetailProps) {
-  const { event, matchedActIndexes } = result;
   const liveCategory = getLiveCategory(event.liveType);
   const scrollContainerRef = useRef<HTMLElement>(null);
   // 保存位置の変更で再描画されても、マウント中のスクロールを巻き戻さない。
@@ -47,7 +46,7 @@ export const SetlistEventDetail = memo(function SetlistEventDetail({
     scrollContainer.addEventListener("scroll", handleScroll, { passive: true });
     return () => scrollContainer.removeEventListener("scroll", handleScroll);
   }, [event.slug, onScrollPositionChange]);
-  const matchedActIndexSet = new Set(matchedActIndexes);
+  const highlightedActs = new Set(highlightedActIndexes);
   const hasFirstPerformance = event.acts.some((act) =>
     act.setlist.some((segment) => segment.kind == "song" && segment.isFirstPerformance),
   );
@@ -114,7 +113,7 @@ export const SetlistEventDetail = memo(function SetlistEventDetail({
                   <h3 className="line-clamp-1 min-w-0 flex-1 text-base font-semibold text-gray-700">
                     {act.title ?? `ステージ ${index + 1}`}
                   </h3>
-                  {showMatchedAct && matchedActIndexSet.has(index) && (
+                  {highlightedActs.has(index) && (
                     <span className="flex-none rounded-full bg-nadeshiko-100 px-2 py-0.5 text-xs text-nadeshiko-800">
                       該当
                     </span>

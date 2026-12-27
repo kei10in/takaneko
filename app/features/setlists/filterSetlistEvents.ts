@@ -1,29 +1,50 @@
-import { liveCategories, type LiveCategory } from "~/features/events/LiveCategory.ts";
+import {
+  liveCategories as liveCategoryDefinitions,
+  type LiveCategory,
+} from "~/features/events/LiveCategory.ts";
 import { hasCameraCaptureAllowedSong } from "~/features/events/setlist.ts";
-import { AllStageCostumes } from "../costumes/costumesStage.ts";
-import { ALL_SONGS } from "../songs/songs.ts";
 import type { SetlistAct, SetlistEvent } from "./searchData.ts";
-import type { SetlistSearchFilters } from "./searchFilters.ts";
 import { containsAllTokens, searchTokens } from "./searchText.ts";
-import type { SetlistSearchResult } from "./types.ts";
+
+export interface SetlistSearchCriteria {
+  query?: string;
+  years?: readonly number[];
+  liveCategories?: readonly LiveCategory[];
+  songTitle?: string;
+  costumeName?: string;
+  firstPerformance?: boolean;
+  cameraCaptureAllowed?: boolean;
+  cover?: boolean;
+}
+
+interface SetlistSearchResult {
+  event: SetlistEvent;
+  matchedActIndexes: number[];
+}
 
 export const filterSetlistEvents = (
   events: SetlistEvent[],
-  filters: SetlistSearchFilters,
+  {
+    query = "",
+    years = [],
+    liveCategories = [],
+    songTitle,
+    costumeName,
+    firstPerformance,
+    cameraCaptureAllowed,
+    cover,
+  }: SetlistSearchCriteria,
 ): SetlistSearchResult[] => {
-  const tokens = searchTokens(filters.q);
+  const tokens = searchTokens(query);
 
   return events.flatMap((event): SetlistSearchResult[] => {
-    if (
-      filters.year.length > 0 &&
-      !filters.year.some((year) => event.date.startsWith(`${year}-`))
-    ) {
+    if (years.length > 0 && !years.some((year) => event.date.startsWith(`${year}-`))) {
       return [];
     }
 
     if (
-      filters.type.length > 0 &&
-      !filters.type.some((filter) => matchesLiveTypeFilter(filter, event))
+      liveCategories.length > 0 &&
+      !liveCategories.some((category) => matchesLiveTypeFilter(category, event))
     ) {
       return [];
     }
@@ -32,10 +53,10 @@ export const filterSetlistEvents = (
       tokens.length == 0 || containsAllTokens(event.eventSearchText, tokens);
     const matchedActIndexes = event.acts.flatMap((act, index) => {
       if (
-        !matchesSongAndCostumeFilters(filters.song, filters.costume, act) ||
-        !matchesFirstPerformanceFilter(filters.isFirstPerformance, act) ||
-        (filters.isCameraCaptureAllowed && !hasCameraCaptureAllowedSong(act.setlist)) ||
-        !matchesCoverFilter(filters.isCover, act)
+        !matchesSongAndCostumeFilters(songTitle, costumeName, act) ||
+        (firstPerformance && !act.hasFirstPerformance) ||
+        (cameraCaptureAllowed && !hasCameraCaptureAllowedSong(act.setlist)) ||
+        (cover && !hasCoverSong(act))
       ) {
         return [];
       }
@@ -58,50 +79,28 @@ export const filterSetlistEvents = (
 };
 
 const matchesLiveTypeFilter = (category: LiveCategory, event: SetlistEvent): boolean =>
-  liveCategories[category].liveTypes.includes(event.liveType);
+  liveCategoryDefinitions[category].liveTypes.includes(event.liveType);
 
 const matchesSongAndCostumeFilters = (
-  songSlug: string,
-  costumeSlug: string,
+  songTitle: string | undefined,
+  costumeName: string | undefined,
   act: SetlistAct,
 ): boolean => {
-  const songName = ALL_SONGS.find((x) => x.slug === songSlug)?.name;
-  const costumeName = AllStageCostumes.find((costume) => costume.slug === costumeSlug)?.name;
-
-  if (songName == undefined && costumeName == undefined) {
-    return true;
-  }
-
-  if (songName == undefined) {
-    return act.costumeNames.includes(costumeName ?? "");
+  if (songTitle == undefined) {
+    return costumeName == undefined || act.costumeNames.includes(costumeName);
   }
 
   if (costumeName == undefined) {
-    return act.songTitles.includes(songName);
+    return act.songTitles.includes(songTitle);
   }
 
   return act.setlist.some(
     (segment) =>
       segment.kind == "song" &&
-      segment.songTitle == songName &&
+      segment.songTitle == songTitle &&
       segment.costumeNames?.includes(costumeName),
   );
 };
 
-const matchesFirstPerformanceFilter = (isFirstPerformance: boolean, act: SetlistAct): boolean => {
-  if (!isFirstPerformance) {
-    return true;
-  }
-
-  return act.hasFirstPerformance ?? false;
-};
-
-const matchesCoverFilter = (isCover: boolean, act: SetlistAct): boolean => {
-  if (!isCover) {
-    return true;
-  }
-
-  return act.setlist.some(
-    (segment) => segment.kind == "song" && segment.performanceType === "cover",
-  );
-};
+const hasCoverSong = (act: SetlistAct): boolean =>
+  act.setlist.some((segment) => segment.kind == "song" && segment.performanceType === "cover");
