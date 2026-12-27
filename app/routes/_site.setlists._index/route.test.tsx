@@ -67,7 +67,7 @@ const swipeDialog = (direction: "next" | "previous" = "next") => {
   fireEvent.click(target);
 };
 
-const swipeDown = (target: Element) => {
+const dragDown = (target: Element) => {
   // happy-domには座標から要素を探すレイアウト処理がないため、指の下の要素を補う。
   vi.spyOn(document, "elementFromPoint").mockReturnValue(target);
   const touch = { identifier: 1, target, clientX: 100, clientY: 20 };
@@ -76,8 +76,10 @@ const swipeDown = (target: Element) => {
   fireEvent.touchMove(target, { touches: [firstMoveTouch], changedTouches: [firstMoveTouch] });
   const movedTouch = { ...touch, clientY: 520 };
   fireEvent.touchMove(target, { touches: [movedTouch], changedTouches: [movedTouch] });
-  fireEvent.touchEnd(target, { touches: [], changedTouches: [movedTouch] });
+  return () => fireEvent.touchEnd(target, { touches: [], changedTouches: [movedTouch] });
 };
+
+const swipeDown = (target: Element) => dragDown(target)();
 
 const getSelectedEventHeading = (title: string) =>
   within(screen.getByRole("dialog", { name: "セットリスト" })).getByRole("heading", {
@@ -591,6 +593,65 @@ describe("セットリストのモーダル", () => {
     const controls = within(dialog).getByRole("group", { name: "カルーセルの操作" });
     swipeDown(controls);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("URL の更新を待つ間もスワイプを離した位置から詳細を閉じる", async () => {
+    let completeCloseNavigation!: () => void;
+    const closeNavigation = new Promise<void>((resolve) => {
+      completeCloseNavigation = resolve;
+    });
+    const search = `?event=${events[0].slug}`;
+    const router = createMemoryRouter(
+      [
+        {
+          path: "/setlists",
+          Component: SetlistsPage,
+          loader: () => ({ events }),
+          HydrateFallback: () => null,
+        },
+      ],
+      {
+        initialEntries: [`/setlists${search}`],
+        async dataStrategy({ matches, request }) {
+          if (new URL(request.url).search == "") {
+            await closeNavigation;
+          }
+          return Object.fromEntries(
+            await Promise.all(
+              matches
+                .filter((match) => match.shouldCallHandler())
+                .map(async (match) => [match.route.id, await match.resolve()]),
+            ),
+          );
+        },
+      },
+    );
+    render(<RouterProvider router={router} />);
+    const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
+    const controls = within(dialog).getByRole("group", { name: "カルーセルの操作" });
+    // happy-domではCSSのトランジションが動かないため、完了を手動で通知する。
+    const closingAnimation = new Animation();
+    vi.spyOn(dialog, "getAnimations").mockReturnValue([closingAnimation]);
+
+    const release = dragDown(controls);
+    const dragOffset = () => dialog.style.getPropertyValue("--drawer-swipe-movement-y");
+    const releaseOffset = dragOffset();
+    expect(Number.parseFloat(releaseOffset)).toBeGreaterThan(0);
+    release();
+
+    await act(async () => {
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve());
+      });
+    });
+    expect(router.state.location.search).toBe(search);
+    expect(dragOffset()).toBe(releaseOffset);
+    expect(dialog.hasAttribute("data-ending-style")).toBe(true);
+
+    completeCloseNavigation();
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    await act(async () => closingAnimation.finish());
+    await waitFor(() => expect(dialog.isConnected).toBe(false));
   });
 
   it("曲のリストのスクロール途中では下へスワイプしても詳細を閉じない", async () => {

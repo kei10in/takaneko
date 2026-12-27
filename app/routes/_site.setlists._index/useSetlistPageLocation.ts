@@ -1,5 +1,5 @@
 import equal from "fast-deep-equal";
-import { useCallback, useMemo, useState } from "react";
+import { startTransition, useCallback, useMemo, useOptimistic, useState } from "react";
 import { NavigationType, useLocation, useNavigationType } from "react-router";
 import { useReplaceLocation } from "~/hooks/useReplaceLocation.ts";
 import {
@@ -62,6 +62,12 @@ export const useSetlistPageLocation = () => {
     [filters, location, otherParams, parsed],
   );
   const replaceLocation = useReplaceLocation(snapshot);
+  // スクロール位置の保存では parsed.event が変わらないため、閉じ始めた詳細を開き直さない。
+  const [visibleEvent, hideEvent] = useOptimistic(
+    parsed.event,
+    (currentEvent, closingEvent: SetlistPageQuery["event"]): SetlistPageQuery["event"] =>
+      currentEvent === closingEvent ? { kind: "omitted" } : currentEvent,
+  );
 
   const [scrollRestoreKey, setScrollRestoreKey] = useState(location.key);
   // スクロール保存でも location.key は変わるため、履歴移動のときだけ復元し直す。
@@ -81,13 +87,13 @@ export const useSetlistPageLocation = () => {
     [filters, location.hash, otherParams],
   );
   const replaceSearch = (update: (previous: SetlistPageQuery) => SetlistPageQuery) => {
-    replaceLocation((previous) =>
+    void replaceLocation((previous) =>
       withQuery({ ...previous, hash: "", state: null }, update(previous.query)),
     );
   };
   const selectEvent = useCallback(
     (slug: string) => {
-      replaceLocation((previous) => {
+      void replaceLocation((previous) => {
         const { event } = previous.query;
         if (event.kind != "slug" || event.slug === slug) {
           return previous;
@@ -98,19 +104,23 @@ export const useSetlistPageLocation = () => {
     [replaceLocation],
   );
   const closeEvent = () => {
-    replaceLocation((previous) => {
-      if (previous.query.event.kind == "omitted") {
-        return previous;
-      }
-      return withQuery(
-        { ...previous, state: null },
-        { ...previous.query, event: { kind: "omitted" } },
-      );
+    startTransition(async () => {
+      // Drawer がスワイプ位置を保つには、URL の更新を待たず閉じ始める必要がある。
+      hideEvent(parsed.event);
+      await replaceLocation((previous) => {
+        if (previous.query.event.kind == "omitted") {
+          return previous;
+        }
+        return withQuery(
+          { ...previous, state: null },
+          { ...previous.query, event: { kind: "omitted" } },
+        );
+      });
     });
   };
   const saveScrollPosition = useCallback(
     (slug: string, scrollTop: number) => {
-      replaceLocation((previous) => {
+      void replaceLocation((previous) => {
         const scrollTops = readScrollTopsBySlug(previous.state);
         if (previous.query.event.kind != "slug" || scrollTops[slug] === scrollTop) {
           return previous;
@@ -127,7 +137,7 @@ export const useSetlistPageLocation = () => {
   return {
     searchText: parsed.text,
     filters,
-    event: parsed.event,
+    event: visibleEvent,
     eventHref,
     updateSearchText: (text: string) => replaceSearch((previous) => ({ ...previous, text })),
     updateFilters: (changes: Partial<SetlistPageFilters>) =>

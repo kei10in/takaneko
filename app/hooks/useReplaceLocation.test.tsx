@@ -16,8 +16,9 @@ const readCount = (value: unknown): number => {
 const Page = () => {
   const location = useLocation();
   const replaceLocation = useReplaceLocation(location);
-  const increment = () =>
-    replaceLocation((previous) => ({ ...previous, state: readCount(previous.state) + 1 }));
+  const increment = () => {
+    void replaceLocation((previous) => ({ ...previous, state: readCount(previous.state) + 1 }));
+  };
   return (
     <>
       <output>{readCount(location.state)}</output>

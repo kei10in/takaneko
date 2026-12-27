@@ -24,7 +24,7 @@ export const useReplaceLocation = <T extends ReplaceableLocation>(location: T) =
         return;
       }
       latestLocation.current = next;
-      void navigate(
+      return navigate(
         { pathname: next.pathname, search: next.search, hash: next.hash },
         {
           replace: true,
