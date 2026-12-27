@@ -154,7 +154,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
           </div>
         )}
         {showCostume && (
-          <p className="line-clamp-1 text-xs leading-tight text-zinc-500">{costume}</p>
+          <p className="line-clamp-1 text-xs leading-tight text-zinc-400">{costume}</p>
         )}
         {part.isFirstPerformance || part.isCameraCaptureAllowed || originalArtist ? (
           <div className="flex flex-wrap items-center gap-1">
@@ -166,7 +166,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
       </div>
       {slug && (
         <div className="flex flex-none items-center justify-center">
-          <div className="flex items-center rounded-full px-1 text-gray-500">
+          <div className="flex items-center rounded-full px-1 text-zinc-500">
             <BsChevronRight className="size-4" />
           </div>
         </div>
@@ -227,13 +227,13 @@ const SimpleListItem: React.FC<SimpleListItemProps> = ({
         <div className="flex-none">
           <div className="flex items-center justify-center overflow-hidden">
             <div className={clsx("flex h-13 w-15 items-center justify-center px-3")}>
-              {Icon && <Icon className="h-5 w-5 flex-none text-nadeshiko-500" />}
+              {Icon && <Icon className="h-5 w-5 flex-none text-zinc-400" />}
             </div>
           </div>
         </div>
         <div className="w-full min-w-0 flex-1 py-2">
-          <p className={clsx("line-clamp-1 text-nadeshiko-700")}>{text}</p>
-          <p className="line-clamp-1 text-xs text-gray-400">{subtext}</p>
+          <p className={clsx("line-clamp-1 text-zinc-700")}>{text}</p>
+          <p className="line-clamp-1 text-xs text-zinc-400">{subtext}</p>
         </div>
       </div>
     </li>
