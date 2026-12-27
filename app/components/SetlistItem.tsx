@@ -135,7 +135,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
             </div>
           )}
           {performanceType && (
-            <div className="absolute inset-x-0 bottom-0 bg-zinc-500 px-1 text-center text-xs text-white">
+            <div className="absolute inset-x-0 bottom-0 bg-black/30 px-1 text-center text-xs leading-tight text-white backdrop-blur-[1px]">
               {PerformanceTypeLabels[performanceType]}
             </div>
           )}
