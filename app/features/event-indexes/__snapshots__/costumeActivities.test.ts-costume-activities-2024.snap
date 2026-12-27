@@ -1479,7 +1479,7 @@
   {
     "costumeName": "美しく生きろ衣装 (ジャケットなし)",
     "costumeSlug": "美しく生きろ衣装 (ジャケットなし)",
-    "count": 7,
+    "count": 6,
     "lives": [
       {
         "acts": [
@@ -1551,9 +1551,6 @@
       },
       {
         "acts": [
-          {
-            "actTitle": undefined,
-          },
           {
             "actTitle": undefined,
           },
@@ -3023,16 +3020,10 @@
   {
     "costumeName": "「センパイ。」制服衣装",
     "costumeSlug": "センパイ制服衣装",
-    "count": 5,
+    "count": 2,
     "lives": [
       {
         "acts": [
-          {
-            "actTitle": undefined,
-          },
-          {
-            "actTitle": undefined,
-          },
           {
             "actTitle": undefined,
           },
@@ -3050,9 +3041,6 @@
       },
       {
         "acts": [
-          {
-            "actTitle": undefined,
-          },
           {
             "actTitle": undefined,
           },

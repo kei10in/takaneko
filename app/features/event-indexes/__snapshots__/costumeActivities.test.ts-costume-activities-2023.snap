@@ -2,7 +2,7 @@
   {
     "costumeName": "美しく生きろ衣装",
     "costumeSlug": "美しく生きろ衣装",
-    "count": 8,
+    "count": 7,
     "lives": [
       {
         "acts": [
@@ -78,10 +78,7 @@
       {
         "acts": [
           {
-            "actTitle": "オープニング ステージ",
-          },
-          {
-            "actTitle": "メイン ステージ",
+            "actTitle": undefined,
           },
         ],
         "event": {
@@ -443,7 +440,7 @@
   {
     "costumeName": "全国お招きツアー衣装",
     "costumeSlug": "全国お招きツアー衣装",
-    "count": 60,
+    "count": 51,
     "lives": [
       {
         "acts": [
@@ -992,9 +989,6 @@
           {
             "actTitle": undefined,
           },
-          {
-            "actTitle": undefined,
-          },
         ],
         "event": {
           "category": "LIVE",
@@ -1115,12 +1109,6 @@
             "actTitle": "第一部",
           },
           {
-            "actTitle": "第一部",
-          },
-          {
-            "actTitle": "第二部",
-          },
-          {
             "actTitle": "第二部",
           },
         ],
@@ -1139,12 +1127,6 @@
         "acts": [
           {
             "actTitle": "第一部",
-          },
-          {
-            "actTitle": "第一部",
-          },
-          {
-            "actTitle": "第二部",
           },
           {
             "actTitle": "第二部",
@@ -1167,12 +1149,6 @@
             "actTitle": "第一部",
           },
           {
-            "actTitle": "第一部",
-          },
-          {
-            "actTitle": "第二部",
-          },
-          {
             "actTitle": "第二部",
           },
         ],
@@ -1191,12 +1167,6 @@
         "acts": [
           {
             "actTitle": "第一部",
-          },
-          {
-            "actTitle": "第一部",
-          },
-          {
-            "actTitle": "第二部",
           },
           {
             "actTitle": "第二部",
