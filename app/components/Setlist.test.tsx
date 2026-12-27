@@ -28,7 +28,8 @@ describe("Setlist", () => {
     expect(within(items[1]).getByText("コラボ")).toBeTruthy();
     expect(within(items[2]).getByText("楽曲交換")).toBeTruthy();
     expect(within(items[3]).queryByText(/^(Cover|コラボ|楽曲交換|共演)$/u)).toBeNull();
-    expect(within(items[3]).getByText("Song D (ゲスト: Guest Artist)")).toBeTruthy();
+    expect(within(items[3]).getByText("Song D")).toBeTruthy();
+    expect(within(items[3]).getByText("ゲスト: Guest Artist")).toBeTruthy();
     expect(within(items[4]).queryByText(/^(Cover|コラボ|楽曲交換|共演)$/u)).toBeNull();
   });
 
@@ -39,14 +40,16 @@ describe("Setlist", () => {
           setlist={parseSetlist([
             "[コラボ] Song A (ハコニワリリィ: Hanon; 葉月紗蘭)",
             "[Feat] Song B (ハコニワリリィ: Hanon; 葉月紗蘭)",
+            "[Feat] Song C (高嶺のなでしこ、東山恵里沙; ハコニワリリィ: Kotoha)",
           ])}
           links={[]}
         />
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("Song A (ハコニワリリィ (Hanon)、葉月紗蘭)")).toBeTruthy();
-    expect(screen.getByText("Song B (葉月紗蘭、ゲスト: ハコニワリリィ (Hanon))")).toBeTruthy();
+    expect(screen.getByText("ハコニワリリィ (Hanon)、葉月紗蘭")).toBeTruthy();
+    expect(screen.getByText("葉月紗蘭、ゲスト: ハコニワリリィ (Hanon)")).toBeTruthy();
+    expect(screen.getByText("東山恵里沙、ゲスト: ハコニワリリィ (Kotoha)")).toBeTruthy();
   });
 
   it("ゲストと共演したカバー曲に Cover ラベル、原曲アーティスト、ゲスト名を表示する", () => {
@@ -64,7 +67,7 @@ describe("Setlist", () => {
     const item = within(screen.getByRole("listitem"));
     expect(item.getByText("Cover")).toBeTruthy();
     expect(item.getByText("Original Artist")).toBeTruthy();
-    expect(item.getByText("Song A (高嶺のなでしこ、ゲスト: Guest Artist)")).toBeTruthy();
+    expect(item.getByText("ゲスト: Guest Artist")).toBeTruthy();
   });
 
   it("ゲスト共演の外部出演者を一つのラベルの後にまとめる", () => {
@@ -80,8 +83,30 @@ describe("Setlist", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("SongD (高嶺のなでしこ、ゲスト: ほげ、ぴよ)")).toBeTruthy();
-    expect(screen.getByText("Song E (ゲスト: ハコニワリリィ (Hanon)、ぴよ)")).toBeTruthy();
+    expect(screen.getByText("ゲスト: ほげ、ぴよ")).toBeTruthy();
+    expect(screen.getByText("ゲスト: ハコニワリリィ (Hanon)、ぴよ")).toBeTruthy();
+  });
+
+  it("共演者が多い曲でも曲名の下に出演者全員を表示する", () => {
+    render(
+      <MemoryRouter>
+        <Setlist
+          setlist={parseSetlist([
+            "[コラボ]初恋のひと。 (TEAM SHACHI: 秋本帆華、咲良菜緒、坂本遥奈; FRUITS ZIPPER: 櫻井優衣; 橋本桃呼、東山恵里沙、日向端ひな、星谷美来、松本ももな、籾山ひめり)",
+          ])}
+          links={[]}
+        />
+      </MemoryRouter>,
+    );
+
+    const item = within(screen.getByRole("listitem"));
+    const title = item.getByText("初恋のひと。");
+    const performers = item.getByText(
+      "TEAM SHACHI (秋本帆華、咲良菜緒、坂本遥奈)、FRUITS ZIPPER (櫻井優衣)、橋本桃呼、東山恵里沙、日向端ひな、星谷美来、松本ももな、籾山ひめり",
+    );
+    expect(
+      title.compareDocumentPosition(performers) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it.each(["Cover", "コラボ", "楽曲交換"])("%s の曲行に原曲アーティストを表示する", (tag) => {
@@ -99,7 +124,7 @@ describe("Setlist", () => {
     expect(within(withoutArtist).queryByText("Artist A")).toBeNull();
   });
 
-  it("曲行に指定されたメンバーを既存の順番で表示する", () => {
+  it("ユニット曲にメンバーカラーと名前を記載順に表示する", () => {
     render(
       <MemoryRouter>
         <Setlist
@@ -118,32 +143,51 @@ describe("Setlist", () => {
     ).getAllByRole("listitem");
     expect(within(withMembers).getByText("Song A")).toBeTruthy();
     expect(within(withoutMembers).getByText("Song B")).toBeTruthy();
-    expect(within(withMembers).getByText("🤍🧡")).toBeTruthy();
-    expect(within(withoutMembers).queryByText("🤍🧡")).toBeNull();
+    const firstMember = within(withMembers).getByText("葉月紗蘭");
+    const secondMember = within(withMembers).getByText("東山恵里沙");
+    expect(firstMember.textContent).toBe("🤍 葉月紗蘭");
+    expect(secondMember.textContent).toBe("🧡 東山恵里沙");
+    expect(
+      firstMember.compareDocumentPosition(secondMember) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(within(withoutMembers).queryByText("葉月紗蘭")).toBeNull();
+    expect(within(withoutMembers).queryByText("東山恵里沙")).toBeNull();
     expect(within(withGroupedMembers).getByText("Song C")).toBeTruthy();
-    expect(within(withGroupedMembers).getByText("🤍🧡")).toBeTruthy();
+    expect(within(withGroupedMembers).getByText("葉月紗蘭").textContent).toBe("🤍 葉月紗蘭");
+    expect(within(withGroupedMembers).getByText("東山恵里沙").textContent).toBe("🧡 東山恵里沙");
   });
 
   it.each([
-    ["高嶺のなでしこ", "Song A"],
-    ["全員", "Song A (全員)"],
-    ["TEAM SHACHI、Kotoha", "Song A (TEAM SHACHI、Kotoha)"],
-    ["Kotoha; 0: A; 葉月紗蘭; 0: B", "Song A (Kotoha、0 (A、B)、葉月紗蘭)"],
-    ["高嶺のなでしこ、TEAM SHACHI", "Song A (高嶺のなでしこ、TEAM SHACHI)"],
-    ["高嶺のなでしこ: 葉月紗蘭; TEAM SHACHI", "Song A (TEAM SHACHI、葉月紗蘭)"],
+    ["全員", "全員"],
+    ["TEAM SHACHI、Kotoha", "TEAM SHACHI、Kotoha"],
+    ["Kotoha; 0: A; 葉月紗蘭; 0: B", "Kotoha、0 (A、B)、葉月紗蘭"],
+    ["高嶺のなでしこ、TEAM SHACHI", "高嶺のなでしこ、TEAM SHACHI"],
+    ["高嶺のなでしこ: 葉月紗蘭; TEAM SHACHI", "TEAM SHACHI、葉月紗蘭"],
     [
       "ハコニワリリィ: Hanon; 葉月紗蘭; ハコニワリリィ: Kotoha",
-      "Song A (ハコニワリリィ (Hanon、Kotoha)、葉月紗蘭)",
+      "ハコニワリリィ (Hanon、Kotoha)、葉月紗蘭",
     ],
-  ])("出演者が「%s」のとき曲名を「%s」と表示する", (performers, title) => {
+  ])("出演者が「%s」のとき出演者欄に「%s」と表示する", (performers, performerText) => {
     render(
       <MemoryRouter>
         <Setlist setlist={parseSetlist([`Song A (${performers})`])} links={[]} />
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(title)).toBeTruthy();
+    expect(screen.getByText("Song A")).toBeTruthy();
+    expect(screen.getByText(performerText)).toBeTruthy();
     expect(screen.queryByText("🤍")).toBeNull();
+  });
+
+  it("高嶺のなでしこ全体で単独出演する曲には出演者名を表示しない", () => {
+    render(
+      <MemoryRouter>
+        <Setlist setlist={parseSetlist(["Song A (高嶺のなでしこ)"])} links={[]} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Song A")).toBeTruthy();
+    expect(screen.queryByText("高嶺のなでしこ")).toBeNull();
   });
 
   it("構造化された出演者は同名でもアーティストとして表示する", () => {
@@ -168,7 +212,7 @@ describe("Setlist", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("Song A (ゲスト: 高嶺のなでしこ、TEAM SHACHI)")).toBeTruthy();
+    expect(screen.getByText("ゲスト: 高嶺のなでしこ、TEAM SHACHI")).toBeTruthy();
   });
 
   it("高嶺のなでしこが参加した曲にだけ衣装を表示する", () => {
@@ -189,10 +233,12 @@ describe("Setlist", () => {
     );
 
     const [guest, group, , guestSection, collaboration] = screen.getAllByRole("listitem");
-    expect(within(guest).getByText("Song A (TEAM SHACHI)")).toBeTruthy();
+    expect(within(guest).getByText("Song A")).toBeTruthy();
+    expect(within(guest).getByText("TEAM SHACHI")).toBeTruthy();
     expect(within(guest).queryByText("衣装不明")).toBeNull();
     expect(within(group).getByText("衣装不明")).toBeTruthy();
-    expect(within(guestSection).getByText("Song C (TEAM SHACHI)")).toBeTruthy();
+    expect(within(guestSection).getByText("Song C")).toBeTruthy();
+    expect(within(guestSection).getByText("TEAM SHACHI")).toBeTruthy();
     expect(within(guestSection).queryByText("アンチファン衣装")).toBeNull();
     expect(within(guestSection).queryByText("衣装不明")).toBeNull();
     expect(within(collaboration).getByText("アンチファン衣装")).toBeTruthy();
