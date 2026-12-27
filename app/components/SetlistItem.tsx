@@ -109,7 +109,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   } as const;
 
   const component = (
-    <div className={clsx("group flex items-stretch gap-3")}>
+    <div className={clsx("group flex items-stretch gap-3 hover:bg-zinc-100")}>
       <div className="flex-none py-2">
         <p className="flex h-15 w-7 items-center text-right text-lg font-semibold text-zinc-500">
           <span className="flex-1">{n}</span>
@@ -164,7 +164,7 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
       </div>
       {slug && (
         <div className="flex flex-none items-center justify-center">
-          <div className="flex items-center rounded-full p-1.5 text-gray-500 group-hover:bg-gray-100">
+          <div className="flex items-center rounded-full px-1 text-gray-500">
             <BsChevronRight className="size-4" />
           </div>
         </div>
