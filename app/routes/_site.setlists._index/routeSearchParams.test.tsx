@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { createMemoryRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
 import { parseSetlist } from "~/features/events/setlist.ts";
@@ -45,58 +46,172 @@ const searchInput = () =>
   screen.findByPlaceholderText<HTMLInputElement>("イベント・曲・衣装・会場で検索");
 
 describe("セットリストの URL 同期", () => {
-  it("閉じるアニメーション中は保存状態を維持し、終了してから履歴をクリアする", async () => {
+  it("カードのリンク先を開くと検索条件とセットリストを復元する", async () => {
+    const source = "/setlists?q=テスト&y=2025&ref=shared";
+    const items: SetlistEvents = [
+      { ...events[0], slug: "2025-01-01_別のテスト公演", title: "別のテスト公演" },
+      { ...events[0], slug: "2025-01-01_テストライブ 昼公演" },
+    ];
+    renderPage([source], items);
+    const card = await screen.findByRole("link", { name: /テストライブ/u });
+    const destination = new URL(
+      card.getAttribute("href") ?? "",
+      new URL(source, "https://example.com"),
+    );
+    expect(destination.searchParams.get("q")).toBe("テスト");
+    expect(destination.searchParams.getAll("y")).toEqual(["2025"]);
+    expect(destination.searchParams.get("ref")).toBe("shared");
+    cleanup();
+
+    const { router, loader } = renderPage([destination.pathname + destination.search], items);
+    const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
+    expect(within(dialog).getByRole("heading", { name: "テストライブ" })).toBeTruthy();
+    const songList = within(dialog).getByRole("region", { name: "曲のリスト" });
+    songList.scrollTop = 90;
+    fireEvent.scroll(songList);
+    fireEvent.click(within(dialog).getByRole("link", { name: /イベント詳細/u }));
+    await screen.findByRole("heading", { name: "イベントページ" });
+    await act(() => router.navigate(-1));
+    const restoredDialog = await screen.findByRole("dialog", { name: "セットリスト" });
+    expect(within(restoredDialog).getByRole("region", { name: "曲のリスト" }).scrollTop).toBe(90);
+    const loadsBeforeClose = loader.mock.calls.length;
+
+    fireEvent.click(within(restoredDialog).getByRole("button", { name: "閉じる" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(await searchInput()).toHaveProperty("value", "テスト");
+    expect(Array.from(new URLSearchParams(router.state.location.search))).toEqual([
+      ["q", "テスト"],
+      ["y", "2025"],
+      ["ref", "shared"],
+    ]);
+    expect(router.state.location.state).toBeNull();
+    expect(loader).toHaveBeenCalledTimes(loadsBeforeClose);
+  });
+
+  it("検索結果の切り替え中も表示されているカードのリンクを開ける", async () => {
+    const { router } = renderPage(["/setlists?q=テスト"]);
+    const card = await screen.findByRole("link", { name: /テストライブ/u });
+
+    await act(() => router.navigate("/setlists?q=該当なし", { flushSync: true }));
+    await waitFor(() => expect(screen.queryByRole("link", { name: /テストライブ/u })).toBeNull());
+    expect(
+      new URL(card.getAttribute("href") ?? "", "https://example.com").searchParams.get("q"),
+    ).toBe("テスト");
+  });
+
+  it("修飾クリックや中クリックではブラウザ標準のリンク操作を許す", async () => {
+    const { router } = renderPage();
+    const card = await screen.findByRole("link", { name: /テストライブ/u });
+    vi.spyOn(window, "open").mockReturnValue(null);
+    const linkActions = [
+      new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true }),
+      new MouseEvent("click", { bubbles: true, cancelable: true, metaKey: true }),
+      new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }),
+      new MouseEvent("contextmenu", { bubbles: true, cancelable: true }),
+    ];
+    linkActions.forEach((event) => {
+      expect(fireEvent(card, event)).toBe(true);
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(router.state.location.search).toBe("");
+    });
+  });
+
+  it("閉じるアニメーション中のスクロールで URL や履歴を復元しない", async () => {
     const { router } = renderPage();
     await searchInput();
-    fireEvent.click(screen.getByRole("button", { name: /テストライブ/u }));
+    fireEvent.click(screen.getByRole("link", { name: /テストライブ/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const songList = within(dialog).getByRole("region", { name: "曲のリスト" });
     songList.scrollTop = 180;
     fireEvent.scroll(songList);
     const savedState = {
-      setlistEventSlug: events[0].slug,
       scrollTopsBySlug: { [events[0].slug]: 180 },
     };
     await waitFor(() => expect(router.state.location.state).toEqual(savedState));
+    expect(new URLSearchParams(router.state.location.search).get("event")).toBe(events[0].slug);
 
     // happy-domではCSSのトランジションが動かないため、完了を手動で通知する。
     const closingAnimation = new Animation();
     const getAnimations = vi.spyOn(dialog, "getAnimations").mockReturnValue([closingAnimation]);
     fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
     await waitFor(() => expect(getAnimations).toHaveBeenCalled());
-    expect(router.state.location.state).toEqual(savedState);
     songList.scrollTop = 240;
     fireEvent.scroll(songList);
-    expect(router.state.location.state).toEqual(savedState);
+    expect(router.state.location.search).toBe("");
+    expect(router.state.location.state).toBeNull();
 
     await act(async () => closingAnimation.finish());
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(router.state.location.state).toBeNull());
   });
 
-  it("マウント後の location.state の変更ではダイアログの開閉状態を変えない", async () => {
-    const { router } = renderPage();
+  it("カードの開閉で URL を置き換え、戻ると進むで URL に従って開閉する", async () => {
+    const { router } = renderPage(["/setlists?y=2024", "/setlists?q=テスト"]);
     await searchInput();
-    await act(() =>
-      router.navigate("/setlists", {
-        replace: true,
-        state: { setlistEventSlug: events[0].slug },
-      }),
-    );
-    expect(screen.queryByRole("dialog", { name: "セットリスト" })).toBeNull();
-
-    fireEvent.click(screen.getByRole("button", { name: /テストライブ/u }));
+    fireEvent.click(screen.getByRole("link", { name: /テストライブ/u }));
     await screen.findByRole("dialog", { name: "セットリスト" });
-    await act(() => router.navigate("/setlists", { replace: true, state: null }));
-    expect(screen.getByRole("dialog", { name: "セットリスト" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "閉じる" }));
+    expect(new URLSearchParams(router.state.location.search).get("event")).toBe(events[0].slug);
+    expect(router.state.historyAction).toBe("REPLACE");
+
+    await act(() => router.navigate(-1));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(router.state.location.search).toBe("?y=2024");
+
+    await act(() => router.navigate(1));
+    const reopenedDialog = await screen.findByRole("dialog", { name: "セットリスト" });
+    expect(within(reopenedDialog).getByRole("heading", { name: "テストライブ" })).toBeTruthy();
+    fireEvent.click(within(reopenedDialog).getByRole("button", { name: "閉じる" }));
+    expect(Array.from(new URLSearchParams(router.state.location.search))).toEqual([
+      ["q", "テスト"],
+    ]);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(router.state.historyAction).toBe("REPLACE");
+  });
+
+  it("検索条件から外れたイベントも URL で指定すると表示する", async () => {
+    const params = new URLSearchParams({ q: "該当なし", event: events[0].slug });
+    renderPage([`/setlists?${params}`]);
+    const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
+    expect(within(dialog).getByRole("heading", { name: "テストライブ" })).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.getByText("条件に一致するセットリストはありません。")).toBeTruthy();
+  });
+
+  it("検索条件外のイベントを閉じるアニメーション中に別のイベントを表示しない", async () => {
+    const items = [
+      events[0],
+      {
+        ...events[0],
+        slug: "2025-01-01_別の公演",
+        title: "別の公演",
+        eventSearchText: "別の公演",
+      },
+    ];
+    const params = new URLSearchParams({ q: "別の公演", event: events[0].slug });
+    renderPage([`/setlists?${params}`], items);
+    const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
+    const closingAnimation = new Animation();
+    const getAnimations = vi.spyOn(dialog, "getAnimations").mockReturnValue([closingAnimation]);
+    fireEvent.click(within(dialog).getByRole("button", { name: "閉じる" }));
+    await waitFor(() => expect(getAnimations).toHaveBeenCalled());
+    expect(dialog.textContent).toContain("テストライブ");
+    expect(dialog.textContent).not.toContain("別の公演");
+    await act(async () => closingAnimation.finish());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("未知のイベントを指定した URL では案内を表示し、別のイベントを開かない", async () => {
+    renderPage(["/setlists?event=missing"]);
+    expect(await screen.findByText("指定されたセットリストは見つかりません。")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("link", { name: /テストライブ/u })).toBeTruthy();
   });
 
   it("ダイアログ内のイベントリンクから戻ると、同じダイアログが開く", async () => {
     const { router } = renderPage();
     await searchInput();
-    fireEvent.click(screen.getByRole("button", { name: /テストライブ/u }));
+    fireEvent.click(screen.getByRole("link", { name: /テストライブ/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     fireEvent.click(within(dialog).getByRole("link", { name: /イベント詳細/u }));
     await screen.findByRole("heading", { name: "イベントページ" });
@@ -111,14 +226,13 @@ describe("セットリストの URL 同期", () => {
   it("イベントページから戻ると曲のリストのスクロール位置を復元する", async () => {
     const { router } = renderPage();
     await searchInput();
-    fireEvent.click(screen.getByRole("button", { name: /テストライブ/u }));
+    fireEvent.click(screen.getByRole("link", { name: /テストライブ/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const songList = within(dialog).getByRole("region", { name: "曲のリスト" });
     songList.scrollTop = 180;
     fireEvent.scroll(songList);
     await waitFor(() =>
       expect(router.state.location.state).toEqual({
-        setlistEventSlug: events[0].slug,
         scrollTopsBySlug: { [events[0].slug]: 180 },
       }),
     );
@@ -129,15 +243,15 @@ describe("セットリストの URL 同期", () => {
     const restoredDialog = await screen.findByRole("dialog", { name: "セットリスト" });
     expect(within(restoredDialog).getByRole("region", { name: "曲のリスト" }).scrollTop).toBe(180);
 
-    fireEvent.click(within(restoredDialog).getByRole("button", { name: "閉じる" }));
     const closingSongList = within(restoredDialog).getByRole("region", {
       name: "曲のリスト",
     });
+    fireEvent.click(within(restoredDialog).getByRole("button", { name: "閉じる" }));
     closingSongList.scrollTop = 240;
     fireEvent.scroll(closingSongList);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(router.state.location.state).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /テストライブ/u }));
+    fireEvent.click(screen.getByRole("link", { name: /テストライブ/u }));
     const reopenedDialog = await screen.findByRole("dialog", { name: "セットリスト" });
     expect(within(reopenedDialog).getByRole("region", { name: "曲のリスト" }).scrollTop).toBe(0);
   });
@@ -158,7 +272,7 @@ describe("セットリストの URL 同期", () => {
     ];
     const { router } = renderPage(["/setlists"], songEvent);
     await searchInput();
-    fireEvent.click(screen.getByRole("button", { name: /テストライブ/u }));
+    fireEvent.click(screen.getByRole("link", { name: /テストライブ/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const songList = within(dialog).getByRole("region", { name: "曲のリスト" });
     songList.scrollTop = 120;
@@ -301,7 +415,7 @@ describe("セットリストの URL 同期", () => {
       ],
     );
     await searchInput();
-    expect(screen.getByRole("button", { name: /テストライブ/u })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /テストライブ/u })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "フィルタ" }));
     const filters = await screen.findByRole("dialog", { name: "フィルタ" });
@@ -311,9 +425,9 @@ describe("セットリストの URL 同期", () => {
     );
     fireEvent.click(within(filters).getByRole("button", { name: /検索する/u }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "フィルタ" })).toBeNull());
-    expect(screen.queryByRole("button", { name: /テストライブ/u })).toBeNull();
+    expect(screen.queryByRole("link", { name: /テストライブ/u })).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: /撮影ありライブ/u }));
+    fireEvent.click(screen.getByRole("link", { name: /撮影ありライブ/u }));
     const detail = await screen.findByRole("dialog", { name: "セットリスト" });
     const songs = within(detail).getByRole("region", { name: "曲のリスト" });
     expect(within(songs).getByText("昼の曲")).toBeTruthy();

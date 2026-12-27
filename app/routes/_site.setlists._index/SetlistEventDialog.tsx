@@ -1,7 +1,7 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { Portal } from "@headlessui/react";
 import { clsx } from "clsx";
-import { memo, useRef } from "react";
+import { memo, useRef, useState } from "react";
 import { dialogBackdropStyle } from "~/components/styles.ts";
 import { XMarkButton } from "~/components/XMarkButton.tsx";
 import { SetlistSearchResult } from "~/features/setlists/types.ts";
@@ -11,35 +11,24 @@ import { useSetlistCarousel } from "./useSetlistCarousel.ts";
 interface SetlistEventDialogContentProps {
   results: SetlistSearchResult[];
   showMatchedAct: boolean;
-  initialSlideIndex: number;
+  selectedSlideIndex: number | undefined;
+  scrollRestoreKey: string;
   scrollTopsBySlug: Record<string, number>;
   onScrollPositionChange: (slug: string, scrollTop: number) => void;
   onSelectedEventChange: (slug: string) => void;
 }
 
 interface SetlistEventDialogProps extends SetlistEventDialogContentProps {
-  open: boolean;
   onClose: () => void;
-  onCloseComplete: () => void;
 }
 
-export const SetlistEventDialog = ({
-  open,
-  onClose,
-  onCloseComplete,
-  ...props
-}: SetlistEventDialogProps) => (
+export const SetlistEventDialog = ({ onClose, ...props }: SetlistEventDialogProps) => (
   <Drawer.Root
-    open={open}
+    open={props.selectedSlideIndex != undefined}
     swipeDirection="down"
     onOpenChange={(nextOpen) => {
       if (!nextOpen) {
         onClose();
-      }
-    }}
-    onOpenChangeComplete={(nextOpen) => {
-      if (!nextOpen) {
-        onCloseComplete();
       }
     }}
   >
@@ -62,17 +51,24 @@ export const SetlistEventDialog = ({
 const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
   results,
   showMatchedAct,
-  initialSlideIndex,
+  selectedSlideIndex,
+  scrollRestoreKey,
   scrollTopsBySlug,
   onScrollPositionChange,
   onSelectedEventChange,
 }: SetlistEventDialogContentProps) {
   const popupRef = useRef<HTMLDivElement>(null);
-  const { carouselRef, selectedSlideIndex, renderedSlideRange } = useSetlistCarousel(
-    initialSlideIndex,
-    results.length,
+  const [lastOpenResults, setLastOpenResults] = useState(results);
+  // URL が一覧に戻った後も、閉じるアニメーションには開いていた詳細を使う。
+  if (selectedSlideIndex != undefined && lastOpenResults !== results) {
+    setLastOpenResults(results);
+  }
+  const slides = selectedSlideIndex == undefined ? lastOpenResults : results;
+  const { carouselRef, renderedSlideRange } = useSetlistCarousel(
+    selectedSlideIndex,
+    slides.length,
     (index) => {
-      const slug = results[index]?.event.slug;
+      const slug = slides[index]?.event.slug;
       if (slug != undefined) {
         onSelectedEventChange(slug);
       }
@@ -115,7 +111,7 @@ const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
         >
           <div className="flex h-full touch-pan-y touch-pinch-zoom">
             {/* Emblaが測定する枠は維持し、範囲外の画像付き詳細だけを破棄する。 */}
-            {results.map((result, index) => (
+            {slides.map((result, index) => (
               <div key={result.event.slug} className="h-full min-w-0 flex-none basis-full">
                 {index >= renderedSlideRange.first && index <= renderedSlideRange.last && (
                   <div
@@ -124,6 +120,7 @@ const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
                     aria-hidden={index != selectedSlideIndex}
                   >
                     <SetlistEventDetail
+                      key={scrollRestoreKey}
                       result={result}
                       showMatchedAct={showMatchedAct}
                       scrollTop={scrollTopsBySlug[result.event.slug]}

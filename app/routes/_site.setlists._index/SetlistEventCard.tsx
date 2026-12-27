@@ -1,5 +1,6 @@
 import { GiMicrophone } from "react-icons/gi";
 import { HiOutlineMapPin } from "react-icons/hi2";
+import { Link } from "react-router";
 import { CameraCaptureAllowedBadge, FirstPerformanceBadge } from "~/components/IconChip.tsx";
 import { LiveCategoryBadge, TextBadge } from "~/components/SmallBadges.tsx";
 import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
@@ -11,17 +12,19 @@ import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 
 interface SetlistEventCardProps {
   event: SetlistEvent;
-  onClick: () => void;
+  to: string;
 }
 
-export const SetlistEventCard = ({ event, onClick }: SetlistEventCardProps) => {
+export const SetlistEventCard = ({ event, to }: SetlistEventCardProps) => {
   const liveCategory = getLiveCategory(event.liveType);
   const date = NaiveDate.parseUnsafe(event.date);
   const noSetlist = event.acts.every((act) => act.songCount == 0);
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <Link
+      to={to}
+      replace
+      preventScrollReset
+      defaultShouldRevalidate={false}
       aria-haspopup="dialog"
       className="group block h-36 w-full overflow-hidden rounded-3xl border border-zinc-500/10 bg-white p-2 text-left shadow-xl shadow-black/2 focus-visible:outline-2 focus-visible:outline-nadeshiko-600"
     >
@@ -77,7 +80,7 @@ export const SetlistEventCard = ({ event, onClick }: SetlistEventCardProps) => {
           </div>
         </div>
       </div>
-    </button>
+    </Link>
   );
 };
 const containsFirstPerformanceSong = (event: SetlistEvent): boolean => {

@@ -1,30 +1,52 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
 
+interface ReplaceableLocation {
+  pathname: string;
+  search: string;
+  hash: string;
+  state: unknown;
+}
+
 export const useLocationState = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const state: unknown = location.state;
-  const latestState = useRef(state);
+  const latestLocation = useRef<ReplaceableLocation>(location);
 
   useLayoutEffect(() => {
-    latestState.current = location.state;
+    latestLocation.current = location;
   }, [location]);
 
-  const setState = useCallback(
-    (update: (previous: unknown) => unknown) => {
-      const next = update(latestState.current);
-      if (Object.is(next, latestState.current)) {
+  const replaceLocation = useCallback(
+    (update: (previous: ReplaceableLocation) => ReplaceableLocation) => {
+      const previous = latestLocation.current;
+      const next = update(previous);
+      if (next === previous) {
         return;
       }
-      latestState.current = next;
+      latestLocation.current = next;
       void navigate(
-        { pathname: location.pathname, search: location.search, hash: location.hash },
-        { replace: true, preventScrollReset: true, defaultShouldRevalidate: false, state: next },
+        { pathname: next.pathname, search: next.search, hash: next.hash },
+        {
+          replace: true,
+          preventScrollReset: true,
+          defaultShouldRevalidate: false,
+          state: next.state,
+        },
       );
     },
-    [location.hash, location.pathname, location.search, navigate],
+    [navigate],
+  );
+  const setState = useCallback(
+    (update: (previous: unknown) => unknown) => {
+      replaceLocation((previous) => {
+        const nextState = update(previous.state);
+        return Object.is(nextState, previous.state) ? previous : { ...previous, state: nextState };
+      });
+    },
+    [replaceLocation],
   );
 
-  return [state, setState] as const;
+  return [state, setState, replaceLocation] as const;
 };

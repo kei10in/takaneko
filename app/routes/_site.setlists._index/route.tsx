@@ -1,7 +1,7 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { Checkbox } from "@headlessui/react";
 import { clsx } from "clsx";
-import { useCallback, useDeferredValue, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import {
   HiAdjustmentsHorizontal,
   HiChevronRight,
@@ -12,8 +12,11 @@ import {
 import {
   Link,
   MetaFunction,
+  NavigationType,
   ShouldRevalidateFunctionArgs,
   useLoaderData,
+  useLocation,
+  useNavigationType,
   useSearchParams,
 } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
@@ -89,27 +92,34 @@ const isScrollTopsBySlug = (value: unknown): value is Record<string, number> =>
     (scrollTop) => typeof scrollTop == "number" && Number.isFinite(scrollTop) && scrollTop >= 0,
   );
 
-const setlistDialogStateFromLocation = (
-  state: unknown,
-): { slug: string; scrollTopsBySlug: Record<string, number> } | undefined => {
-  if (typeof state != "object" || state == null || !("setlistEventSlug" in state)) {
-    return undefined;
-  }
-  if (typeof state.setlistEventSlug != "string") {
-    return undefined;
-  }
-  const scrollTopsBySlug =
-    "scrollTopsBySlug" in state && isScrollTopsBySlug(state.scrollTopsBySlug)
-      ? state.scrollTopsBySlug
-      : {};
-  return { slug: state.setlistEventSlug, scrollTopsBySlug };
-};
+const readScrollTopsBySlug = (state: unknown): Record<string, number> =>
+  typeof state == "object" &&
+  state != null &&
+  "scrollTopsBySlug" in state &&
+  isScrollTopsBySlug(state.scrollTopsBySlug)
+    ? state.scrollTopsBySlug
+    : {};
 
 export default function Component() {
   const { events } = useLoaderData<typeof loader>();
-  const [locationState, setLocationState] = useLocationState();
+  const [locationState, , replaceLocation] = useLocationState();
+  const { hash, key: locationKey } = useLocation();
+  const navigationType = useNavigationType();
+  const [scrollRestoreKey, setScrollRestoreKey] = useState(locationKey);
+  // スクロール保存でも location.key は変わるため、履歴移動のときだけ復元し直す。
+  if (navigationType === NavigationType.Pop && scrollRestoreKey !== locationKey) {
+    setScrollRestoreKey(locationKey);
+  }
   const [searchParams, setSearchParams] = useSearchParams();
-  const filters = useMemo(() => readSetlistSearchParams(searchParams), [searchParams]);
+  const selectedEventSlug = searchParams.get("event");
+  const listSearch = useMemo(() => {
+    const params = new URLSearchParams(searchParams);
+    params.delete("event");
+    return params.toString();
+  }, [searchParams]);
+  // 選択中のイベントが変わっても、一覧の絞り込みとカードは同じ条件を使う。
+  const listParams = useMemo(() => new URLSearchParams(listSearch), [listSearch]);
+  const filters = useMemo(() => readSetlistSearchParams(listParams), [listParams]);
   const [query, setQuery] = useState(filters.q);
   const [previousQuery, setPreviousQuery] = useState(filters.q);
   const [isComposing, setIsComposing] = useState(false);
@@ -119,9 +129,10 @@ export default function Component() {
     setQuery(filters.q);
   }
   const deferredQuery = useDeferredValue(filters.q);
+  const resultsQuery = selectedEventSlug == null ? deferredQuery : filters.q;
   const searchFilters = useMemo<SetlistSearchFilters>(
     () => ({
-      q: deferredQuery,
+      q: resultsQuery,
       year: filters.year,
       type: filters.type,
       song: filters.song,
@@ -131,7 +142,7 @@ export default function Component() {
       isCover: filters.isCover,
     }),
     [
-      deferredQuery,
+      resultsQuery,
       filters.costume,
       filters.isCameraCaptureAllowed,
       filters.isCover,
@@ -145,77 +156,66 @@ export default function Component() {
     () => filterSetlistEvents(events, searchFilters),
     [events, searchFilters],
   );
-  const [setlistDialog, setSetlistDialog] = useState(() => {
-    const savedDialog = setlistDialogStateFromLocation(locationState);
-    const index = results.findIndex(({ event }) => event.slug == savedDialog?.slug);
-    return {
-      slideIndex: Math.max(0, index),
-      open: index >= 0,
-    };
-  });
-  // 閉じる途中の通知で履歴を更新せず、詳細に渡すコールバックも維持する。
-  const isClosingSetlistDialog = useRef(false);
-  const scrollTopsBySlug = useMemo(
-    () => setlistDialogStateFromLocation(locationState)?.scrollTopsBySlug ?? {},
-    [locationState],
-  );
-  const setSelectedEvent = useCallback(
-    (slug: string | undefined) => {
-      setLocationState(() =>
-        slug == undefined ? null : { setlistEventSlug: slug, scrollTopsBySlug: {} },
-      );
-    },
-    [setLocationState],
-  );
+  const { dialogResults, selectedSlideIndex } = useMemo(() => {
+    if (selectedEventSlug == null) {
+      return { dialogResults: results, selectedSlideIndex: undefined };
+    }
+    const index = results.findIndex(({ event }) => event.slug === selectedEventSlug);
+    if (index >= 0) {
+      return { dialogResults: results, selectedSlideIndex: index };
+    }
+    // 一覧の絞り込みから外れていても、URL が指定したイベントは表示する。
+    const event = events.find(({ slug }) => slug === selectedEventSlug);
+    return event == undefined
+      ? { dialogResults: results, selectedSlideIndex: undefined }
+      : { dialogResults: [{ event, matchedActIndexes: [] }], selectedSlideIndex: 0 };
+  }, [events, results, selectedEventSlug]);
+  const scrollTopsBySlug = useMemo(() => readScrollTopsBySlug(locationState), [locationState]);
   const onSelectedEventChange = useCallback(
     (slug: string) => {
-      if (isClosingSetlistDialog.current) {
-        return;
-      }
-      setLocationState((previous) => {
-        const savedDialog = setlistDialogStateFromLocation(previous);
-        if (savedDialog == undefined || savedDialog.slug == slug) {
+      replaceLocation((previous) => {
+        const params = new URLSearchParams(previous.search);
+        const previousSlug = params.get("event");
+        if (previousSlug == null || previousSlug === slug) {
           return previous;
         }
-        return { setlistEventSlug: slug, scrollTopsBySlug: savedDialog.scrollTopsBySlug };
+        params.set("event", slug);
+        return { ...previous, search: `?${params}` };
       });
     },
-    [setLocationState],
+    [replaceLocation],
   );
   const onScrollPositionChange = useCallback(
     (slug: string, scrollTop: number) => {
-      if (isClosingSetlistDialog.current) {
-        return;
-      }
-      setLocationState((previous) => {
-        const savedDialog = setlistDialogStateFromLocation(previous);
-        if (savedDialog == undefined || savedDialog.scrollTopsBySlug[slug] == scrollTop) {
+      replaceLocation((previous) => {
+        const scrollTops = readScrollTopsBySlug(previous.state);
+        if (!new URLSearchParams(previous.search).has("event") || scrollTops[slug] === scrollTop) {
           return previous;
         }
         return {
-          setlistEventSlug: savedDialog.slug,
-          scrollTopsBySlug: { ...savedDialog.scrollTopsBySlug, [slug]: scrollTop },
+          ...previous,
+          state: { scrollTopsBySlug: { ...scrollTops, [slug]: scrollTop } },
         };
       });
     },
-    [setLocationState],
+    [replaceLocation],
   );
-  const eventCards = useMemo(
-    () =>
-      results.map(({ event }, index) => (
+  const eventCards = useMemo(() => {
+    // 検索の切り替え中も、カードの表示に使った条件でリンク先を開けるようにする。
+    const resultsParams =
+      searchFilters.q === filters.q
+        ? listParams
+        : writeSetlistSearchParams(listParams, searchFilters);
+    return results.map(({ event }) => {
+      const linkParams = new URLSearchParams(resultsParams);
+      linkParams.set("event", event.slug);
+      return (
         <li key={event.slug}>
-          <SetlistEventCard
-            event={event}
-            onClick={() => {
-              isClosingSetlistDialog.current = false;
-              setSetlistDialog({ slideIndex: index, open: true });
-              setSelectedEvent(event.slug);
-            }}
-          />
+          <SetlistEventCard event={event} to={`?${linkParams}${hash}`} />
         </li>
-      )),
-    [results, setSelectedEvent],
-  );
+      );
+    });
+  }, [filters.q, hash, listParams, results, searchFilters]);
   const totalActCount = useMemo(
     () => results.reduce((sum, result) => sum + result.event.actCount, 0),
     [results],
@@ -370,6 +370,11 @@ export default function Component() {
           {searchFilters.q != "" && <p>検索: {searchFilters.q}</p>}
         </div>
 
+        {selectedEventSlug != null && selectedSlideIndex == undefined && (
+          <output className="mt-4 block rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+            指定されたセットリストは見つかりません。
+          </output>
+        )}
         {results.length == 0 ? (
           <div className="mt-8 rounded-lg border border-gray-200 bg-gray-50 px-4 py-12 text-center text-gray-500">
             条件に一致するセットリストはありません。
@@ -379,36 +384,32 @@ export default function Component() {
             {eventCards}
           </ul>
         )}
-        {results.length > 0 && (
-          <SetlistEventDialog
-            open={setlistDialog.open}
-            results={results}
-            initialSlideIndex={setlistDialog.slideIndex}
-            scrollTopsBySlug={scrollTopsBySlug}
-            onScrollPositionChange={onScrollPositionChange}
-            onSelectedEventChange={onSelectedEventChange}
-            onClose={() => {
-              isClosingSetlistDialog.current = true;
-              setSetlistDialog((previous) => ({
-                ...previous,
-                open: false,
-              }));
-            }}
-            onCloseComplete={() => {
-              if (isClosingSetlistDialog.current) {
-                setSelectedEvent(undefined);
+        <SetlistEventDialog
+          results={dialogResults}
+          selectedSlideIndex={selectedSlideIndex}
+          scrollRestoreKey={scrollRestoreKey}
+          scrollTopsBySlug={scrollTopsBySlug}
+          onScrollPositionChange={onScrollPositionChange}
+          onSelectedEventChange={onSelectedEventChange}
+          onClose={() => {
+            replaceLocation((previous) => {
+              const params = new URLSearchParams(previous.search);
+              if (!params.has("event")) {
+                return previous;
               }
-            }}
-            showMatchedAct={
-              searchFilters.q != "" ||
-              searchFilters.song != "" ||
-              searchFilters.costume != "" ||
-              searchFilters.isFirstPerformance ||
-              searchFilters.isCameraCaptureAllowed ||
-              searchFilters.isCover
-            }
-          />
-        )}
+              params.delete("event");
+              return { ...previous, search: `?${params}`, state: null };
+            });
+          }}
+          showMatchedAct={
+            searchFilters.q != "" ||
+            searchFilters.song != "" ||
+            searchFilters.costume != "" ||
+            searchFilters.isFirstPerformance ||
+            searchFilters.isCameraCaptureAllowed ||
+            searchFilters.isCover
+          }
+        />
       </section>
     </div>
   );

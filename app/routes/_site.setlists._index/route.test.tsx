@@ -221,8 +221,8 @@ describe("セットリストのモーダル", () => {
         ],
       },
     ]);
-    const ordinaryCard = screen.getByRole("button", { name: /ライブ A/u });
-    const cameraCard = screen.getByRole("button", { name: /ライブ B/u });
+    const ordinaryCard = screen.getByRole("link", { name: /ライブ A/u });
+    const cameraCard = screen.getByRole("link", { name: /ライブ B/u });
     expect(within(ordinaryCard).queryByText("撮影可能")).toBeNull();
     expect(within(cameraCard).getByText("撮影可能")).toBeTruthy();
     fireEvent.click(cameraCard);
@@ -240,7 +240,7 @@ describe("セットリストのモーダル", () => {
 
   it("ゲスト出演を一覧と詳細の両方でイベント出演と表示する", async () => {
     await setup([{ ...events[0], liveType: "GUEST" }]);
-    const card = screen.getByRole("button", { name: /ライブ A/u });
+    const card = screen.getByRole("link", { name: /ライブ A/u });
     expect(within(card).getByText("イベント出演")).toBeTruthy();
 
     fireEvent.click(card);
@@ -250,7 +250,7 @@ describe("セットリストのモーダル", () => {
 
   it("Drawerの上でコピー設定を操作し、Escapeでは設定だけを閉じる", async () => {
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ B/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ B/u }));
     const drawer = await screen.findByRole("dialog", { name: "セットリスト" });
     const settingsButton = within(drawer).getByRole("button", { expanded: false });
     fireEvent.click(settingsButton);
@@ -287,15 +287,17 @@ describe("セットリストのモーダル", () => {
     );
     render(<RouterProvider router={router} />);
     await screen.findByRole("heading", { name: "セットリスト", level: 1 });
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const firstSongList = within(dialog).getByRole("region", { name: "曲のリスト" });
-    firstSongList.scrollTop = 90;
-    fireEvent.scroll(firstSongList);
-    drag(firstSongList);
+    act(() => {
+      drag(firstSongList);
+      firstSongList.scrollTop = 90;
+      fireEvent.scroll(firstSongList);
+    });
+    expect(new URLSearchParams(router.state.location.search).get("event")).toBe(events[1].slug);
     await waitFor(() =>
       expect(router.state.location.state).toEqual({
-        setlistEventSlug: events[1].slug,
         scrollTopsBySlug: { [events[0].slug]: 90 },
       }),
     );
@@ -303,17 +305,10 @@ describe("セットリストのモーダル", () => {
     await waitFor(() => expect(getSelectedEventHeading("ライブ B")).toBeTruthy());
     const secondSongList = within(dialog).getByRole("region", { name: "曲のリスト" });
     expect(secondSongList.scrollTop).toBe(0);
-    await waitFor(() =>
-      expect(router.state.location.state).toEqual({
-        setlistEventSlug: events[1].slug,
-        scrollTopsBySlug: { [events[0].slug]: 90 },
-      }),
-    );
     secondSongList.scrollTop = 160;
     fireEvent.scroll(secondSongList);
     await waitFor(() =>
       expect(router.state.location.state).toEqual({
-        setlistEventSlug: events[1].slug,
         scrollTopsBySlug: { [events[0].slug]: 90, [events[1].slug]: 160 },
       }),
     );
@@ -329,6 +324,51 @@ describe("セットリストのモーダル", () => {
     drag(within(restoredDialog).getByRole("region", { name: "曲のリスト" }), "previous");
     await waitFor(() => expect(getSelectedEventHeading("ライブ A")).toBeTruthy());
     expect(within(restoredDialog).getByRole("region", { name: "曲のリスト" }).scrollTop).toBe(90);
+    expect(new URLSearchParams(router.state.location.search).get("event")).toBe(events[0].slug);
+  });
+
+  it("同じ一覧の履歴移動で URL が指定したスライドに切り替える", async () => {
+    const router = createMemoryRouter(
+      [{ path: "/setlists", Component: SetlistsPage, loader: () => ({ events }) }],
+      {
+        initialEntries: [
+          {
+            pathname: "/setlists",
+            search: `?event=${events[0].slug}`,
+            state: { setlistEventSlug: events[1].slug, scrollTopsBySlug: { [events[0].slug]: 45 } },
+          },
+          `/setlists?event=${events[1].slug}`,
+        ],
+      },
+    );
+    render(<RouterProvider router={router} />);
+    await screen.findByRole("dialog", { name: "セットリスト" });
+    expect(getSelectedEventHeading("ライブ B")).toBeTruthy();
+
+    await act(() => router.navigate(-1));
+    expect(getSelectedEventHeading("ライブ A")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "曲のリスト" }).scrollTop).toBe(45);
+
+    await act(() => router.navigate(1));
+    expect(getSelectedEventHeading("ライブ B")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "曲のリスト" }).scrollTop).toBe(0);
+  });
+
+  it("URL 更新前にスワイプで元のライブへ戻った場合は最後の選択を表示する", async () => {
+    const router = createMemoryRouter(
+      [{ path: "/setlists", Component: SetlistsPage, loader: () => ({ events }) }],
+      { initialEntries: [`/setlists?event=${events[0].slug}`] },
+    );
+    render(<RouterProvider router={router} />);
+    const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
+    const track = within(dialog).getByRole("region", { name: "曲のリスト" });
+
+    act(() => {
+      drag(track);
+      drag(track, "previous");
+    });
+    expect(getSelectedEventHeading("ライブ A")).toBeTruthy();
+    expect(new URLSearchParams(router.state.location.search).get("event")).toBe(events[0].slug);
   });
 
   it("カードから概要とセトリを開き、閉じるとカードに戻る", async () => {
@@ -342,7 +382,7 @@ describe("セットリストのモーダル", () => {
       target: { value: "テスト会場" },
     });
     await screen.findByText("検索: テスト会場");
-    const card = screen.getByRole("button", { name: /ライブ A/u });
+    const card = screen.getByRole("link", { name: /ライブ A/u });
     card.focus();
     fireEvent.click(card);
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
@@ -375,7 +415,7 @@ describe("セットリストのモーダル", () => {
 
   it("Escape で詳細を閉じると、開いたカードにフォーカスを戻す", async () => {
     await setup();
-    const card = screen.getByRole("button", { name: /ライブ A/u });
+    const card = screen.getByRole("link", { name: /ライブ A/u });
     card.focus();
     fireEvent.click(card);
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
@@ -388,7 +428,7 @@ describe("セットリストのモーダル", () => {
 
   it("一覧の端を越える方向へスワイプしても移動しない", async () => {
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     await screen.findByRole("dialog", { name: "セットリスト" });
     swipeDialog("previous");
     expect(getSelectedEventHeading("ライブ A")).toBeTruthy();
@@ -400,7 +440,7 @@ describe("セットリストのモーダル", () => {
 
   it("スワイプで切り替えて閉じても、次に選んだカードのライブから開く", async () => {
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     await screen.findByRole("dialog", { name: "セットリスト" });
     swipeDialog();
     expect(getSelectedEventHeading("ライブ B")).toBeTruthy();
@@ -412,7 +452,7 @@ describe("セットリストのモーダル", () => {
     expect(getSelectedEventHeading("ライブ B")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "閉じる" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     await screen.findByRole("dialog", { name: "セットリスト" });
     expect(getSelectedEventHeading("ライブ A")).toBeTruthy();
   });
@@ -420,7 +460,7 @@ describe("セットリストのモーダル", () => {
   it("先読み前にスワイプしても、選択した詳細をすぐ表示する", async () => {
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     await screen.findByRole("dialog");
 
     swipeDialog();
@@ -449,7 +489,7 @@ describe("セットリストのモーダル", () => {
     );
     render(<RouterProvider router={router} />);
     await screen.findByRole("heading", { name: "セットリスト", level: 1 });
-    fireEvent.click(screen.getByRole("button", { name: /ライブ 20/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ 20/u }));
     const dialog = await screen.findByRole("dialog");
     const details = within(dialog);
     await details.findByText("会場 17");
@@ -458,7 +498,6 @@ describe("セットリストのモーダル", () => {
     fireEvent.scroll(songList);
     await waitFor(() =>
       expect(router.state.location.state).toEqual({
-        setlistEventSlug: "live-20",
         scrollTopsBySlug: { "live-20": 75 },
       }),
     );
@@ -492,7 +531,7 @@ describe("セットリストのモーダル", () => {
     expect(details.getByRole("region", { name: "曲のリスト" }).scrollTop).toBe(75);
     fireEvent.click(details.getByRole("button", { name: "閉じる" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    fireEvent.click(screen.getByRole("button", { name: /ライブ 20/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ 20/u }));
     const reopened = within(await screen.findByRole("dialog"));
     expect(reopened.queryByText("会場 0")).toBeNull();
     expect(reopened.queryByText("会場 40")).toBeNull();
@@ -506,7 +545,7 @@ describe("セットリストのモーダル", () => {
       location: `会場 ${index}`,
     }));
     await setup(items);
-    fireEvent.click(screen.getByRole("button", { name: /ライブ 0\b/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ 0\b/u }));
     const details = within(await screen.findByRole("dialog"));
     await details.findByText("会場 3");
     Array.from({ length: 21 }, (_, index) => index).forEach((index) => {
@@ -528,7 +567,7 @@ describe("セットリストのモーダル", () => {
 
   it("詳細を左へドラッグすると次のライブへ移動する", async () => {
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     const dialog = await screen.findByRole("dialog");
     drag(within(dialog).getByText("セットリスト未登録"));
     await waitFor(() => expect(getSelectedEventHeading("ライブ B")).toBeTruthy());
@@ -536,7 +575,7 @@ describe("セットリストのモーダル", () => {
 
   it("閉じるボタン内のアイコンからドラッグしても移動せず、クリックで閉じる", async () => {
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const closeButton = within(dialog).getByRole("button", { name: "閉じる" });
     drag(closeButton.querySelector("svg") ?? closeButton);
@@ -547,7 +586,7 @@ describe("セットリストのモーダル", () => {
 
   it("操作領域を下へスワイプすると詳細を閉じる", async () => {
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const controls = within(dialog).getByRole("group", { name: "カルーセルの操作" });
     swipeDown(controls);
@@ -556,7 +595,7 @@ describe("セットリストのモーダル", () => {
 
   it("曲のリストのスクロール途中では下へスワイプしても詳細を閉じない", async () => {
     await setup();
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const songList = within(dialog).getByRole("region", { name: "曲のリスト" });
     songList.style.overflowY = "auto";
@@ -575,7 +614,7 @@ describe("セットリストのモーダル", () => {
       { ...events[0], image: { path: "/events/test.jpg", ref: "https://example.com" } },
       events[1],
     ]);
-    fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
     const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
     const target =
       area == "画像"
@@ -589,7 +628,7 @@ describe("セットリストのモーダル", () => {
     "%s を下へスワイプしても詳細を閉じない",
     async (area) => {
       await setup();
-      fireEvent.click(screen.getByRole("button", { name: /ライブ A/u }));
+      fireEvent.click(screen.getByRole("link", { name: /ライブ A/u }));
       const dialog = await screen.findByRole("dialog", { name: "セットリスト" });
       const target =
         area == "曲のリスト"
@@ -614,7 +653,7 @@ describe("セットリストのモーダル", () => {
         })),
       },
     ]);
-    fireEvent.click(screen.getByRole("button", { name: /ライブ B/u }));
+    fireEvent.click(screen.getByRole("link", { name: /ライブ B/u }));
     const dialog = await screen.findByRole("dialog");
     // 概要と楽曲の両方に初披露を表示する。
     expect(within(dialog).getAllByText("初披露")).toHaveLength(2);
