@@ -30,18 +30,14 @@ export const meta: EventMetaDescriptor = {
         "初恋のひと。",
         "ファンサ",
         "恋を知った世界",
-      ],
-      url: "https://x.com/Mikuru_hositani/status/1758482675474837650",
-    },
-    {
-      types: ["COLLABORATION LIVE"],
-      setlist: [
+        "セクション: コラボステージ",
         "衣装: 美しく生きろ衣装",
         '[コラボ][撮影可能]可愛くてごめん (高嶺のなでしこ、JamsCollection、"ILY:1")',
       ],
+      url: "https://x.com/Mikuru_hositani/status/1758482675474837650",
     },
   ],
-  updatedAt: "2025-06-14",
+  updatedAt: "2026-12-26",
 };
 
 export const content = /* md */ `

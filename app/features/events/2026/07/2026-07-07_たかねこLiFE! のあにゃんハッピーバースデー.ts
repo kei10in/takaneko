@@ -38,7 +38,6 @@ export const meta: EventMetaDescriptor = {
   },
   acts: [
     {
-      title: "高嶺のなでしこ",
       types: ["LIVE"],
       setlist: [
         "衣装: Bouquet of 9 Flowers 衣装",
@@ -54,17 +53,12 @@ export const meta: EventMetaDescriptor = {
         "花は誓いを忘れない",
         "ファンサ",
         "美しく生きろ",
-      ],
-      url: "https://x.com/Mikuru_hositani/status/2074461481853411634",
-    },
-    {
-      title: "松本ももなちゃん×若葉のあ特別ユニット",
-      types: ["LIVE"],
-      setlist: [
+        "セクション: 松本ももなちゃん×若葉のあ 特別ユニット",
         "衣装: 全国お招きツアー衣装",
         "[Cover: 乃木坂46]ガールズルール (松本ももな; iLiFE!: 若葉のあ)",
         "[Cover: HoneyWorks]大嫌いなはずだった。 (松本ももな; iLiFE!: 若葉のあ)",
       ],
+      url: "https://x.com/Mikuru_hositani/status/2074461481853411634",
       links: [
         {
           text: "iLiFE!マネージャー X",
@@ -73,7 +67,7 @@ export const meta: EventMetaDescriptor = {
       ],
     },
   ],
-  updatedAt: "2026-07-09",
+  updatedAt: "2026-12-26",
 };
 
 export const content = /* md */ `
