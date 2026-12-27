@@ -110,9 +110,11 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
 
   const component = (
     <div className={clsx("group flex items-stretch gap-4")}>
-      <p className="flex w-7 flex-none items-center text-right text-lg font-semibold text-zinc-500">
-        <span className="flex-1">{n}</span>
-      </p>
+      <div className="flex-none py-2">
+        <p className="flex h-15 w-7 items-center text-right text-lg font-semibold text-zinc-500">
+          <span className="flex-1">{n}</span>
+        </p>
+      </div>
       <div className="flex-none py-2">
         <div className="relative flex items-center justify-center overflow-hidden rounded-lg shadow">
           {img ? (
@@ -152,11 +154,13 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
           </div>
         )}
         {showCostume && <p className="line-clamp-1 text-xs text-zinc-500">{costume}</p>}
-        <div className="flex flex-wrap items-center gap-1">
-          {part.isFirstPerformance && <FirstPerformanceBadge />}
-          {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
-          {originalArtist && <CoverBadge originalArtist={originalArtist} />}
-        </div>
+        {part.isFirstPerformance || part.isCameraCaptureAllowed || originalArtist ? (
+          <div className="flex flex-wrap items-center gap-1">
+            {part.isFirstPerformance && <FirstPerformanceBadge />}
+            {part.isCameraCaptureAllowed && <CameraCaptureAllowedBadge />}
+            {originalArtist && <CoverBadge originalArtist={originalArtist} />}
+          </div>
+        ) : null}
       </div>
       {slug && (
         <div className="flex flex-none items-center justify-center px-1">
