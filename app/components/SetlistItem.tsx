@@ -111,9 +111,9 @@ export const SetlistItem: React.FC<Props> = ({ part }: Props) => {
   const component = (
     <div className={clsx("group flex items-stretch gap-3 hover:bg-zinc-100")}>
       <div className="flex-none py-2">
-        <p className="flex h-15 w-7 items-center text-right text-lg font-semibold text-zinc-500">
-          <span className="flex-1">{n}</span>
-        </p>
+        <div className="flex h-15 w-6 items-center justify-end text-right text-lg font-semibold text-zinc-500">
+          <p className="shrink-0">{n}</p>
+        </div>
       </div>
       <div className="flex-none py-2">
         <div className="relative flex items-center justify-center overflow-hidden rounded-lg shadow">
