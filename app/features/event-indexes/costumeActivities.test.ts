@@ -55,6 +55,42 @@ describe("makeLivesForCostumes", () => {
     });
   });
 
+  it("同じライブ枠に複数回登場する衣装を1回だけ数える", () => {
+    const firstCostume = "アンチファン衣装";
+    const secondCostume = "美しく生きろ衣装";
+    const result = makeLivesForCostumes(
+      [
+        sourceEvent({
+          slug: "held-live",
+          date: "2025-12-29",
+          liveType: "SOLO",
+          acts: [
+            makeAct(
+              [
+                `衣装: ${firstCostume}`,
+                "Song A",
+                `衣装: ${secondCostume}`,
+                "Song B",
+                "セクション: コラボ",
+                `衣装: ${firstCostume}, ${secondCostume}`,
+                "Song C",
+              ],
+              { title: "昼" },
+            ),
+          ],
+        }),
+      ],
+      today,
+    );
+
+    [firstCostume, secondCostume].forEach((name) => {
+      expect(result.find(({ costumeName }) => costumeName === name)).toMatchObject({
+        count: 1,
+        lives: [{ event: { slug: "held-live" }, acts: [{ actTitle: "昼" }] }],
+      });
+    });
+  });
+
   it("should create a list of 2022 events", async () => {
     const events = await Events.importAllEventModules();
     const events2022 = events.filter((event) => event.meta.date.startsWith("2022"));

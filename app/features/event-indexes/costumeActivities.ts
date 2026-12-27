@@ -27,16 +27,17 @@ export const makeLivesForCostumes = (
     const costumeToActsMap: Record<string, { act: Act }[]> = {};
 
     getPerformedLiveActs(event.meta, date).forEach((act) => {
-      act.setlist
-        .filter((p) => p.kind == "costume")
-        .forEach((segment) => {
-          segment.costumeNames.forEach((costumeName) => {
-            if (!costumeToActsMap[costumeName]) {
-              costumeToActsMap[costumeName] = [];
-            }
-            costumeToActsMap[costumeName].push({ act });
-          });
-        });
+      const costumeNames = new Set(
+        act.setlist
+          .filter((segment) => segment.kind === "costume")
+          .flatMap((segment) => segment.costumeNames),
+      );
+      costumeNames.forEach((costumeName) => {
+        if (!costumeToActsMap[costumeName]) {
+          costumeToActsMap[costumeName] = [];
+        }
+        costumeToActsMap[costumeName].push({ act });
+      });
     });
 
     Object.entries(costumeToActsMap).forEach(([costumeName, acts]) => {
