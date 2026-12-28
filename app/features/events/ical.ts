@@ -1,48 +1,7 @@
-import { createEvent, EventAttributes } from "ics";
+import { EventAttributes } from "ics";
 import { DomainName } from "~/constants.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { EventMeta } from "./eventMeta.ts";
-
-export const makeIcs = async (
-  id: string,
-  meta: EventMeta,
-): Promise<{ filename: string; dataUrl: string } | undefined> => {
-  const icsDataUrl = await generateCalendarEventDataUrl(id, meta);
-
-  const ics =
-    icsDataUrl == undefined
-      ? undefined
-      : {
-          filename: `${meta.date}_${meta.summary}.ics`,
-          dataUrl: icsDataUrl,
-        };
-
-  return ics;
-};
-
-export const generateCalendarEventDataUrl = async (
-  id: string,
-  e: EventMeta,
-): Promise<string | undefined> => {
-  const icsString = await convertToIcsEvent(id, e);
-  if (icsString == undefined) {
-    return undefined;
-  }
-
-  const encodedData = encodeURIComponent(icsString);
-  return `data:text/calendar;charset=utf-8,${encodedData}`;
-};
-
-export const convertToIcsEvent = async (id: string, e: EventMeta): Promise<string | undefined> => {
-  const ea = await convertEventMetaToEventAttributes(id, e);
-  const r = createEvent(ea);
-
-  if (r.value == undefined) {
-    return undefined;
-  }
-
-  return r.value;
-};
 
 export const convertEventMetaToEventAttributes = async (
   id: string,
