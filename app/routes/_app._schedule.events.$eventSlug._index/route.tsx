@@ -334,41 +334,43 @@ export default function EventPage() {
         </Link>
       </div>
 
-      <nav aria-label="イベントの移動" className="grid gap-3 px-4 pb-12 sm:grid-cols-2">
+      <nav aria-label="イベントの移動" className="grid grid-cols-2 gap-2 px-4 pb-12 sm:gap-3">
         {previous && (
           <Link
-            className="flex items-center gap-3 rounded-xl border border-zinc-200 px-4 py-3 hover:bg-zinc-50"
+            className="flex flex-col gap-1 rounded-xl border border-zinc-200 px-2.5 py-3 wrap-anywhere hover:bg-zinc-50 sm:px-4"
             to={href("/events/:eventSlug", { eventSlug: previous.slug })}
             rel="prev"
           >
-            <HiOutlineArrowLeft aria-hidden="true" className="size-5 shrink-0" />
-            <span className="wrap-anywhere">
-              <span className="block text-sm text-zinc-500">前のイベント</span>
-              <span className="block font-semibold">{previous.title}</span>
-              <time className="block text-sm text-zinc-500" dateTime={previous.date}>
-                {displayDateWithDayOfWeek(previous.date)}
-              </time>
+            <span className="flex items-center gap-1 text-xs text-zinc-500 sm:text-sm">
+              <HiOutlineArrowLeft aria-hidden="true" className="size-4 shrink-0" />
+              <span>前のイベント</span>
             </span>
+            <span className="text-sm leading-snug font-semibold sm:text-base">
+              {previous.title}
+            </span>
+            <time className="mt-auto text-xs text-zinc-500 sm:text-sm" dateTime={previous.date}>
+              {displayDateWithDayOfWeek(previous.date)}
+            </time>
           </Link>
         )}
         {next && (
           <Link
-            className="flex items-center justify-end gap-3 rounded-xl border border-zinc-200 px-4 py-3 text-right hover:bg-zinc-50 sm:col-start-2"
+            className="col-start-2 flex flex-col gap-1 rounded-xl border border-zinc-200 px-2.5 py-3 text-right wrap-anywhere hover:bg-zinc-50 sm:px-4"
             to={href("/events/:eventSlug", { eventSlug: next.slug })}
             rel="next"
           >
-            <span className="wrap-anywhere">
-              <span className="block text-sm text-zinc-500">次のイベント</span>
-              <span className="block font-semibold">{next.title}</span>
-              <time className="block text-sm text-zinc-500" dateTime={next.date}>
-                {displayDateWithDayOfWeek(next.date)}
-              </time>
+            <span className="flex items-center justify-end gap-1 text-xs text-zinc-500 sm:text-sm">
+              <span>次のイベント</span>
+              <HiOutlineArrowRight aria-hidden="true" className="size-4 shrink-0" />
             </span>
-            <HiOutlineArrowRight aria-hidden="true" className="size-5 shrink-0" />
+            <span className="text-sm leading-snug font-semibold sm:text-base">{next.title}</span>
+            <time className="mt-auto text-xs text-zinc-500 sm:text-sm" dateTime={next.date}>
+              {displayDateWithDayOfWeek(next.date)}
+            </time>
           </Link>
         )}
         <Link
-          className="button mx-auto flex w-fit items-center gap-1.5 sm:col-span-2"
+          className="button col-span-2 mx-auto flex w-fit items-center gap-1.5"
           to={{ pathname: calendarMonthHref(m), hash: `#${d.toString()}` }}
         >
           <HiOutlineCalendarDays aria-hidden="true" className="size-5" />
