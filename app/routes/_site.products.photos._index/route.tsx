@@ -1,5 +1,4 @@
 import { Link, MetaFunction } from "react-router";
-import { pageBox, pageHeading } from "~/components/styles.ts";
 import { PHOTOS } from "~/features/products/photos.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import { ProductCard } from "../../components/ProductCard.tsx";
@@ -19,9 +18,9 @@ export const meta: MetaFunction = () => {
 
 export default function Index() {
   return (
-    <div className="container mx-auto text-gray-600">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>生写真</h1>
+    <div className="container mx-auto">
+      <section className="page-box px-4">
+        <h1 className="page-heading">生写真</h1>
 
         <ul className="mt-8 grid grid-cols-2 place-content-center gap-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
           {PHOTOS.map((photo) => (

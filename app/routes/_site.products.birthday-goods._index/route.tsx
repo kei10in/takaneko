@@ -1,7 +1,6 @@
 import { clsx } from "clsx";
 import { Link, MetaFunction } from "react-router";
 import { SquareCard } from "~/components/SquareCard.tsx";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { BirthdayGoods } from "~/features/products/birthdayGoods.ts";
 import { findMemberDescription } from "~/features/profile/members.ts";
 import { displayDate } from "~/utils/dateDisplay.ts";
@@ -23,10 +22,10 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   return (
     <div className="container mx-auto text-gray-600">
-      <section className={pageBox()}>
-        <h1 className={pageHeading("my-4 px-4")}>誕生日記念グッズ</h1>
+      <section className="page-box">
+        <h1 className="page-heading px-4">誕生日記念グッズ</h1>
 
-        <div className="space-y-2 px-4">
+        <div className="mt-4 px-4 leading-relaxed">
           <p>
             高嶺のなでしこ 2
             周年以降、各メンバーの誕生日にそれぞれのメンバーが企画した誕生日記念グッズが販売されています。
@@ -39,7 +38,7 @@ export default function Index() {
         </div>
 
         <section className="@container mt-8 px-4">
-          <h2 className={sectionHeading()}>誕生日記念グッズ 一覧</h2>
+          <h2 className="section-heading">誕生日記念グッズ 一覧</h2>
 
           <div
             className={clsx(
