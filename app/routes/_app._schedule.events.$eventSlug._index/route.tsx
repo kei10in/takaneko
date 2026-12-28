@@ -2,6 +2,8 @@ import { clsx } from "clsx";
 import { IconType } from "react-icons";
 import { BsCalendar3, BsPerson, BsPersonSlash } from "react-icons/bs";
 import {
+  HiOutlineArrowLeft,
+  HiOutlineArrowRight,
   HiOutlineArrowTopRightOnSquare,
   HiOutlineCalendarDays,
   HiOutlineClock,
@@ -89,11 +91,21 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
     throw new Response("", { status: 404 });
   }
 
-  return { slug: event.slug, eventMeta: event.meta };
+  const { previous, next } = await Events.importAdjacentEvents(event);
+
+  return {
+    slug: event.slug,
+    eventMeta: event.meta,
+    previous: previous && {
+      slug: previous.slug,
+      title: previous.meta.title ?? previous.meta.summary,
+    },
+    next: next && { slug: next.slug, title: next.meta.title ?? next.meta.summary },
+  };
 };
 
 export default function EventPage() {
-  const { slug, eventMeta } = useLoaderData<typeof loader>();
+  const { slug, eventMeta, previous, next } = useLoaderData<typeof loader>();
   const d = NaiveDate.parseUnsafe(eventMeta.date);
   const m = d.naiveMonth();
 
@@ -316,6 +328,42 @@ export default function EventPage() {
           <p>カレンダーに登録</p>
         </Link>
       </div>
+
+      <nav aria-label="イベントの移動" className="grid gap-3 px-4 pb-12 sm:grid-cols-2">
+        {previous && (
+          <Link
+            className="flex items-center gap-3 rounded-xl border border-zinc-200 px-4 py-3 hover:bg-zinc-50"
+            to={href("/events/:eventSlug", { eventSlug: previous.slug })}
+            rel="prev"
+          >
+            <HiOutlineArrowLeft aria-hidden="true" className="size-5 shrink-0" />
+            <span className="wrap-anywhere">
+              <span className="block text-sm text-zinc-500">前のイベント</span>
+              <span className="block font-semibold">{previous.title}</span>
+            </span>
+          </Link>
+        )}
+        {next && (
+          <Link
+            className="flex items-center justify-end gap-3 rounded-xl border border-zinc-200 px-4 py-3 text-right hover:bg-zinc-50 sm:col-start-2"
+            to={href("/events/:eventSlug", { eventSlug: next.slug })}
+            rel="next"
+          >
+            <span className="wrap-anywhere">
+              <span className="block text-sm text-zinc-500">次のイベント</span>
+              <span className="block font-semibold">{next.title}</span>
+            </span>
+            <HiOutlineArrowRight aria-hidden="true" className="size-5 shrink-0" />
+          </Link>
+        )}
+        <Link
+          className="button mx-auto flex w-fit items-center gap-1.5 sm:col-span-2"
+          to={{ pathname: calendarMonthHref(m), hash: `#${d.toString()}` }}
+        >
+          <HiOutlineCalendarDays aria-hidden="true" className="size-5" />
+          カレンダーに戻る
+        </Link>
+      </nav>
 
       {eventMeta.images.map((img, i) => (
         <ImagePreviewDialog
