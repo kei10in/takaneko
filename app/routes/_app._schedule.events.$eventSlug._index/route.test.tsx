@@ -71,6 +71,18 @@ it("前後のイベントに移動でき、表示中のイベントの日付へ�
   ).toBeTruthy();
 });
 
+it("前後のイベントのリンクにそれぞれの開催日を表示する", async () => {
+  renderEventPage(`/events/${encodeURIComponent("2025-07-09_オンライン個別お話し会_受付")}`);
+
+  const navigation = await screen.findByRole("navigation", { name: "イベントの移動" });
+  const links = within(navigation);
+  const previous = links.getByRole("link", { name: /前のイベント/u });
+  const next = links.getByRole("link", { name: /次のイベント/u });
+
+  expect(within(previous).getByText("2025年07月08日 (火)")).toBeTruthy();
+  expect(within(next).getByText("2025年07月10日 (木)")).toBeTruthy();
+});
+
 it("最初のイベントでは次のイベントとカレンダーへのリンクを表示する", async () => {
   renderEventPage(`/events/${encodeURIComponent("2022-08-07_TOKYO IDOL FESTIVAL 2022")}`);
 

@@ -99,8 +99,13 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
     previous: previous && {
       slug: previous.slug,
       title: previous.meta.title ?? previous.meta.summary,
+      date: previous.meta.date,
     },
-    next: next && { slug: next.slug, title: next.meta.title ?? next.meta.summary },
+    next: next && {
+      slug: next.slug,
+      title: next.meta.title ?? next.meta.summary,
+      date: next.meta.date,
+    },
   };
 };
 
@@ -340,6 +345,9 @@ export default function EventPage() {
             <span className="wrap-anywhere">
               <span className="block text-sm text-zinc-500">前のイベント</span>
               <span className="block font-semibold">{previous.title}</span>
+              <time className="block text-sm text-zinc-500" dateTime={previous.date}>
+                {displayDateWithDayOfWeek(previous.date)}
+              </time>
             </span>
           </Link>
         )}
@@ -352,6 +360,9 @@ export default function EventPage() {
             <span className="wrap-anywhere">
               <span className="block text-sm text-zinc-500">次のイベント</span>
               <span className="block font-semibold">{next.title}</span>
+              <time className="block text-sm text-zinc-500" dateTime={next.date}>
+                {displayDateWithDayOfWeek(next.date)}
+              </time>
             </span>
             <HiOutlineArrowRight aria-hidden="true" className="size-5 shrink-0" />
           </Link>
