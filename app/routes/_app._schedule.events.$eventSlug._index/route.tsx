@@ -180,14 +180,15 @@ export default function EventPage() {
               </FieldWithIcon>
             )}
 
-            {(eventMeta.category == EventType.TV || eventMeta.category == EventType.RADIO) &&
-              eventMeta.start && (
+            {eventMeta.category == EventType.TV ||
+              eventMeta.category == EventType.RADIO ||
+              (eventMeta.category == EventType.STREAMING && eventMeta.start && (
                 <FieldWithIcon className="px-5" icon={HiOutlineClock}>
                   <p>
                     {eventMeta.start} 〜 {eventMeta.end}
                   </p>
                 </FieldWithIcon>
-              )}
+              ))}
 
             {eventMeta.location && (
               <FieldWithIcon className="px-5" icon={HiOutlineMapPin}>
