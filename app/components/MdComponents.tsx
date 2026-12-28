@@ -20,10 +20,7 @@ export const components: Components = {
   },
 
   h1: ({ children, ...props }) => (
-    <h1
-      className="mt-6 mb-4 border-b border-gray-200 pb-1 text-[2rem] leading-tight font-semibold"
-      {...props}
-    >
+    <h1 className="page-heading mt-6 mb-4 border-b border-gray-200 pb-1" {...props}>
       {children}
     </h1>
   ),
@@ -33,7 +30,7 @@ export const components: Components = {
       <h2
         className={clsx(
           className,
-          "mt-6 mb-4 border-b border-gray-200 pb-1 text-2xl leading-tight font-semibold",
+          "section-heading mt-6 mb-4 border-b border-gray-200",
           "[&.sr-only]:m-0 [&.sr-only]:size-0 [&.sr-only]:overflow-hidden [&.sr-only]:border-0 [&.sr-only]:p-0 [&.sr-only]:whitespace-nowrap",
         )}
         {...rest}
