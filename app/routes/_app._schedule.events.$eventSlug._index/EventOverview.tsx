@@ -23,7 +23,7 @@ export const EventOverview: React.FC<Props> = (props: Props) => {
     <Fragment>
       {timetables.length > 0 && (
         <section>
-          <h2 className="mt-6 mb-4 border-b border-gray-200 pb-1 text-2xl leading-tight font-semibold">
+          <h2 className="section-heading mt-6 mb-4 border-b border-gray-200 pb-1">
             タイムテーブル
           </h2>
           {timetables.map((tt, i) => {
@@ -58,9 +58,7 @@ export const EventOverview: React.FC<Props> = (props: Props) => {
 
       {showMerchandise(goods) && (
         <section>
-          <h2 className="mt-6 mb-4 border-b border-gray-200 pb-1 text-2xl leading-tight font-semibold">
-            物販情報
-          </h2>
+          <h2 className="section-heading mt-6 mb-4 border-b border-gray-200 pb-1">物販情報</h2>
 
           {goods?.time && (
             <div className="mt-0 mb-2 flex items-center gap-2 px-1">

@@ -287,9 +287,7 @@ export default function EventPage() {
 
         {eventMeta.links.length > 0 && (
           <section>
-            <h2 className="mt-6 mb-4 border-b border-gray-200 pb-1 text-2xl leading-tight font-semibold">
-              リンク
-            </h2>
+            <h2 className="section-heading mt-6 mb-4 border-b border-gray-200 pb-1">リンク</h2>
             <ul className="mt-1 mb-3 list-disc space-y-1 pl-8 text-base leading-snug">
               {eventMeta.links.map((link, i) => (
                 <li key={i} className="my-0 marker:text-gray-400">
