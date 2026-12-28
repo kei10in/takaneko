@@ -1,20 +1,4 @@
-import { ClassValue, clsx } from "clsx";
-
-export const pageBox = (...args: ClassValue[]) => {
-  return clsx("py-12", ...args);
-};
-
-export const pageColumnBox = (...args: ClassValue[]) => {
-  return clsx("py-8", ...args);
-};
-
-export const pageHeading = (...args: ClassValue[]) => {
-  return clsx("text-3xl font-semibold text-nadeshiko-800", ...args);
-};
-
-export const sectionHeading = (...args: ClassValue[]) => {
-  return clsx("text-2xl text-zinc-600", ...args);
-};
+import { clsx } from "clsx";
 
 export const dialogBackdropStyle = () => {
   return clsx(
