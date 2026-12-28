@@ -1,4 +1,5 @@
-import { Field, Label, Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { Field } from "@base-ui/react/field";
+import { Popover } from "@base-ui/react/popover";
 import { Fragment, useMemo } from "react";
 import { BsGear } from "react-icons/bs";
 import { HiOutlineMusicalNote } from "react-icons/hi2";
@@ -42,31 +43,42 @@ export const Setlist: React.FC<Props> = (props: Props) => {
             {songCount} 曲
           </p>
           <div className="flex items-center gap-1">
-            <Popover>
-              <PopoverButton className="h-8 w-8 rounded-md p-2 text-gray-600 hover:bg-gray-100">
-                <BsGear />
-              </PopoverButton>
-              <PopoverPanel anchor={{ to: "bottom" }} className="w-60 p-4">
-                <div className="rounded-lg border border-gray-100 bg-white shadow-lg">
-                  <div className="divide-y divide-gray-100 px-2">
-                    <Field className="flex items-center gap-1 px-2 py-2 select-none">
-                      <Label className="flex-1 text-sm text-gray-600">曲順を含める</Label>
+            <Popover.Root>
+              <Popover.Trigger
+                aria-label="コピー設定"
+                className="h-8 w-8 rounded-md p-2 text-gray-600 hover:bg-gray-100"
+              >
+                <BsGear aria-hidden="true" />
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Positioner side="bottom" className="z-20 w-60 p-4">
+                  <Popover.Popup
+                    initialFocus={false}
+                    aria-label="コピー設定"
+                    className="divide-y divide-gray-100 rounded-lg border border-gray-100 bg-white px-2 shadow-lg"
+                  >
+                    <Field.Root className="flex items-center gap-1 px-2 py-2 select-none">
+                      <Field.Label className="flex-1 text-sm text-gray-600">
+                        曲順を含める
+                      </Field.Label>
                       <Switch
                         checked={copyWithOrder}
                         onChange={(checked) => updateCopySettings({ copyWithOrder: checked })}
                       />
-                    </Field>
-                    <Field className="flex items-center gap-1 px-2 py-2 select-none">
-                      <Label className="flex-1 text-sm text-gray-600">MC を含める</Label>
+                    </Field.Root>
+                    <Field.Root className="flex items-center gap-1 px-2 py-2 select-none">
+                      <Field.Label className="flex-1 text-sm text-gray-600">
+                        MC を含める
+                      </Field.Label>
                       <Switch
                         checked={copyWithMC}
                         onChange={(checked) => updateCopySettings({ copyWithMC: checked })}
                       />
-                    </Field>
-                  </div>
-                </div>
-              </PopoverPanel>
-            </Popover>
+                    </Field.Root>
+                  </Popover.Popup>
+                </Popover.Positioner>
+              </Popover.Portal>
+            </Popover.Root>
             <CopyButton data={setlistText} />
           </div>
         </div>

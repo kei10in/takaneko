@@ -250,33 +250,43 @@ describe("セットリストのモーダル", () => {
     expect(within(dialog).getByText("イベント出演")).toBeTruthy();
   });
 
-  it("Drawerの上でコピー設定を操作し、Escapeでは設定だけを閉じる", async () => {
+  it("Drawerの上でコピー設定を操作し、Escapeや外側のクリックで設定だけを閉じる", async () => {
     await setup();
     fireEvent.click(screen.getByRole("link", { name: /ライブ B/u }));
     const drawer = await screen.findByRole("dialog", { name: "セットリスト" });
-    const settingsButton = within(drawer).getByRole("button", { expanded: false });
+    const settingsButton = within(drawer).getByRole("button", { name: "コピー設定" });
+    settingsButton.focus();
     fireEvent.click(settingsButton);
 
-    const details = within(drawer);
-    const orderSwitch = await details.findByRole("switch", { name: "曲順を含める" });
-    const mcSwitch = details.getByRole("switch", { name: "MC を含める" });
-    expect(details.getByRole("region", { name: "曲のリスト" }).contains(orderSwitch)).toBe(false);
+    const settings = within(await screen.findByRole("dialog", { name: "コピー設定" }));
+    const orderSwitch = settings.getByRole("switch", { name: "曲順を含める" });
+    const mcSwitch = settings.getByRole("switch", { name: "MC を含める" });
+    expect(document.activeElement).toBe(settingsButton);
     const initialOrder = orderSwitch.getAttribute("aria-checked");
     const initialMC = mcSwitch.getAttribute("aria-checked");
 
     orderSwitch.focus();
     expect(document.activeElement).toBe(orderSwitch);
-    fireEvent.click(details.getByText("曲順を含める"));
+    fireEvent.click(settings.getByText("曲順を含める"));
     expect(orderSwitch.getAttribute("aria-checked")).not.toBe(initialOrder);
-    fireEvent.click(details.getByText("MC を含める"));
+    fireEvent.click(settings.getByText("MC を含める"));
     expect(mcSwitch.getAttribute("aria-checked")).not.toBe(initialMC);
     fireEvent.click(orderSwitch);
     fireEvent.click(mcSwitch);
 
     fireEvent.keyDown(mcSwitch, { key: "Escape", code: "Escape" });
-    await waitFor(() => expect(details.queryByRole("switch")).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "コピー設定" })).toBeNull());
     expect(screen.getByRole("dialog", { name: "セットリスト" })).toBe(drawer);
     await waitFor(() => expect(document.activeElement).toBe(settingsButton));
+
+    fireEvent.click(settingsButton);
+    await screen.findByRole("dialog", { name: "コピー設定" });
+    const eventHeading = getSelectedEventHeading("ライブ B");
+    fireEvent.pointerDown(eventHeading, { button: 0, pointerType: "mouse" });
+    fireEvent.pointerUp(eventHeading, { button: 0, pointerType: "mouse" });
+    fireEvent.click(eventHeading, { button: 0 });
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "コピー設定" })).toBeNull());
+    expect(screen.getByRole("dialog", { name: "セットリスト" })).toBe(drawer);
   });
 
   it("別のライブへスワイプした後に戻ると、そのライブの曲リストの位置を復元する", async () => {

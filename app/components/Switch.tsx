@@ -1,4 +1,4 @@
-import { Switch as HeadlessSwitch } from "@headlessui/react";
+import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { clsx } from "clsx";
 
 interface Props {
@@ -9,24 +9,26 @@ interface Props {
 
 export const Switch: React.FC<Props> = ({ checked, onChange, name }: Props) => {
   return (
-    <HeadlessSwitch
+    <BaseSwitch.Root
+      nativeButton
+      render={(props) => <button {...props} type="button" />}
       className={clsx(
-        "group flex w-9.5 flex-none cursor-pointer overflow-hidden rounded-full p-0.5 transition-colors ease-in-out",
-        "focus:not-data-focus:outline-none data-focus:outline data-focus:outline-white",
+        "flex w-9.5 flex-none cursor-pointer overflow-hidden rounded-full p-0.5 transition-colors ease-in-out",
+        "focus:outline-none focus-visible:outline focus-visible:outline-white",
         "bg-gray-200 data-checked:bg-nadeshiko-800",
         "text-left data-checked:text-right",
       )}
       checked={checked}
-      onChange={onChange}
+      onCheckedChange={onChange}
       name={name}
     >
-      <span
+      <BaseSwitch.Thumb
         aria-hidden="true"
         className={clsx(
           "pointer-events-none inline-block size-5 rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
-          "translate-x-0 group-data-checked:translate-x-3.5",
+          "translate-x-0 data-checked:translate-x-3.5",
         )}
       />
-    </HeadlessSwitch>
+    </BaseSwitch.Root>
   );
 };
