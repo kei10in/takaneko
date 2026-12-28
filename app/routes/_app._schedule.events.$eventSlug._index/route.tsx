@@ -305,19 +305,17 @@ export default function EventPage() {
         )}
       </article>
 
-      <Link
-        className="mx-auto my-10 block w-fit rounded-md border border-nadeshiko-500 bg-nadeshiko-100 px-3 py-1"
-        to={eventIcsFile(slug).href}
-        reloadDocument
-        discover="none"
-      >
-        <div className="flex items-center gap-1 text-nadeshiko-800">
-          <span>
-            <BsCalendar3 className="h-5 w-5" />
-          </span>
-          <span>カレンダーに登録</span>
-        </div>
-      </Link>
+      <div className="my-20 px-4">
+        <Link
+          className="button mx-auto flex w-fit items-center gap-1.5"
+          to={eventIcsFile(slug).href}
+          reloadDocument
+          discover="none"
+        >
+          <BsCalendar3 className="h-5 w-5" />
+          <p>カレンダーに登録</p>
+        </Link>
+      </div>
 
       {eventMeta.images.map((img, i) => (
         <ImagePreviewDialog
