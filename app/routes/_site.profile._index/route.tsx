@@ -3,7 +3,6 @@ import { FaTiktok } from "react-icons/fa6";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import { SiBereal, SiBilibili, SiSinaweibo, SiTiktok, SiXiaohongshu } from "react-icons/si";
 import { Link, MetaFunction } from "react-router";
-import { pageBox } from "~/components/styles.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import { CurrentMembers } from "../../features/profile/members.ts";
 import { MemberIdCard } from "../_site.members._index/MemberIdCard.tsx";
@@ -69,8 +68,8 @@ const ChineseSocialMedia = [
 export default function Index() {
   return (
     <div className="container mx-auto lg:max-w-5xl">
-      <section className={pageBox("my-8 px-4")}>
-        <h1 className={"page-heading mb-6"}>プロフィール</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading mb-6">プロフィール</h1>
 
         <div className="mt-12 space-y-24">
           <section className="space-y-8">

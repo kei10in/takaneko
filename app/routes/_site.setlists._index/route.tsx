@@ -12,7 +12,7 @@ import {
 import { Link, MetaFunction, ShouldRevalidateFunctionArgs, useLoaderData } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { CheckboxFilter } from "~/components/CheckboxFilter.tsx";
-import { dialogBackdropStyle, pageBox } from "~/components/styles.ts";
+import { dialogBackdropStyle } from "~/components/styles.ts";
 import { XMarkButton } from "~/components/XMarkButton.tsx";
 import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
 import { liveCategories, LiveCategoryEnum } from "~/features/events/LiveCategory.ts";
@@ -159,7 +159,7 @@ export default function Component() {
 
   return (
     <div className="container mx-auto lg:max-w-5xl">
-      <section className={pageBox("my-8 px-4")}>
+      <section className="page-box px-4">
         <div>
           <h1 className="page-heading mb-6">セットリスト</h1>
 

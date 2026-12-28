@@ -1,5 +1,4 @@
 import { MetaFunction } from "react-router";
-import { pageBox } from "~/components/styles.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import { CurrentMembers, FormerMembers } from "../../features/profile/members.ts";
 import { MemberIdCard } from "./MemberIdCard.tsx";
@@ -19,7 +18,7 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   return (
     <div className="container mx-auto my-8 lg:max-w-5xl">
-      <section className={pageBox("space-y-16 px-4")}>
+      <section className="page-box space-y-16 px-4">
         <h1 className="page-heading mb-6">メンバー</h1>
 
         <ul className="flex flex-wrap justify-center gap-4">
