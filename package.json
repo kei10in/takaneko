@@ -50,7 +50,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@fast-csv/format": "^6.2.1",
     "@googleapis/youtube": "^42.0.0",
     "@mdx-js/mdx": "^3.1.1",
@@ -72,7 +72,7 @@
     "@types/twitter-text": "^3.1.10",
     "@types/ua-parser-js": "^0.7.39",
     "canvas": "^3.2.5",
-    "cf": "^1.1.0",
+    "cf": "^1.2.0",
     "cli-progress": "^3.12.0",
     "commander": "^15.1.0",
     "embla-carousel": "9.0.0-rc04",
