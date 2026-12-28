@@ -52,6 +52,9 @@ const formatCoPerformers = (song: SongSegment, members: MemberId[]): string => {
   if (song.performers?.some(isTakanekoGroupPerformer)) {
     return [...coPerformerTexts, "高嶺のなでしこ"].join("、");
   }
+  if (members.length === 0) {
+    return coPerformerTexts.join("、");
+  }
   return [...coPerformerTexts, `高嶺のなでしこ (${members.join("、")})`].join("、");
 };
 

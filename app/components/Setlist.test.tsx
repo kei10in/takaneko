@@ -33,7 +33,7 @@ describe("Setlist", () => {
     expect(within(items[4]).queryByText(/^(Cover|コラボ|楽曲交換|共演)$/u)).toBeNull();
   });
 
-  it("ゲスト共演でも明記されたたかねこのメンバーを出演者名に含める", () => {
+  it("コラボとゲスト共演の出演者欄に明記されたたかねこのメンバーを含める", () => {
     render(
       <MemoryRouter>
         <Setlist
@@ -47,7 +47,7 @@ describe("Setlist", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("ハコニワリリィ (Hanon)、葉月紗蘭")).toBeTruthy();
+    expect(screen.getByText("ハコニワリリィ (Hanon)、高嶺のなでしこ (葉月紗蘭)")).toBeTruthy();
     expect(screen.getByText("葉月紗蘭、ゲスト: ハコニワリリィ (Hanon)")).toBeTruthy();
     expect(screen.getByText("東山恵里沙、ゲスト: ハコニワリリィ (Kotoha)")).toBeTruthy();
   });
@@ -102,7 +102,7 @@ describe("Setlist", () => {
     const item = within(screen.getByRole("listitem"));
     const title = item.getByText("初恋のひと。");
     const performers = item.getByText(
-      "TEAM SHACHI (秋本帆華、咲良菜緒、坂本遥奈)、FRUITS ZIPPER (櫻井優衣)、橋本桃呼、東山恵里沙、日向端ひな、星谷美来、松本ももな、籾山ひめり",
+      "TEAM SHACHI (秋本帆華、咲良菜緒、坂本遥奈)、FRUITS ZIPPER (櫻井優衣)、高嶺のなでしこ (橋本桃呼、東山恵里沙、日向端ひな、星谷美来、松本ももな、籾山ひめり)",
     );
     expect(
       title.compareDocumentPosition(performers) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -160,12 +160,12 @@ describe("Setlist", () => {
   it.each([
     ["全員", "全員"],
     ["TEAM SHACHI、Kotoha", "TEAM SHACHI、Kotoha"],
-    ["Kotoha; 0: A; 葉月紗蘭; 0: B", "Kotoha、0 (A、B)、葉月紗蘭"],
-    ["高嶺のなでしこ、TEAM SHACHI", "高嶺のなでしこ、TEAM SHACHI"],
-    ["高嶺のなでしこ: 葉月紗蘭; TEAM SHACHI", "TEAM SHACHI、葉月紗蘭"],
+    ["Kotoha; 0: A; 葉月紗蘭; 0: B", "Kotoha、0 (A、B)、高嶺のなでしこ (葉月紗蘭)"],
+    ["高嶺のなでしこ、TEAM SHACHI", "TEAM SHACHI、高嶺のなでしこ"],
+    ["高嶺のなでしこ: 葉月紗蘭; TEAM SHACHI", "TEAM SHACHI、高嶺のなでしこ (葉月紗蘭)"],
     [
       "ハコニワリリィ: Hanon; 葉月紗蘭; ハコニワリリィ: Kotoha",
-      "ハコニワリリィ (Hanon、Kotoha)、葉月紗蘭",
+      "ハコニワリリィ (Hanon、Kotoha)、高嶺のなでしこ (葉月紗蘭)",
     ],
   ])("出演者が「%s」のとき出演者欄に「%s」と表示する", (performers, performerText) => {
     render(
