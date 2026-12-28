@@ -3,7 +3,6 @@ import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import { Link } from "react-router";
 import { TwitterHashTag } from "~/components/TwitterHashTag.tsx";
 import { MemberDescription } from "~/features/profile/types.ts";
-import { sectionHeading } from "./styles.ts";
 
 interface Props {
   profile: MemberDescription;
@@ -117,7 +116,7 @@ export const MemberProfile: React.FC<Props> = (props: Props) => {
       </div>
 
       <section className="mt-12 px-4">
-        <h2 className={sectionHeading("mb-4 text-center")}>SNS</h2>
+        <h2 className="section-heading mb-4 text-center">SNS</h2>
         <ul className="flex flex-wrap justify-center gap-4 text-black">
           <li>
             <Link

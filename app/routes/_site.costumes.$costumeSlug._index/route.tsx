@@ -12,7 +12,6 @@ import { Fragment } from "react/jsx-runtime";
 import useSWR from "swr";
 import { Breadcrumb } from "~/components/Breadcrumb.tsx";
 import { ImagePreviewDialog } from "~/components/ImagePreviewDialog.tsx";
-import { sectionHeading } from "~/components/styles.ts";
 import { AllCostumes } from "~/features/costumes/costumes.ts";
 import { getLiveCategory, liveCategoryColor } from "~/features/events/LiveCategory.ts";
 import { LivesForCostume } from "~/features/stats/costumes/lives.ts";
@@ -101,9 +100,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
           <h1 className="page-heading mb-6">{costume.name}</h1>
 
           <section className="mt-8">
-            <h2
-              className={sectionHeading("sticky top-0 bg-white/90 py-2 lg:top-(--header-height)")}
-            >
+            <h2 className="section-heading sticky top-0 bg-white/90 py-2 lg:top-(--header-height)">
               <span className="flex items-center gap-2">
                 <BsMicFill className="inline-block text-gray-400" />
                 <span>ライブ</span>
@@ -167,9 +164,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
           </section>
 
           <section className="mt-8">
-            <h2
-              className={sectionHeading("sticky top-0 bg-white/90 py-2 lg:top-(--header-height)")}
-            >
+            <h2 className="section-heading sticky top-0 bg-white/90 py-2 lg:top-(--header-height)">
               <span className="flex items-center gap-2">
                 <BsPeopleFill className="inline-block text-gray-400" />
                 <span>対面イベント</span>
@@ -228,9 +223,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
 
           {galleryImages.length > 0 && (
             <section className="mt-8">
-              <h2
-                className={sectionHeading("sticky top-0 bg-white/90 py-2 lg:top-(--header-height)")}
-              >
+              <h2 className="section-heading sticky top-0 bg-white/90 py-2 lg:top-(--header-height)">
                 <span className="flex items-center gap-2">
                   <BsCameraFill className="inline-block text-gray-400" />
                   <span>ギャラリー</span>

@@ -1,5 +1,4 @@
 import { MetaFunction } from "react-router";
-import { sectionHeading } from "~/components/styles.ts";
 import { AllMvCostumes } from "~/features/costumes/costumesMv.ts";
 import { AllSpecialCostumes } from "~/features/costumes/costumesSpecial.ts";
 import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
@@ -32,7 +31,7 @@ export default function Index() {
 
         {COSTUME_CATEGORIES.map((category) => (
           <section className="mt-8" key={category.title}>
-            <h2 className={sectionHeading()}>{category.title}</h2>
+            <h2 className="section-heading">{category.title}</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
               {category.costumes.map((costume) => (
                 <li key={costume.name}>
@@ -44,7 +43,7 @@ export default function Index() {
         ))}
 
         <section className="mt-8 space-y-4">
-          <h2 className={sectionHeading()}>スペシャル衣装</h2>
+          <h2 className="section-heading">スペシャル衣装</h2>
           <p>
             スペシャル衣装は、ステージ衣装や制服衣装、MV 衣装、T
             シャツ衣装などのカテゴリに分類されない衣装です。

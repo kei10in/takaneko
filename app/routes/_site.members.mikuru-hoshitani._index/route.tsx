@@ -1,7 +1,6 @@
 import { FaInstagram } from "react-icons/fa6";
 import { Link, MetaFunction } from "react-router";
 import { MemberProfile } from "~/components/MemberProfile.tsx";
-import { sectionHeading } from "~/components/styles.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import { MikuruHoshitani } from "../../features/profile/members.ts";
 
@@ -20,7 +19,7 @@ export default function Index() {
     <div className="container mx-auto">
       <MemberProfile profile={MikuruHoshitani}>
         <section className="mt-12 px-4">
-          <h2 className={sectionHeading("mb-4 text-center")}>Link</h2>
+          <h2 className="section-heading mb-4 text-center">Link</h2>
           <div>
             <Link className="block" to="https://www.instagram.com/min.0o6/">
               <div className="flex h-28 gap-2 bg-white shadow-sm">
@@ -34,7 +33,7 @@ export default function Index() {
                   <p className="flex-none text-sm font-bold text-gray-600">
                     旧インスタグラム アカウント
                   </p>
-                  <p className="line-clamp-2 h-[2rem] text-xs text-gray-400">
+                  <p className="line-clamp-2 h-8 text-xs text-gray-400">
                     2022年12月まではこちらのアカウントが使われていました。
                   </p>
                 </div>

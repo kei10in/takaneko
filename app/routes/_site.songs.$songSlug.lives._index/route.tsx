@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import { BsMicFill } from "react-icons/bs";
-import { sectionHeading } from "~/components/styles.ts";
 import { OgpSiteName } from "~/constants.ts";
 import { canonicalUrl } from "~/metadata/canonicalUrl.ts";
 import { useSongOutletContext } from "~/routes/_site.songs.$songSlug/useSongOutletContext.ts";
@@ -45,7 +44,7 @@ export default function Component() {
 
   return (
     <section className="mt-8 px-4">
-      <h2 className={sectionHeading("sticky top-0 z-10 bg-white/90 py-2 lg:top-(--header-height)")}>
+      <h2 className="section-heading sticky top-0 z-10 bg-white/90 py-2 lg:top-(--header-height)">
         <span className="flex items-center gap-2">
           <BsMicFill className="inline-block text-gray-400" />
           <span>ライブ</span>

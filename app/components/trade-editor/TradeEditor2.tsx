@@ -32,12 +32,7 @@ import { convertToTradeText } from "~/features/tradeSummaries/tradeText.ts";
 import { RandomGoodsList } from "~/routes/_app.trade/RandomGoodsList.tsx";
 import { shouldUseWebShareApi } from "~/utils/browser/webShareApi.ts";
 import { CopyButton } from "../CopyButton.tsx";
-import {
-  dialogBackdropStyle,
-  dialogBaseStyle,
-  dialogPanelStyle,
-  sectionHeading,
-} from "../styles.ts";
+import { dialogBackdropStyle, dialogBaseStyle, dialogPanelStyle } from "../styles.ts";
 import { XMarkButton } from "../XMarkButton.tsx";
 import { EmojiPanel } from "./EmojiPanel.tsx";
 import { HtmlTradeImage } from "./HtmlTradeImage.tsx";
@@ -201,7 +196,7 @@ export const TradeEditor2: React.FC<Props> = (props: Props) => {
 
             {relativeItems.length > 0 && (
               <section className="mx-auto mt-8 mb-8 max-w-3xl">
-                <h2 className={sectionHeading()}>関連アイテム</h2>
+                <h2 className="section-heading">関連アイテム</h2>
                 <div className="mt-4 px-2">
                   <RandomGoodsList items={relativeItems} />
                 </div>

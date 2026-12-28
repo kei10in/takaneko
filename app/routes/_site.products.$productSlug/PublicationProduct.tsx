@@ -3,7 +3,6 @@ import { BsBook } from "react-icons/bs";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ImagePreviewDialog } from "~/components/ImagePreviewDialog.tsx";
 import { ImageSlide } from "~/components/ImageSlide.tsx";
-import { sectionHeading } from "~/components/styles.ts";
 import { presentMembers } from "~/features/profile/profile.ts";
 import { Publication } from "~/features/publications/types.ts";
 import { displayDate } from "~/utils/dateDisplay.ts";
@@ -117,7 +116,7 @@ export default function PublicationProduct(props: Props) {
 
         {product.links != undefined && product.links.length > 0 && (
           <section className="space-y-2">
-            <h2 className={sectionHeading()}>リンク</h2>
+            <h2 className="section-heading">リンク</h2>
             <ul className="list-disc pl-6">
               {product.links?.map((link, i) => {
                 return (

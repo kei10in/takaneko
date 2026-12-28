@@ -6,7 +6,6 @@ import {
   BsPencilSquare,
   BsTrash,
 } from "react-icons/bs";
-import { sectionHeading } from "~/components/styles.ts";
 import { shouldUseWebShareApi } from "~/utils/browser/webShareApi.ts";
 
 const showShareButton = shouldUseWebShareApi();
@@ -70,7 +69,7 @@ const tools = [
 export function TradeInstructions() {
   return (
     <section className="mt-12 px-4">
-      <h2 className={sectionHeading("my-4")}>使い方</h2>
+      <h2 className="section-heading my-4">使い方</h2>
 
       <p>ツールを選んで、アイテムをタップします。</p>
       <ul className="my-4 list-disc space-y-1 pl-6 marker:text-gray-300">

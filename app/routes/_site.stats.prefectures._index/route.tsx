@@ -2,7 +2,6 @@ import { useLoaderData } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { Breadcrumb } from "~/components/Breadcrumb.tsx";
 import { BarChart } from "~/components/charts/BarChart.tsx";
-import { pageBox, pageHeading } from "~/components/styles.ts";
 import { PrefectureStatsData } from "~/features/stats/prefectures/prefectureStatsData.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import type { Route } from "./+types/route.ts";
@@ -49,8 +48,8 @@ export default function Component() {
         />
       </div>
 
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>都道府県別ライブ開催数</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">都道府県別ライブ開催数</h1>
 
         <p className="mt-8 text-sm">
           各都道府県でのライブ開催回数を集計したグラフです。東京は除外しています。
