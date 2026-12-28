@@ -106,6 +106,10 @@
     @apply mt-12 mb-24;
   }
 
+  .page-column-box {
+    @apply mt-12 mb-24;
+  }
+
   .page-heading {
     @apply text-4xl;
   }
