@@ -1,5 +1,7 @@
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { NaiveMonth } from "~/utils/datetime/NaiveMonth.ts";
+import { stem } from "~/utils/string.ts";
+import { compareEventMeta } from "./eventMeta.ts";
 import {
   EventModule,
   importEventModule,
@@ -60,6 +62,54 @@ export class EventRepository {
     });
 
     return result;
+  };
+
+  importAdjacentEventModules = async (
+    event: EventModule,
+  ): Promise<{ previous: EventModule | undefined; next: EventModule | undefined }> => {
+    const importInCalendarOrder = async (date: string) => {
+      const events = await this.importEventModulesByDate(NaiveDate.parseUnsafe(date));
+      return events.toSorted((a, b) => compareEventMeta(a.meta, b.meta));
+    };
+
+    const date = event.meta.date;
+    const sameDay = await importInCalendarOrder(date);
+    const eventIndex = sameDay.findIndex(({ slug }) => slug === event.slug);
+    const previous = eventIndex > 0 ? sameDay.at(eventIndex - 1) : undefined;
+    const next = sameDay.at(eventIndex + 1);
+    if (previous != undefined && next != undefined) {
+      return { previous, next };
+    }
+
+    // ファイル名と開催日が一致するため、イベントがない日を読み込まずに飛ばせる。
+    const dates = [
+      ...new Set(Object.keys(this.modules).map((filename) => stem(filename).split("_", 1)[0])),
+    ].toSorted();
+    const dateIndex = dates.indexOf(date);
+
+    const findNeighbor = async (
+      sameDayNeighbor: EventModule | undefined,
+      days: string[],
+      index: number,
+    ) => {
+      if (sameDayNeighbor != undefined) {
+        return sameDayNeighbor;
+      }
+
+      // 候補日に有効なイベントがなければ、その次の候補日を調べる。
+      for (const day of days) {
+        const neighbor = (await importInCalendarOrder(day)).at(index);
+        if (neighbor != undefined) {
+          return neighbor;
+        }
+      }
+    };
+
+    const [previousEvent, nextEvent] = await Promise.all([
+      findNeighbor(previous, dates.slice(0, dateIndex).toReversed(), -1),
+      findNeighbor(next, dates.slice(dateIndex + 1), 0),
+    ]);
+    return { previous: previousEvent, next: nextEvent };
   };
 
   importEventModuleBySlug = async (slug: string): Promise<EventModule | undefined> => {

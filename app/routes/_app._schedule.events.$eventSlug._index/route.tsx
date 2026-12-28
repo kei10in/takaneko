@@ -2,6 +2,8 @@ import { clsx } from "clsx";
 import { IconType } from "react-icons";
 import { BsCalendar3, BsPerson, BsPersonSlash } from "react-icons/bs";
 import {
+  HiChevronLeft,
+  HiChevronRight,
   HiOutlineArrowTopRightOnSquare,
   HiOutlineCalendarDays,
   HiOutlineClock,
@@ -89,11 +91,17 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
     throw new Response("", { status: 404 });
   }
 
-  return { slug: event.slug, eventMeta: event.meta };
+  const { previous, next } = await Events.importAdjacentEventModules(event);
+  return {
+    slug: event.slug,
+    eventMeta: event.meta,
+    previousSlug: previous?.slug,
+    nextSlug: next?.slug,
+  };
 };
 
 export default function EventPage() {
-  const { slug, eventMeta } = useLoaderData<typeof loader>();
+  const { slug, eventMeta, previousSlug, nextSlug } = useLoaderData<typeof loader>();
   const d = NaiveDate.parseUnsafe(eventMeta.date);
   const m = d.naiveMonth();
 
@@ -318,6 +326,37 @@ export default function EventPage() {
           <span>カレンダーに登録</span>
         </div>
       </Link>
+
+      <nav
+        aria-label="イベントの移動"
+        className="mx-4 mb-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-zinc-200 pt-4 text-sm text-zinc-700"
+      >
+        {previousSlug != undefined && (
+          <Link
+            to={href("/events/:eventSlug", { eventSlug: previousSlug })}
+            className="inline-flex items-center gap-1 px-1 py-2 hover:underline"
+          >
+            <HiChevronLeft className="size-4" aria-hidden />
+            前のイベント
+          </Link>
+        )}
+        <Link
+          to={`${calendarMonthHref(m)}#${d.toString()}`}
+          className="inline-flex items-center gap-1 px-1 py-2 hover:underline"
+        >
+          <HiOutlineCalendarDays className="size-4" aria-hidden />
+          カレンダーに戻る
+        </Link>
+        {nextSlug != undefined && (
+          <Link
+            to={href("/events/:eventSlug", { eventSlug: nextSlug })}
+            className="inline-flex items-center gap-1 px-1 py-2 hover:underline"
+          >
+            次のイベント
+            <HiChevronRight className="size-4" aria-hidden />
+          </Link>
+        )}
+      </nav>
 
       {eventMeta.images.map((img, i) => (
         <ImagePreviewDialog
