@@ -1,7 +1,7 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { Checkbox } from "@headlessui/react";
 import { clsx } from "clsx";
-import { useCallback, useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import {
   HiAdjustmentsHorizontal,
   HiChevronRight,
@@ -9,37 +9,26 @@ import {
   HiOutlineCalendarDays,
   HiXMark,
 } from "react-icons/hi2";
-import {
-  Link,
-  MetaFunction,
-  ShouldRevalidateFunctionArgs,
-  useLoaderData,
-  useSearchParams,
-} from "react-router";
+import { Link, MetaFunction, ShouldRevalidateFunctionArgs, useLoaderData } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { CheckboxFilter } from "~/components/CheckboxFilter.tsx";
 import { dialogBackdropStyle, pageBox } from "~/components/styles.ts";
 import { XMarkButton } from "~/components/XMarkButton.tsx";
 import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
-import type { LiveCategory } from "~/features/events/LiveCategory.ts";
+import { liveCategories, LiveCategoryEnum } from "~/features/events/LiveCategory.ts";
 import { filterSetlistEvents } from "~/features/setlists/filterSetlistEvents.ts";
 import { SetlistEvents } from "~/features/setlists/searchData.ts";
-import {
-  defaultSetlistSearchFilters,
-  SetlistLiveFilters,
-  SetlistSearchFilters,
-  SetlistYearFilters,
-} from "~/features/setlists/searchFilters.ts";
-import {
-  readSetlistSearchParams,
-  writeSetlistSearchParams,
-} from "~/features/setlists/searchParams.ts";
 import { PerformedSongs } from "~/features/songs/songsFiltered.ts";
-import { useLocationState } from "~/hooks/useLocationState.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import type { Route } from "./+types/route.ts";
 import { SetlistEventCard } from "./SetlistEventCard.tsx";
-import { SetlistEventDialog } from "./SetlistEventDialog.tsx";
+import { SetlistEventDialog, type SetlistEventDialogSelection } from "./SetlistEventDialog.tsx";
+import {
+  SetlistYears,
+  toSetlistSearchCriteria,
+  type SetlistPageFilters,
+} from "./setlistPageQuery.ts";
+import { useSetlistPageLocation } from "./useSetlistPageLocation.ts";
 
 export const meta: MetaFunction = () => {
   return [
@@ -82,165 +71,90 @@ export const shouldRevalidate = ({
   return defaultShouldRevalidate;
 };
 
-const isScrollTopsBySlug = (value: unknown): value is Record<string, number> =>
-  typeof value == "object" &&
-  value != null &&
-  Object.values(value).every(
-    (scrollTop) => typeof scrollTop == "number" && Number.isFinite(scrollTop) && scrollTop >= 0,
-  );
-
-const setlistDialogStateFromLocation = (
-  state: unknown,
-): { slug: string; scrollTopsBySlug: Record<string, number> } | undefined => {
-  if (typeof state != "object" || state == null || !("setlistEventSlug" in state)) {
-    return undefined;
-  }
-  if (typeof state.setlistEventSlug != "string") {
-    return undefined;
-  }
-  const scrollTopsBySlug =
-    "scrollTopsBySlug" in state && isScrollTopsBySlug(state.scrollTopsBySlug)
-      ? state.scrollTopsBySlug
-      : {};
-  return { slug: state.setlistEventSlug, scrollTopsBySlug };
-};
-
 export default function Component() {
   const { events } = useLoaderData<typeof loader>();
-  const [locationState, setLocationState] = useLocationState();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const filters = useMemo(() => readSetlistSearchParams(searchParams), [searchParams]);
-  const [query, setQuery] = useState(filters.q);
-  const [previousQuery, setPreviousQuery] = useState(filters.q);
+  const {
+    searchText,
+    filters,
+    event: eventParam,
+    eventHref,
+    updateSearchText,
+    updateFilters,
+    resetSearch,
+    selectEvent,
+    closeEvent,
+    scrollRestoreKey,
+    scrollTopsBySlug,
+    saveScrollPosition,
+  } = useSetlistPageLocation();
+  const [query, setQuery] = useState(searchText);
+  const [previousQuery, setPreviousQuery] = useState(searchText);
   const [isComposing, setIsComposing] = useState(false);
   // IME の未確定文字列はローカルに保持し、URL からの復元時には入力欄も更新する。
-  if (previousQuery !== filters.q) {
-    setPreviousQuery(filters.q);
-    setQuery(filters.q);
+  if (previousQuery !== searchText) {
+    setPreviousQuery(searchText);
+    setQuery(searchText);
   }
-  const deferredQuery = useDeferredValue(filters.q);
-  const searchFilters = useMemo<SetlistSearchFilters>(
-    () => ({
-      q: deferredQuery,
-      year: filters.year,
-      type: filters.type,
-      song: filters.song,
-      costume: filters.costume,
-      isFirstPerformance: filters.isFirstPerformance,
-      isCameraCaptureAllowed: filters.isCameraCaptureAllowed,
-      isCover: filters.isCover,
-    }),
-    [
-      deferredQuery,
-      filters.costume,
-      filters.isCameraCaptureAllowed,
-      filters.isCover,
-      filters.isFirstPerformance,
-      filters.song,
-      filters.type,
-      filters.year,
-    ],
+
+  const deferredQuery = useDeferredValue(searchText);
+  const resultsQuery = eventParam.kind == "omitted" ? deferredQuery : searchText;
+  const criteria = useMemo(
+    () => toSetlistSearchCriteria(filters, resultsQuery),
+    [filters, resultsQuery],
   );
-  const results = useMemo(
-    () => filterSetlistEvents(events, searchFilters),
-    [events, searchFilters],
+  const results = useMemo(() => filterSetlistEvents(events, criteria), [events, criteria]);
+  const showMatchedAct = Boolean(
+    resultsQuery ||
+    criteria.songTitle ||
+    criteria.costumeName ||
+    criteria.firstPerformance ||
+    criteria.cameraCaptureAllowed ||
+    criteria.cover,
   );
-  const [setlistDialog, setSetlistDialog] = useState(() => {
-    const savedDialog = setlistDialogStateFromLocation(locationState);
-    const index = results.findIndex(({ event }) => event.slug == savedDialog?.slug);
-    return {
-      slideIndex: Math.max(0, index),
-      open: index >= 0,
-    };
-  });
-  // 閉じる途中の通知で履歴を更新せず、詳細に渡すコールバックも維持する。
-  const isClosingSetlistDialog = useRef(false);
-  const scrollTopsBySlug = useMemo(
-    () => setlistDialogStateFromLocation(locationState)?.scrollTopsBySlug ?? {},
-    [locationState],
-  );
-  const setSelectedEvent = useCallback(
-    (slug: string | undefined) => {
-      setLocationState(() =>
-        slug == undefined ? null : { setlistEventSlug: slug, scrollTopsBySlug: {} },
-      );
-    },
-    [setLocationState],
-  );
-  const onSelectedEventChange = useCallback(
-    (slug: string) => {
-      if (isClosingSetlistDialog.current) {
-        return;
-      }
-      setLocationState((previous) => {
-        const savedDialog = setlistDialogStateFromLocation(previous);
-        if (savedDialog == undefined || savedDialog.slug == slug) {
-          return previous;
-        }
-        return { setlistEventSlug: slug, scrollTopsBySlug: savedDialog.scrollTopsBySlug };
-      });
-    },
-    [setLocationState],
-  );
-  const onScrollPositionChange = useCallback(
-    (slug: string, scrollTop: number) => {
-      if (isClosingSetlistDialog.current) {
-        return;
-      }
-      setLocationState((previous) => {
-        const savedDialog = setlistDialogStateFromLocation(previous);
-        if (savedDialog == undefined || savedDialog.scrollTopsBySlug[slug] == scrollTop) {
-          return previous;
-        }
-        return {
-          setlistEventSlug: savedDialog.slug,
-          scrollTopsBySlug: { ...savedDialog.scrollTopsBySlug, [slug]: scrollTop },
-        };
-      });
-    },
-    [setLocationState],
-  );
-  const eventCards = useMemo(
+  const selectedEventSlug = eventParam.kind == "slug" ? eventParam.slug : undefined;
+  const hasSelectedEvent = selectedEventSlug != undefined;
+  const slides = useMemo(
     () =>
-      results.map(({ event }, index) => (
+      hasSelectedEvent
+        ? results.map(({ event, matchedActIndexes }) => ({
+            event,
+            highlightedActIndexes: showMatchedAct ? matchedActIndexes : [],
+          }))
+        : [],
+    [hasSelectedEvent, results, showMatchedAct],
+  );
+  const selection = useMemo<SetlistEventDialogSelection | undefined>(() => {
+    if (selectedEventSlug == undefined) {
+      return undefined;
+    }
+    const index = slides.findIndex(({ event }) => event.slug === selectedEventSlug);
+    if (index >= 0) {
+      return { slides, index };
+    }
+    // 一覧の絞り込みから外れていても、指定されたイベントは表示する。
+    const event = events.find(({ slug }) => slug === selectedEventSlug);
+    return event == undefined
+      ? undefined
+      : { slides: [{ event, highlightedActIndexes: [] }], index: 0 };
+  }, [events, slides, selectedEventSlug]);
+  const eventCards = useMemo(
+    // 検索の切り替え中も、カードの表示に使った条件でリンク先を開けるようにする。
+    () =>
+      results.map(({ event }) => (
         <li key={event.slug}>
-          <SetlistEventCard
-            event={event}
-            onClick={() => {
-              isClosingSetlistDialog.current = false;
-              setSetlistDialog({ slideIndex: index, open: true });
-              setSelectedEvent(event.slug);
-            }}
-          />
+          <SetlistEventCard event={event} to={eventHref(event.slug, resultsQuery)} />
         </li>
       )),
-    [results, setSelectedEvent],
+    [eventHref, results, resultsQuery],
   );
   const totalActCount = useMemo(
     () => results.reduce((sum, result) => sum + result.event.actCount, 0),
     [results],
   );
 
-  const updateFilter = <K extends keyof SetlistSearchFilters>(
-    key: K,
-    value: SetlistSearchFilters[K],
-  ) => {
-    setSearchParams(
-      (previousParams) =>
-        writeSetlistSearchParams(previousParams, {
-          ...readSetlistSearchParams(previousParams),
-          [key]: value,
-        }),
-      { replace: true, preventScrollReset: true },
-    );
-  };
-
   const resetFilters = () => {
     setQuery("");
-    setSearchParams(
-      (previousParams) => writeSetlistSearchParams(previousParams, defaultSetlistSearchFilters()),
-      { replace: true, preventScrollReset: true },
-    );
+    resetSearch();
   };
 
   return (
@@ -277,7 +191,7 @@ export default function Component() {
                 const nextQuery = event.currentTarget.value;
                 setQuery(nextQuery);
                 if (!isComposing) {
-                  updateFilter("q", nextQuery);
+                  updateSearchText(nextQuery);
                 }
               }}
               onCompositionStart={() => {
@@ -287,7 +201,7 @@ export default function Component() {
                 const nextQuery = event.currentTarget.value;
                 setIsComposing(false);
                 setQuery(nextQuery);
-                updateFilter("q", nextQuery);
+                updateSearchText(nextQuery);
               }}
               placeholder="イベント・曲・衣装・会場で検索"
             />
@@ -296,7 +210,7 @@ export default function Component() {
                 className="flex size-5 items-center justify-center rounded-full"
                 onClick={() => {
                   setQuery("");
-                  updateFilter("q", "");
+                  updateSearchText("");
                 }}
               >
                 <HiXMark className="size-full text-zinc-500" />
@@ -338,7 +252,7 @@ export default function Component() {
                         <Drawer.Close render={<XMarkButton aria-label="閉じる" />} />
                       </div>
 
-                      <SetlistFilterForm filters={filters} onFilterChange={updateFilter} />
+                      <SetlistFilterForm filters={filters} onFilterChange={updateFilters} />
 
                       <div className="flex flex-wrap justify-stretch gap-2 pt-4">
                         <button
@@ -367,9 +281,14 @@ export default function Component() {
           <p>
             {results.length} 件 / {totalActCount} ステージ
           </p>
-          {searchFilters.q != "" && <p>検索: {searchFilters.q}</p>}
+          {resultsQuery != "" && <p>検索: {resultsQuery}</p>}
         </div>
 
+        {eventParam.kind != "omitted" && selection == undefined && (
+          <output className="mt-4 block rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+            指定されたセットリストは見つかりません。
+          </output>
+        )}
         {results.length == 0 ? (
           <div className="mt-8 rounded-lg border border-gray-200 bg-gray-50 px-4 py-12 text-center text-gray-500">
             条件に一致するセットリストはありません。
@@ -379,47 +298,22 @@ export default function Component() {
             {eventCards}
           </ul>
         )}
-        {results.length > 0 && (
-          <SetlistEventDialog
-            open={setlistDialog.open}
-            results={results}
-            initialSlideIndex={setlistDialog.slideIndex}
-            scrollTopsBySlug={scrollTopsBySlug}
-            onScrollPositionChange={onScrollPositionChange}
-            onSelectedEventChange={onSelectedEventChange}
-            onClose={() => {
-              isClosingSetlistDialog.current = true;
-              setSetlistDialog((previous) => ({
-                ...previous,
-                open: false,
-              }));
-            }}
-            onCloseComplete={() => {
-              if (isClosingSetlistDialog.current) {
-                setSelectedEvent(undefined);
-              }
-            }}
-            showMatchedAct={
-              searchFilters.q != "" ||
-              searchFilters.song != "" ||
-              searchFilters.costume != "" ||
-              searchFilters.isFirstPerformance ||
-              searchFilters.isCameraCaptureAllowed ||
-              searchFilters.isCover
-            }
-          />
-        )}
+        <SetlistEventDialog
+          selection={selection}
+          scrollRestoreKey={scrollRestoreKey}
+          scrollTopsBySlug={scrollTopsBySlug}
+          onScrollPositionChange={saveScrollPosition}
+          onSelectedEventChange={selectEvent}
+          onClose={closeEvent}
+        />
       </section>
     </div>
   );
 }
 
 interface SetlistFilterFormProps {
-  filters: SetlistSearchFilters;
-  onFilterChange: <K extends keyof SetlistSearchFilters>(
-    key: K,
-    value: SetlistSearchFilters[K],
-  ) => void;
+  filters: SetlistPageFilters;
+  onFilterChange: (changes: Partial<SetlistPageFilters>) => void;
 }
 
 const SetlistFilterForm: React.FC<SetlistFilterFormProps> = ({
@@ -435,48 +329,48 @@ const SetlistFilterForm: React.FC<SetlistFilterFormProps> = ({
     <div className="space-y-6">
       <CheckboxFilter
         label="年"
-        values={filters.year}
-        onChange={(value) => onFilterChange("year", value)}
-        options={SetlistYearFilters.map((year) => ({ value: year.value, label: year.label }))}
+        values={filters.years}
+        onChange={(value) => onFilterChange({ years: value })}
+        options={SetlistYears.map((year) => ({ value: year, label: `${year} 年` }))}
       />
       <CheckboxFilter
         label="ライブ種別"
-        values={filters.type}
-        onChange={(value) => onFilterChange("type", value)}
-        options={SetlistLiveFilters.filter(isSelectedLiveFilter).map((filter) => ({
-          value: filter.name,
-          label: filter.display,
+        values={filters.liveCategories}
+        onChange={(value) => onFilterChange({ liveCategories: value })}
+        options={LiveCategoryEnum.options.map((category) => ({
+          value: category,
+          label: liveCategories[category].name,
         }))}
       />
 
       <SelectFilter
         label="楽曲"
-        value={filters.song}
-        onChange={(value) => onFilterChange("song", value)}
+        value={filters.songSlug}
+        onChange={(value) => onFilterChange({ songSlug: value })}
         options={sortedPerformedSongs.map((song) => ({ value: song.slug, label: song.name }))}
       />
       <SelectFilter
         label="衣装"
-        value={filters.costume}
-        onChange={(value) => onFilterChange("costume", value)}
+        value={filters.costumeSlug}
+        onChange={(value) => onFilterChange({ costumeSlug: value })}
         optionGroups={StageCostumeFilterOptionGroups}
       />
       <BooleanFilterGroup
         label="その他"
         options={[
           {
-            checked: filters.isFirstPerformance,
-            onChange: (checked) => onFilterChange("isFirstPerformance", checked),
+            checked: filters.firstPerformance,
+            onChange: (checked) => onFilterChange({ firstPerformance: checked }),
             text: "初披露あり",
           },
           {
-            checked: filters.isCameraCaptureAllowed,
-            onChange: (checked) => onFilterChange("isCameraCaptureAllowed", checked),
+            checked: filters.cameraCaptureAllowed,
+            onChange: (checked) => onFilterChange({ cameraCaptureAllowed: checked }),
             text: "撮影可能あり",
           },
           {
-            checked: filters.isCover,
-            onChange: (checked) => onFilterChange("isCover", checked),
+            checked: filters.cover,
+            onChange: (checked) => onFilterChange({ cover: checked }),
             text: "カバー曲あり",
           },
         ]}
@@ -596,9 +490,3 @@ const StageCostumeFilterOptionGroups: SelectFilterOptionGroup[] = AllStageCostum
 
   return [...groups, { label, options: [option] }];
 }, []);
-
-const isSelectedLiveFilter = (
-  filter: (typeof SetlistLiveFilters)[number],
-): filter is (typeof SetlistLiveFilters)[number] & { name: LiveCategory } => {
-  return filter.name != "all";
-};

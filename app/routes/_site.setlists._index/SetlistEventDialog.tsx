@@ -1,45 +1,37 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { Portal } from "@headlessui/react";
 import { clsx } from "clsx";
-import { memo, useRef } from "react";
+import { memo, useRef, useState } from "react";
 import { dialogBackdropStyle } from "~/components/styles.ts";
 import { XMarkButton } from "~/components/XMarkButton.tsx";
-import { SetlistSearchResult } from "~/features/setlists/types.ts";
+import type { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { SetlistEventDetail } from "./SetlistEventDetail.tsx";
 import { useSetlistCarousel } from "./useSetlistCarousel.ts";
 
+export interface SetlistEventDialogSelection {
+  slides: readonly { event: SetlistEvent; highlightedActIndexes: readonly number[] }[];
+  index: number;
+}
+
 interface SetlistEventDialogContentProps {
-  results: SetlistSearchResult[];
-  showMatchedAct: boolean;
-  initialSlideIndex: number;
+  selection: SetlistEventDialogSelection | undefined;
+  scrollRestoreKey: string;
   scrollTopsBySlug: Record<string, number>;
   onScrollPositionChange: (slug: string, scrollTop: number) => void;
   onSelectedEventChange: (slug: string) => void;
 }
 
 interface SetlistEventDialogProps extends SetlistEventDialogContentProps {
-  open: boolean;
   onClose: () => void;
-  onCloseComplete: () => void;
 }
 
-export const SetlistEventDialog = ({
-  open,
-  onClose,
-  onCloseComplete,
-  ...props
-}: SetlistEventDialogProps) => (
+export const SetlistEventDialog = ({ onClose, ...props }: SetlistEventDialogProps) => (
   <Drawer.Root
-    open={open}
+    open={props.selection != undefined}
     swipeDirection="down"
     onOpenChange={(nextOpen) => {
       if (!nextOpen) {
         onClose();
-      }
-    }}
-    onOpenChangeComplete={(nextOpen) => {
-      if (!nextOpen) {
-        onCloseComplete();
       }
     }}
   >
@@ -60,19 +52,25 @@ export const SetlistEventDialog = ({
 
 // Drawerが閉じ終わると内容もアンマウントされ、次回は選んだカードから初期化する。
 const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
-  results,
-  showMatchedAct,
-  initialSlideIndex,
+  selection,
+  scrollRestoreKey,
   scrollTopsBySlug,
   onScrollPositionChange,
   onSelectedEventChange,
 }: SetlistEventDialogContentProps) {
   const popupRef = useRef<HTMLDivElement>(null);
-  const { carouselRef, selectedSlideIndex, renderedSlideRange } = useSetlistCarousel(
-    initialSlideIndex,
-    results.length,
+  const [lastOpenSlides, setLastOpenSlides] = useState(selection?.slides ?? []);
+  // 選択を解除した後も、閉じるアニメーションには開いていた詳細を使う。
+  if (selection != undefined && lastOpenSlides !== selection.slides) {
+    setLastOpenSlides(selection.slides);
+  }
+  const slides = selection?.slides ?? lastOpenSlides;
+  const selectedSlideIndex = selection?.index;
+  const { carouselRef, renderedSlideRange } = useSetlistCarousel(
+    selectedSlideIndex,
+    slides.length,
     (index) => {
-      const slug = results[index]?.event.slug;
+      const slug = slides[index]?.event.slug;
       if (slug != undefined) {
         onSelectedEventChange(slug);
       }
@@ -115,8 +113,8 @@ const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
         >
           <div className="flex h-full touch-pan-y touch-pinch-zoom">
             {/* Emblaが測定する枠は維持し、範囲外の画像付き詳細だけを破棄する。 */}
-            {results.map((result, index) => (
-              <div key={result.event.slug} className="h-full min-w-0 flex-none basis-full">
+            {slides.map(({ event, highlightedActIndexes }, index) => (
+              <div key={event.slug} className="h-full min-w-0 flex-none basis-full">
                 {index >= renderedSlideRange.first && index <= renderedSlideRange.last && (
                   <div
                     className="flex h-full flex-col overflow-hidden bg-white"
@@ -124,9 +122,10 @@ const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
                     aria-hidden={index != selectedSlideIndex}
                   >
                     <SetlistEventDetail
-                      result={result}
-                      showMatchedAct={showMatchedAct}
-                      scrollTop={scrollTopsBySlug[result.event.slug]}
+                      key={scrollRestoreKey}
+                      event={event}
+                      highlightedActIndexes={highlightedActIndexes}
+                      scrollTop={scrollTopsBySlug[event.slug]}
                       onScrollPositionChange={onScrollPositionChange}
                     />
                   </div>

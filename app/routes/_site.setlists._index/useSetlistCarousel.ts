@@ -1,6 +1,6 @@
 import type { EmblaEventCallbackType } from "embla-carousel";
 import useEmblaCarousel from "embla-carousel-react";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 
 interface SlideRange {
   first: number;
@@ -17,12 +17,13 @@ const getPreloadRange = (
 });
 
 export const useSetlistCarousel = (
-  initialSlideIndex: number,
+  selectedSlideIndex: number | undefined,
   slideCount: number,
   onSelectedEventChange: (index: number) => void,
 ) => {
   const preloadSlideRadius = 3;
-  const [selectedSlideIndex, setSelectedSlideIndex] = useState(initialSlideIndex);
+  // startSnap を選択の更新ごとに変えると、スワイプ中の Embla が再初期化される。
+  const [initialSlideIndex] = useState(() => selectedSlideIndex ?? 0);
   const [renderedSlideRange, setRenderedSlideRange] = useState(() =>
     getPreloadRange([initialSlideIndex], slideCount, 0),
   );
@@ -33,6 +34,22 @@ export const useSetlistCarousel = (
     loop: false,
   });
   const notifySelectedEventChange = useEffectEvent(onSelectedEventChange);
+  const syncingSelection = useRef(false);
+  const syncCarouselPosition = useCallback(() => {
+    if (
+      carouselApi != undefined &&
+      selectedSlideIndex != undefined &&
+      carouselApi.selectedSnap() !== selectedSlideIndex
+    ) {
+      // 外部から選択を変更した場合は、操作による選択変更として通知しない。
+      syncingSelection.current = true;
+      carouselApi.goTo(selectedSlideIndex, true);
+      syncingSelection.current = false;
+    }
+  }, [carouselApi, selectedSlideIndex]);
+  const syncAfterReInit = useEffectEvent(syncCarouselPosition);
+
+  useLayoutEffect(syncCarouselPosition, [syncCarouselPosition]);
 
   useEffect(() => {
     if (carouselApi == undefined) {
@@ -45,14 +62,15 @@ export const useSetlistCarousel = (
     };
     const syncSelectedSlide = () => {
       const index = carouselApi.selectedSnap();
-      setSelectedSlideIndex(index);
       // 先読み前に操作された場合も、選択した詳細はすぐ表示する。
       setRenderedSlideRange((previous) =>
         index >= previous.first && index <= previous.last
           ? previous
           : getPreloadRange([index], slideCount, isPreloadReady ? preloadSlideRadius : 0),
       );
-      notifySelectedEventChange(index);
+      if (!syncingSelection.current) {
+        notifySelectedEventChange(index);
+      }
     };
     const syncRenderedSlideRange = () => {
       if (!isPreloadReady) {
@@ -68,16 +86,16 @@ export const useSetlistCarousel = (
         nextRange.first == previous.first && nextRange.last == previous.last ? previous : nextRange,
       );
     };
-    const syncAfterReInit = () => {
-      setSelectedSlideIndex(carouselApi.selectedSnap());
+    const reinitializeSlides = () => {
+      syncAfterReInit();
       syncRenderedSlideRange();
     };
     carouselApi
       .on("pointerdown", allowDrag)
       .on("select", syncSelectedSlide)
       .on("slidesinview", syncRenderedSlideRange)
-      .on("reinit", syncAfterReInit);
-    syncAfterReInit();
+      .on("reinit", reinitializeSlides);
+    reinitializeSlides();
     // Effectが描画前に実行されても、選択中の詳細を描画するフレームを先に確保する。
     let preloadFrame = requestAnimationFrame(() => {
       preloadFrame = requestAnimationFrame(() => {
@@ -94,9 +112,9 @@ export const useSetlistCarousel = (
         .off("pointerdown", allowDrag)
         .off("select", syncSelectedSlide)
         .off("slidesinview", syncRenderedSlideRange)
-        .off("reinit", syncAfterReInit);
+        .off("reinit", reinitializeSlides);
     };
   }, [carouselApi, slideCount]);
 
-  return { carouselRef, selectedSlideIndex, renderedSlideRange };
+  return { carouselRef, renderedSlideRange };
 };
