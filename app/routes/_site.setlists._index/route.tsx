@@ -1,5 +1,5 @@
+import { Checkbox } from "@base-ui/react/checkbox";
 import { Drawer } from "@base-ui/react/drawer";
-import { Checkbox } from "@headlessui/react";
 import { clsx } from "clsx";
 import { useDeferredValue, useMemo, useState } from "react";
 import {
@@ -399,10 +399,10 @@ const BooleanFilterGroup: React.FC<BooleanFilterGroupProps> = ({
       <legend className="block font-semibold text-gray-600">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
-          <Checkbox
+          <Checkbox.Root
             key={option.text}
             checked={option.checked}
-            onChange={option.onChange}
+            onCheckedChange={option.onChange}
             className={clsx(
               "group flex h-8 w-fit items-center justify-center rounded-full px-3 text-sm select-none",
               "bg-zinc-100 font-semibold text-zinc-500 hover:bg-zinc-200 hover:text-zinc-600",
@@ -410,7 +410,7 @@ const BooleanFilterGroup: React.FC<BooleanFilterGroupProps> = ({
             )}
           >
             {option.text}
-          </Checkbox>
+          </Checkbox.Root>
         ))}
       </div>
     </fieldset>
