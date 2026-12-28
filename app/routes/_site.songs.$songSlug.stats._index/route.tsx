@@ -4,7 +4,6 @@ import { BsBarChartLineFill } from "react-icons/bs";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { Link } from "react-router";
 import { CostumeBarChart } from "~/components/charts/CostumeBarChart.tsx";
-import { sectionHeading } from "~/components/styles.ts";
 import { OgpSiteName } from "~/constants.ts";
 import { liveCategories } from "~/features/events/LiveCategory.ts";
 import { calculateSongStatistics, elapsedSince } from "~/features/songs/statistics.ts";
@@ -85,7 +84,7 @@ export default function Component() {
   return (
     <div className="mt-8 space-y-12 px-4">
       <section aria-label="サマリー">
-        <h2 className={sectionHeading("mb-4 py-2")}>サマリー</h2>
+        <h2 className="section-heading mb-4 py-2">サマリー</h2>
         <dl className="grid grid-cols-2 gap-3 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-2">
           <Statistic
             className="col-span-full lg:col-span-1 lg:row-span-2"
@@ -129,7 +128,7 @@ export default function Component() {
       </section>
 
       <section aria-label="披露回数の推移">
-        <h2 className={sectionHeading("mb-4")}>披露回数の推移</h2>
+        <h2 className="section-heading mb-4">披露回数の推移</h2>
         <PerformanceHistory
           lives={performances.lives}
           today={today}
@@ -138,7 +137,7 @@ export default function Component() {
       </section>
 
       <section aria-label="ライブ種別">
-        <h2 className={sectionHeading("mb-4")}>ライブ種別</h2>
+        <h2 className="section-heading mb-4">ライブ種別</h2>
         {statistics.liveCategories.length === 0 ? (
           <p className="text-sm text-zinc-500">この楽曲を披露したライブが見つかりませんでした。</p>
         ) : (
@@ -175,7 +174,7 @@ export default function Component() {
       </section>
 
       <section aria-label="衣装">
-        <h2 className={sectionHeading("mb-4")}>衣装</h2>
+        <h2 className="section-heading mb-4">衣装</h2>
         {statistics.costumes.length === 0 ? (
           <p className="text-sm text-zinc-500">この楽曲を披露したライブが見つかりませんでした。</p>
         ) : (
@@ -184,7 +183,7 @@ export default function Component() {
       </section>
 
       <section aria-label="披露間隔">
-        <h2 className={sectionHeading("mb-2")}>披露間隔</h2>
+        <h2 className="section-heading mb-2">披露間隔</h2>
         {statistics.costumes.length === 0 ? (
           <p className="text-sm text-zinc-500">この楽曲を披露したライブが見つかりませんでした。</p>
         ) : intervals == undefined ? (
@@ -200,7 +199,7 @@ export default function Component() {
       </section>
 
       <section aria-label="披露日">
-        <h2 className={sectionHeading("mb-4")}>披露日</h2>
+        <h2 className="section-heading mb-4">披露日</h2>
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
             <Statistic

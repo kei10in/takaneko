@@ -3,7 +3,6 @@ import { BsBook } from "react-icons/bs";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ImagePreviewDialog } from "~/components/ImagePreviewDialog.tsx";
 import { ImageSlide } from "~/components/ImageSlide.tsx";
-import { pageColumnBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { presentMembers } from "~/features/profile/profile.ts";
 import { Publication } from "~/features/publications/types.ts";
 import { displayDate } from "~/utils/dateDisplay.ts";
@@ -71,8 +70,8 @@ export default function PublicationProduct(props: Props) {
         </div>
       )}
 
-      <section className={pageColumnBox("space-y-8 px-4")}>
-        <h1 className={pageHeading()}>
+      <section className="page-column-box space-y-8 px-4">
+        <h1 className="page-heading">
           {product.url == undefined ? (
             product.name
           ) : (
@@ -92,7 +91,7 @@ export default function PublicationProduct(props: Props) {
         </dl>
 
         <section className="space-y-2">
-          <h2 className={sectionHeading()}>掲載メンバー</h2>
+          <h2 className="section-heading">掲載メンバー</h2>
           <ul className="flex flex-wrap gap-2">
             {presentMembers(product.featuredMembers, product.absent).map((member) => {
               const m = findMemberDescription(member);
@@ -117,7 +116,7 @@ export default function PublicationProduct(props: Props) {
 
         {product.links != undefined && product.links.length > 0 && (
           <section className="space-y-2">
-            <h2 className={sectionHeading()}>リンク</h2>
+            <h2 className="section-heading">リンク</h2>
             <ul className="list-disc pl-6">
               {product.links?.map((link, i) => {
                 return (

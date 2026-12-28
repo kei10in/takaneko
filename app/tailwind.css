@@ -106,6 +106,10 @@
     @apply mt-12 mb-24;
   }
 
+  .page-column-box {
+    @apply mt-12 mb-24;
+  }
+
   .page-heading {
     @apply text-4xl;
   }
@@ -150,6 +154,39 @@
     &:focus,
     &:focus-visible {
       @apply outline-none;
+    }
+  }
+
+  .dialog-backdrop {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-xs;
+    @apply transition duration-300 ease-in-out;
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+
+    &[data-closed],
+    &[data-starting-style],
+    &[data-ending-style] {
+      @apply opacity-0 backdrop-blur-none;
+    }
+
+    &[data-swipe-dismiss] {
+      @apply duration-150 ease-out;
+    }
+
+    /* 両方の属性がある間も、スワイプ中は遷移時間を 0 にする。 */
+    &[data-swiping] {
+      @apply duration-0;
+    }
+  }
+
+  .dialog-base {
+    @apply fixed inset-0 flex w-screen items-center justify-center;
+  }
+
+  .dialog-panel {
+    @apply transition-all duration-300 ease-in-out;
+
+    &[data-closed] {
+      @apply scale-50 opacity-0;
     }
   }
 

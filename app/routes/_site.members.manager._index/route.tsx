@@ -1,7 +1,6 @@
 import { FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import { Link, MetaFunction } from "react-router";
-import { pageColumnBox, pageHeading } from "~/components/styles.ts";
 import { TwitterHashTag } from "~/components/TwitterHashTag.tsx";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
@@ -61,8 +60,8 @@ export default function Index() {
         </div>
       </div>
 
-      <section className={pageColumnBox("px-4")}>
-        <h1 className={pageHeading()}>{name}</h1>
+      <section className="page-column-box px-4">
+        <h1 className="page-heading">{name}</h1>
 
         <div className="flex gap-4 text-gray-500">
           <p>{kana}</p>

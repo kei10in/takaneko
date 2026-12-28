@@ -9,7 +9,6 @@ import {
   BsPlayBtnFill,
   BsTicketPerforatedFill,
 } from "react-icons/bs";
-import { sectionHeading } from "~/components/styles.ts";
 import { SongVideoType } from "~/features/songs/types.ts";
 import { useSongOutletContext } from "~/routes/_site.songs.$songSlug/useSongOutletContext.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
@@ -60,7 +59,7 @@ export default function Component() {
     <section aria-label="ビデオ" className="mt-8 space-y-4 px-4">
       {sections.map((section) => (
         <section key={section.title} aria-label={section.title}>
-          <h2 className={sectionHeading("sticky top-0 bg-white/90 py-2 lg:top-(--header-height)")}>
+          <h2 className="section-heading sticky top-0 bg-white/90 py-2 lg:top-(--header-height)">
             <span className="flex items-center gap-2">
               <section.Icon className="shrink-0 text-gray-400" aria-hidden="true" />
               <span>{section.title}</span>

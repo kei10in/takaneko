@@ -1,16 +1,15 @@
 import { clsx } from "clsx";
 import { BsExclamationTriangleFill, BsInfoCircle, BsLightbulb } from "react-icons/bs";
 import { Components } from "react-markdown";
-import { pageHeading, sectionHeading } from "./styles.ts";
 
 export const markdownComponents2: Components = {
   h1: ({ children, ...props }) => (
-    <h1 className={pageHeading("mt-8 mb-16")} {...props}>
+    <h1 className="page-heading mt-8 mb-16" {...props}>
       {children}
     </h1>
   ),
   h2: ({ children, ...props }) => (
-    <h2 className={sectionHeading("mt-12 mb-4 border-b border-gray-200")} {...props}>
+    <h2 className="section-heading mt-12 mb-4 border-b border-gray-200" {...props}>
       {children}
     </h2>
   ),

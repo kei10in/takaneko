@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { pageColumnBox, pageHeading } from "~/components/styles.ts";
 import { RandomGoods } from "~/features/products/product.ts";
 
 interface Props {
@@ -14,15 +13,15 @@ export function PhotoProduct(props: Props) {
       <div className="w-full">
         <div className="mx-auto w-fit">
           <img
-            className="block h-[28rem] object-contain object-center lg:h-[36rem]"
+            className="block h-112 object-contain object-center lg:h-144"
             src={product.url}
             alt="プロフィール"
           />
         </div>
       </div>
 
-      <section className={pageColumnBox("px-4")}>
-        <h1 className={pageHeading()}>{product.name}</h1>
+      <section className="page-column-box px-4">
+        <h1 className="page-heading">{product.name}</h1>
 
         <dl className="mt-8 grid grid-cols-3 gap-2">
           <dt className="text-gray-400">発売年</dt>

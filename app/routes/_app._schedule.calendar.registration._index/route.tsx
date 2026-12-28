@@ -1,7 +1,6 @@
 import { BsCalendar3 } from "react-icons/bs";
 import { Link, MetaFunction } from "react-router";
 import { SharableUrl } from "~/components/SharableUrl.tsx";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { DomainName } from "~/constants.ts";
 import { shouldUseWebShareApi } from "~/utils/browser/webShareApi.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
@@ -40,12 +39,12 @@ export default function Index() {
 
   return (
     <div className="container mx-auto max-w-3xl">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>アプリに登録</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">アプリに登録</h1>
 
         {cals.map((cal, i) => (
           <section key={i} className="my-12">
-            <h2 className={sectionHeading("mb-6")}>{cal.name}</h2>
+            <h2 className="section-heading mb-6">{cal.name}</h2>
 
             <div className="space-y-4">
               <p>{cal.description}</p>
@@ -92,7 +91,7 @@ export default function Index() {
         ))}
 
         <section className="mt-12">
-          <h2 className={sectionHeading("mb-8")}>URL でカレンダーに登録する</h2>
+          <h2 className="section-heading mb-8">URL でカレンダーに登録する</h2>
 
           <div className="space-y-4">
             <p>カレンダーへの登録方法は、使っているカレンダーアプリの使い方を見てください。</p>

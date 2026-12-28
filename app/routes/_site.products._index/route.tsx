@@ -2,7 +2,6 @@ import { BsBook, BsChevronRight } from "react-icons/bs";
 import { Link, MetaFunction } from "react-router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { SquareCard } from "~/components/SquareCard.tsx";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { BirthdayGoods } from "~/features/products/birthdayGoods.ts";
 import { LiveGoods } from "~/features/products/liveGoods.ts";
 import { MINI_PHOTO_CARDS, PHOTOS } from "~/features/products/photos.ts";
@@ -73,8 +72,8 @@ export default function Index() {
 
   return (
     <div className="container mx-auto text-gray-600">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>グッズ</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">グッズ</h1>
         <div className="mt-8 rounded-lg border border-yellow-500 bg-yellow-50 p-4">
           <p>
             このページに記載のないものは「
@@ -90,7 +89,7 @@ export default function Index() {
           return (
             <section className="mt-12" key={slug}>
               <Link className="flex items-end justify-between" to={slug}>
-                <h2 className={sectionHeading()}>{title}</h2>
+                <h2 className="section-heading">{title}</h2>
                 <p className="flex w-fit items-center text-sm text-nadeshiko-800">
                   <span>すべて表示</span>
                   <BsChevronRight className="ml-1 inline-block" />

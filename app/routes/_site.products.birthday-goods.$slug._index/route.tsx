@@ -1,7 +1,6 @@
 import { MetaFunction, useParams } from "react-router";
 import { ImageSlide2 } from "~/components/ImageSlide2.tsx";
 import { Markdown } from "~/components/Markdown.tsx";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { BirthdayGoods } from "~/features/products/birthdayGoods.ts";
 import { BirthdayGoodsCollection } from "~/features/products/product.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
@@ -36,15 +35,15 @@ export default function Index() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <section className={pageBox()}>
-        <h1 className={pageHeading("px-4")}>{collection.name}</h1>
+      <section className="page-box">
+        <h1 className="page-heading px-4">{collection.name}</h1>
 
         <div className="mt-8">
           <ImageSlide2 images={images.map((img) => ({ ...img, alt: collection.name }))} />
         </div>
 
         <section className="mt-12 px-4">
-          <h2 className={sectionHeading()}>ラインナップ</h2>
+          <h2 className="section-heading">ラインナップ</h2>
           <ul className="mt-8 space-y-8">
             {collection.lineup.map((item, i) => {
               return (

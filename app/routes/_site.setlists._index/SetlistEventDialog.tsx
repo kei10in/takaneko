@@ -1,7 +1,6 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { clsx } from "clsx";
 import { memo, useState } from "react";
-import { dialogBackdropStyle } from "~/components/styles.ts";
 import { XMarkButton } from "~/components/XMarkButton.tsx";
 import type { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { SetlistEventDetail } from "./SetlistEventDetail.tsx";
@@ -35,13 +34,7 @@ export const SetlistEventDialog = ({ onClose, ...props }: SetlistEventDialogProp
     }}
   >
     <Drawer.Portal className="relative z-50">
-      <Drawer.Backdrop
-        className={clsx(
-          dialogBackdropStyle(),
-          "opacity-[calc(1-var(--drawer-swipe-progress,0))] data-swiping:duration-0",
-          "data-swipe-dismiss:duration-150 data-swipe-dismiss:ease-out",
-        )}
-      />
+      <Drawer.Backdrop className="dialog-backdrop" />
       <Drawer.Viewport className="fixed inset-0 flex justify-center overflow-hidden">
         <SetlistEventDialogContent {...props} />
       </Drawer.Viewport>

@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { Link, MetaFunction } from "react-router";
 import { Fragment } from "react/jsx-runtime";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import { ECSites } from "./content.ts";
 
@@ -21,12 +20,12 @@ export default function Index() {
 
   return (
     <div className="container mx-auto max-w-3xl">
-      <section className={pageBox()}>
-        <h1 className={pageHeading()}>1st アルバム「見上げるたびに、恋をする。」特典まとめ</h1>
+      <section className="page-box">
+        <h1 className="page-heading">1st アルバム「見上げるたびに、恋をする。」特典まとめ</h1>
 
         <section className="mt-8 space-y-8">
           <section>
-            <h2 className={sectionHeading()}>特典一覧</h2>
+            <h2 className="section-heading">特典一覧</h2>
             <ul className="mt-2 list-inside list-disc">
               {bonuses.map((b, i) => (
                 <li key={i}>{b}</li>
@@ -36,7 +35,7 @@ export default function Index() {
 
           {ECSites.map((site) => (
             <section key={site.shopName}>
-              <h2 className={sectionHeading()}>{site.shopName}</h2>
+              <h2 className="section-heading">{site.shopName}</h2>
               <div className="mt-2 space-y-2">
                 {site.merchandises.map((m) => (
                   <section key={m.name} className="bg-white px-4 py-2 shadow">

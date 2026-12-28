@@ -1,7 +1,6 @@
 import { clsx } from "clsx";
 import { Link, MetaFunction } from "react-router";
 import { SquareCard } from "~/components/SquareCard.tsx";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { LiveGoods } from "~/features/products/liveGoods.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
@@ -18,12 +17,12 @@ export const meta: MetaFunction = () => {
 
 export default function Index() {
   return (
-    <div className="container mx-auto text-gray-600">
-      <section className={pageBox()}>
-        <h1 className={pageHeading("my-4 px-4")}>ライブ・イベント グッズ</h1>
+    <div className="container mx-auto">
+      <section className="page-box">
+        <h1 className="page-heading px-4">ライブ・イベント グッズ</h1>
 
         <section className="@container mt-8 px-4">
-          <h2 className={sectionHeading()}>ライブ・イベント グッズ一覧</h2>
+          <h2 className="section-heading">ライブ・イベント グッズ一覧</h2>
 
           <div
             className={clsx(

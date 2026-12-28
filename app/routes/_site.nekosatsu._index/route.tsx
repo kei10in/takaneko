@@ -1,6 +1,5 @@
 import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { Link, MetaFunction, useLocation, useNavigate } from "react-router";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { NaoKizuki, SaaraHazuki } from "~/features/profile/members.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
@@ -89,13 +88,13 @@ export default function Component() {
 
   return (
     <div className="container mx-auto lg:max-w-5xl">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>ねこ撮写ルンです - 2024年</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">ねこ撮写ルンです - 2024年</h1>
 
         <div className="mt-8 space-y-8">
           {PICTURES.map((pics) => (
             <section key={pics.member.slug}>
-              <h2 className={sectionHeading()}>{pics.member.name}</h2>
+              <h2 className="section-heading">{pics.member.name}</h2>
               <ul className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-8">
                 {pics.pictures.map((pic, i) => (
                   <li key={pic}>

@@ -7,7 +7,6 @@ import {
   useSearchParams,
 } from "react-router";
 import { SharableUrl } from "~/components/SharableUrl.tsx";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { shouldUseWebShareApi } from "~/utils/browser/webShareApi.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import { shortlink, ShortLinkResult } from "~/utils/shortlink.ts";
@@ -57,8 +56,8 @@ export default function Index() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>短い URL を作るやつ</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">短い URL を作るやつ</h1>
         <p className="mt-8">
           高嶺のなでしこ公式のツイートの https://takanenonadeshiko.jp/?p=55 のような短い URL
           を作ります。
@@ -97,7 +96,7 @@ export default function Index() {
         )}
 
         <section className="mt-16 space-y-4">
-          <h2 className={sectionHeading()}>iPhone に追加する</h2>
+          <h2 className="section-heading">iPhone に追加する</h2>
           <p>
             Siri ショートカットを使って iPhone の共有メニューに、短い URL
             を作る機能を追加することができます。

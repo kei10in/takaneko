@@ -32,12 +32,6 @@ import { convertToTradeText } from "~/features/tradeSummaries/tradeText.ts";
 import { RandomGoodsList } from "~/routes/_app.trade/RandomGoodsList.tsx";
 import { shouldUseWebShareApi } from "~/utils/browser/webShareApi.ts";
 import { CopyButton } from "../CopyButton.tsx";
-import {
-  dialogBackdropStyle,
-  dialogBaseStyle,
-  dialogPanelStyle,
-  sectionHeading,
-} from "../styles.ts";
 import { XMarkButton } from "../XMarkButton.tsx";
 import { EmojiPanel } from "./EmojiPanel.tsx";
 import { HtmlTradeImage } from "./HtmlTradeImage.tsx";
@@ -201,7 +195,7 @@ export const TradeEditor2: React.FC<Props> = (props: Props) => {
 
             {relativeItems.length > 0 && (
               <section className="mx-auto mt-8 mb-8 max-w-3xl">
-                <h2 className={sectionHeading()}>関連アイテム</h2>
+                <h2 className="section-heading">関連アイテム</h2>
                 <div className="mt-4 px-2">
                   <RandomGoodsList items={relativeItems} />
                 </div>
@@ -324,7 +318,7 @@ export const TradeEditor2: React.FC<Props> = (props: Props) => {
           setDetailDialogState({ ...detailDialogState, open: false });
         }}
       >
-        <DialogBackdrop className={dialogBackdropStyle()} transition />
+        <DialogBackdrop className="dialog-backdrop" transition />
         <div className="fixed inset-0 flex flex-col items-center justify-end lg:justify-center">
           <DialogPanel
             className={clsx(
@@ -357,14 +351,11 @@ export const TradeEditor2: React.FC<Props> = (props: Props) => {
         className="relative z-50"
         onClose={() => setShowConfirmClear(false)}
       >
-        <DialogBackdrop transition className={dialogBackdropStyle()} />
-        <div className={dialogBaseStyle()}>
+        <DialogBackdrop transition className="dialog-backdrop" />
+        <div className="dialog-base">
           <DialogPanel
             transition
-            className={clsx(
-              dialogPanelStyle(),
-              "m-12 w-full max-w-80 grow text-gray-700 select-none",
-            )}
+            className="dialog-panel m-12 w-full max-w-80 grow text-gray-700 select-none"
           >
             <div className="w-full space-y-2 rounded-2xl border-gray-200 bg-gray-100 py-4">
               <div className="py-4">
@@ -398,13 +389,10 @@ export const TradeEditor2: React.FC<Props> = (props: Props) => {
 
       {/* Preview Dialog */}
       <Dialog open={preview} className="relative z-50" onClose={() => setPreview(false)}>
-        <DialogBackdrop transition className={dialogBackdropStyle()} />
-        <div className={dialogBaseStyle()}>
+        <DialogBackdrop transition className="dialog-backdrop" />
+        <div className="dialog-base">
           <DialogPanel
-            className={clsx(
-              dialogPanelStyle(),
-              "m-4 max-h-svh overflow-y-auto border border-gray-200 bg-white pb-4",
-            )}
+            className="dialog-panel m-4 max-h-svh overflow-y-auto border border-gray-200 bg-white pb-4"
             transition
           >
             <div className="sticky top-0 bg-white/90 p-2">

@@ -19,7 +19,6 @@ import {
   useSearchParams,
 } from "react-router";
 import { MemberIcon } from "~/components/MemberIcon.tsx";
-import { pageBox, pageHeading } from "~/components/styles.ts";
 import { getAllMediaMetadata } from "~/features/media/metadata.ts";
 import { AllMembers, findMemberDescription } from "~/features/profile/members.ts";
 import { includesMember } from "~/features/profile/profile.ts";
@@ -95,8 +94,8 @@ export default function MediaIndex() {
 
   return (
     <div className="container mx-auto max-w-3xl">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>メディア</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">メディア</h1>
 
         <div className="flex justify-end">
           <Popover className="">
