@@ -12,7 +12,6 @@ import {
 import { Link, MetaFunction, ShouldRevalidateFunctionArgs, useLoaderData } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { CheckboxFilter } from "~/components/CheckboxFilter.tsx";
-import { dialogBackdropStyle } from "~/components/styles.ts";
 import { XMarkButton } from "~/components/XMarkButton.tsx";
 import { AllStageCostumes } from "~/features/costumes/costumesStage.ts";
 import { liveCategories, LiveCategoryEnum } from "~/features/events/LiveCategory.ts";
@@ -226,13 +225,7 @@ export default function Component() {
               </Drawer.Trigger>
 
               <Drawer.Portal className="relative z-50">
-                <Drawer.Backdrop
-                  className={clsx(
-                    dialogBackdropStyle(),
-                    "opacity-[calc(1-var(--drawer-swipe-progress,0))] data-swiping:duration-0",
-                    "data-swipe-dismiss:duration-150 data-swipe-dismiss:ease-out",
-                  )}
-                />
+                <Drawer.Backdrop className="dialog-backdrop" />
                 <Drawer.Viewport className="fixed inset-0 flex items-end justify-end overflow-hidden">
                   <Drawer.Popup
                     className={clsx(
