@@ -43,6 +43,7 @@ export const meta: EventMetaDescriptor = {
   },
   acts: [
     {
+      title: "ステージ 1",
       types: ["LIVE"],
       start: "14:20",
       end: "14:30",
@@ -54,8 +55,11 @@ export const meta: EventMetaDescriptor = {
       types: ["TALK"],
       start: "14:30",
       end: "14:40",
+      // 未確認。
+      // description: 涼海すう、"橋本桃呼、東山恵里沙、日向端ひなが登場しました。"
     },
     {
+      title: "ステージ 2",
       types: ["LIVE"],
       start: "18:30",
       end: "19:00",
@@ -75,6 +79,7 @@ export const meta: EventMetaDescriptor = {
       types: ["OTHER"],
       start: "19:00",
       end: "19:10",
+      description: "出演グループと写真撮影をしました。",
     },
   ],
   updatedAt: "2026-12-06",
