@@ -1,7 +1,6 @@
 import { BsDownload, BsExclamationTriangleFill, BsFiletypeJs } from "react-icons/bs";
 import { Link, MetaFunction } from "react-router";
 import { LinkCard } from "~/components/link-card/LinkCard.tsx";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
 export const meta: MetaFunction = () => {
@@ -18,8 +17,8 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   return (
     <div className="container mx-auto max-w-3xl">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>ユーザー スクリプト</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">ユーザー スクリプト</h1>
 
         <p className="mt-8">高嶺のなでしこに関係するユーザー スクリプトを紹介しています。</p>
 
@@ -32,7 +31,7 @@ export default function Index() {
         </div>
 
         <section className="mt-12">
-          <h2 className={sectionHeading()}>「たかねこナイト」をバックグランドで再生する</h2>
+          <h2 className="section-heading">「たかねこナイト」をバックグランドで再生する</h2>
 
           <p className="mt-4">
             iPhone で「たかねこナイト」をバックラウンド再生する方法です。この手順はページを Safari

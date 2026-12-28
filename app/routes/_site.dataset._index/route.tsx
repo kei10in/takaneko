@@ -2,7 +2,6 @@ import { clsx } from "clsx";
 import { BsDownload, BsFiletypeCsv, BsFiletypeJson } from "react-icons/bs";
 import { Link, MetaFunction, useLoaderData } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
-import { pageBox, pageHeading, sectionHeading } from "~/components/styles.ts";
 import { formatDataSize } from "~/utils/dataSize.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import type { Route } from "./+types/route.ts";
@@ -129,10 +128,10 @@ export default function Index() {
 
   return (
     <div className="container mx-auto max-w-3xl">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>データ セット</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">データ セット</h1>
         <section className="mt-8">
-          <h2 className={sectionHeading()}>セットリスト ログ</h2>
+          <h2 className="section-heading">セットリスト ログ</h2>
           <div className="my-4 space-y-1 text-sm">
             <p>高嶺のなでしこが過去のライブで披露した楽曲の記録です。</p>
             <p>

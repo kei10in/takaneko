@@ -1,6 +1,5 @@
 import { MetaFunction } from "react-router";
 import { SharableUrl } from "~/components/SharableUrl.tsx";
-import { pageBox, pageHeading } from "~/components/styles.ts";
 import { shouldUseWebShareApi } from "~/utils/browser/webShareApi.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
@@ -30,8 +29,8 @@ export default function Index() {
 
   return (
     <div className="container mx-auto max-w-3xl">
-      <section className={pageBox("px-4")}>
-        <h1 className={pageHeading()}>たかねこの RSS フィード</h1>
+      <section className="page-box px-4">
+        <h1 className="page-heading">たかねこの RSS フィード</h1>
 
         <p className="mt-8">
           高嶺のなでしこ公式サイトの RSS フィードです。ニュースとスケジュールの 2
