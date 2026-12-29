@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "中京テレビ「あさドレ♪」",
+  keywords: ["あさドレ♪"],
   category: "TV",
   status: "CANCELED",
   date: "2025-01-23",
