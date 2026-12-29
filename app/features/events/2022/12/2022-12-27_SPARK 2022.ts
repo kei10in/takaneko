@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "SPARK 2022",
+  keywords: ["SPARK"],
   title: "SPARK 2022 in SHINAGAWA",
   category: "LIVE",
   liveType: "FESTIVAL",
