@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "でびぱっぱ 〜Road to 幕張イベントホール〜",
+  keywords: ["でびぱっぱ"],
   title: "Devil ANTHEM. presents でびぱっぱ 〜Road to 幕張イベントホール〜",
   category: "LIVE",
   liveType: "FESTIVAL",

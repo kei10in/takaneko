@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "Devil ANTHEM. Road to 雲外蒼天 でびぱっぱ2MAN",
+  keywords: ["でびぱっぱ"],
   category: "LIVE",
   liveType: "JOINT",
   date: "2026-04-28",
