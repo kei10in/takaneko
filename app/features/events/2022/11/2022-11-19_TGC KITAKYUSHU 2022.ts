@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "TGC KITAKYUSHU 2022",
+  keywords: ["TGC"],
   title: "TGC KITAKYUSHU 2022 by TOKYO GIRLS COLLECTION",
   category: "FASHION",
   liveType: "EVENT_LIVE",

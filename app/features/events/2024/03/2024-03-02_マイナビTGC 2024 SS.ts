@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "マイナビTGC 2024 S/S",
+  keywords: ["TGC"],
   title: "マイナビ TOKYO GIRLS COLLECTION 2024 SPRING / SUMMER",
   category: "FASHION",
   liveType: "EVENT_LIVE",

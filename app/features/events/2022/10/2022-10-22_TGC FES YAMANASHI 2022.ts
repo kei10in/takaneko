@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "TGC FES YAMANASHI 2022",
+  keywords: ["TGC"],
   category: "LIVE",
   liveType: "EVENT_LIVE",
   date: "2022-10-22",
