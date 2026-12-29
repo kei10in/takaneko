@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "2nd アルバム「A World in Our Colors」リリースイベント オンラインサイン会&お話し会",
+  keywords: ["A World in Our Colors"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン サイン会", "オンライン お話し会"],
   date: "2026-09-05",
