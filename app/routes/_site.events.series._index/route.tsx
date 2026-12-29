@@ -1,6 +1,10 @@
 import { HiChevronRight } from "react-icons/hi2";
 import { href, Link, MetaFunction } from "react-router";
-import { eventSeries, eventSeriesIndexTitle } from "~/features/events/series/eventSeries.ts";
+import {
+  eventSeries,
+  eventSeriesIndexTitle,
+  eventTours,
+} from "~/features/events/series/eventSeries.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
 export const meta: MetaFunction = () => [
@@ -13,20 +17,37 @@ export default function EventSeriesIndex() {
     <div className="container mx-auto lg:max-w-4xl">
       <div className="page-box space-y-8 px-4">
         <h1 className="page-heading">{eventSeriesIndexTitle}</h1>
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
-          {eventSeries.map(({ slug, title: seriesTitle }) => (
-            <li key={slug}>
-              <Link
-                className="inset-focus flex items-center justify-between gap-4 rounded-lg px-4 py-3 font-semibold text-zinc-900 hover:bg-zinc-50"
-                to={href("/events/series/:seriesSlug", { seriesSlug: slug })}
-              >
-                {seriesTitle}
-                <HiChevronRight aria-hidden="true" className="size-5 shrink-0 text-zinc-400" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <section aria-labelledby="event-tours-heading" className="space-y-4">
+          <h2 id="event-tours-heading" className="section-heading">
+            ツアー
+          </h2>
+          <SeriesLinks series={eventTours} />
+        </section>
+        <section aria-labelledby="event-fes-or-joint-heading" className="space-y-4">
+          <h2 id="event-fes-or-joint-heading" className="section-heading">
+            フェス・対バン
+          </h2>
+          <SeriesLinks series={eventSeries} />
+        </section>
       </div>
     </div>
+  );
+}
+
+function SeriesLinks({ series }: { series: { slug: string; title: string }[] }) {
+  return (
+    <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+      {series.map(({ slug, title }) => (
+        <li key={slug}>
+          <Link
+            className="inset-focus flex items-center justify-between gap-4 rounded-lg px-4 py-3 font-semibold text-zinc-900 hover:bg-zinc-50"
+            to={href("/events/series/:seriesSlug", { seriesSlug: slug })}
+          >
+            {title}
+            <HiChevronRight aria-hidden="true" className="size-5 shrink-0 text-zinc-400" />
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

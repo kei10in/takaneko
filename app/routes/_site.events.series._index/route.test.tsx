@@ -1,11 +1,11 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it } from "vitest";
 import EventSeriesIndex from "./route.tsx";
 
 afterEach(cleanup);
 
-it("4つのイベントシリーズへのリンクを表示する", () => {
+it("ツアーのリンクをほかのイベントシリーズより先に表示する", () => {
   render(
     <MemoryRouter initialEntries={["/events/series"]}>
       <EventSeriesIndex />
@@ -13,11 +13,20 @@ it("4つのイベントシリーズへのリンクを表示する", () => {
   );
 
   expect(screen.getByRole("heading", { name: "ライブ・イベント出演 (β)", level: 1 })).toBeTruthy();
+  const tours = screen.getByRole("region", { name: "ツアー" });
+  expect(within(tours).getByRole("heading", { name: "ツアー", level: 2 })).toBeTruthy();
+
   const links = screen.getAllByRole("link");
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+    ["Live Tour - Bouquet of 9 Flowers -", "/events/series/bouquet-of-9-flowers"],
+    ["Spring Ride", "/events/series/spring-ride"],
+    ["2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」", "/events/series/mabataki-sae-wasureru"],
+    ["全国ツアー2024 “わたし色に染まれ”", "/events/series/watashi-iro-ni-somare"],
+    ["全国お招きツアー2023 〜First trip〜", "/events/series/first-trip"],
     ["TIF", "/events/series/tif"],
     ["たかねこフェス", "/events/series/takaneko-fes"],
     ["@JAM EXPO", "/events/series/jam-expo"],
     ["超NATSUZOME", "/events/series/cho-natsuzome"],
   ]);
+  expect(within(tours).getAllByRole("link")).toEqual(links.slice(0, 5));
 });
