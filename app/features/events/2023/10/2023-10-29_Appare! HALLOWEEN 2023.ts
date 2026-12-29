@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "Appare! HALLOWEEN 2023",
+  keywords: ["Appare! HALLOWEEN"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2023-10-29",
