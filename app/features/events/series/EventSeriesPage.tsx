@@ -1,3 +1,4 @@
+import { GiMicrophone } from "react-icons/gi";
 import { href, Link } from "react-router";
 import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
@@ -22,13 +23,17 @@ export function EventSeriesPage({ title, years }: { title: string; years: EventS
                     to={href("/events/:eventSlug", { eventSlug: event.slug })}
                   >
                     <div aria-hidden="true" className="size-20 shrink-0 rounded-lg bg-zinc-100 p-1">
-                      {event.imagePath != undefined && (
+                      {event.imagePath != undefined ? (
                         <ThumbnailImage
                           src={event.imagePath}
                           alt=""
                           loading="lazy"
                           className="size-full object-contain"
                         />
+                      ) : (
+                        <div className="flex size-full items-center justify-center text-zinc-500">
+                          <GiMicrophone className="text-3xl" />
+                        </div>
                       )}
                     </div>
                     <div className="min-w-0">

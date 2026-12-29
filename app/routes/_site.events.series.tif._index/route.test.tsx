@@ -54,8 +54,10 @@ it("TIF の出演記録を新しい年から並べ、複数日の詳細に移動
   expect(linkWithoutImage.querySelector("img")).toBeNull();
 
   const imageFrame = links[1].querySelector("time")?.parentElement?.previousElementSibling;
-  const emptyFrame = linkWithoutImage.querySelector("time")?.parentElement?.previousElementSibling;
+  const iconFrame = linkWithoutImage.querySelector("time")?.parentElement?.previousElementSibling;
   expect(imageFrame?.contains(thumbnail)).toBe(true);
-  expect(emptyFrame?.childElementCount).toBe(0);
-  expect(emptyFrame?.className).toBe(imageFrame?.className);
+  expect(imageFrame?.querySelector("svg")).toBeNull();
+  expect(iconFrame?.querySelector("svg")).toBeTruthy();
+  expect(iconFrame?.getAttribute("aria-hidden")).toBe("true");
+  expect(iconFrame?.className).toBe(imageFrame?.className);
 });
