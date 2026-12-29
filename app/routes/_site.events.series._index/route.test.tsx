@@ -12,7 +12,7 @@ it("4つのイベントシリーズへのリンクを表示する", () => {
     </MemoryRouter>,
   );
 
-  expect(screen.getByRole("heading", { name: "イベントシリーズ", level: 1 })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "ライブ・イベント出演 (β)", level: 1 })).toBeTruthy();
   const links = screen.getAllByRole("link");
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
     ["TIF", "/events/series/tif"],

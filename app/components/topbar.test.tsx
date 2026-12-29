@@ -56,14 +56,14 @@ describe("Topbar", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "メニューを開く" }));
   });
 
-  it("モバイルのデータベースからイベントシリーズへ移動するとメニューを閉じる", async () => {
+  it("モバイルのデータベースからイベント出演へ移動するとメニューを閉じる", async () => {
     renderTopbar();
     fireEvent.click(screen.getByRole("button", { name: "メニューを開く" }));
 
     const menu = await screen.findByRole("navigation", { name: "サイトメニュー" });
     const database = within(menu).getByText("データベース").closest("li");
     assert(database);
-    fireEvent.click(within(database).getByRole("link", { name: "イベントシリーズ" }));
+    fireEvent.click(within(database).getByRole("link", { name: "ライブ・イベント出演 (β)" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("navigation", { name: "サイトメニュー" })).toBeNull();
@@ -71,12 +71,12 @@ describe("Topbar", () => {
     expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/events/series");
   });
 
-  it("デスクトップのデータベースからイベントシリーズへ移動できる", async () => {
+  it("デスクトップのデータベースからイベント出演へ移動できる", async () => {
     renderTopbar();
     fireEvent.click(screen.getByRole("button", { name: "データベース" }));
 
     const menu = await screen.findByRole("menu", { name: "データベース" });
-    fireEvent.click(within(menu).getByRole("menuitem", { name: "イベントシリーズ" }));
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "ライブ・イベント出演 (β)" }));
 
     expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/events/series");
   });

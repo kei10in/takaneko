@@ -24,6 +24,7 @@ import {
 import { HiBars3, HiXMark } from "react-icons/hi2";
 import { href, Link } from "react-router";
 import { SiteName } from "~/constants.ts";
+import { eventSeriesIndexTitle } from "~/features/events/series/eventSeries.ts";
 import { iconButton } from "./styles/buttons";
 
 type TopBarLink = {
@@ -70,7 +71,7 @@ const TopBarMenu: TopBarMenuItem[] = [
         url: "/setlists",
       },
       {
-        title: "イベントシリーズ",
+        title: eventSeriesIndexTitle,
         Icon: BsCalendarEvent,
         url: href("/events/series"),
       },

@@ -1,3 +1,5 @@
+export const eventSeriesIndexTitle = "ライブ・イベント出演 (β)";
+
 type EventSeries = {
   slug: string;
   title: string;

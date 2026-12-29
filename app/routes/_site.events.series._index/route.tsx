@@ -1,12 +1,10 @@
 import { HiChevronRight } from "react-icons/hi2";
 import { href, Link, MetaFunction } from "react-router";
-import { eventSeries } from "~/features/events/series/eventSeries.ts";
+import { eventSeries, eventSeriesIndexTitle } from "~/features/events/series/eventSeries.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
-const title = "イベントシリーズ";
-
 export const meta: MetaFunction = () => [
-  { title: formatTitle(title) },
+  { title: formatTitle(eventSeriesIndexTitle) },
   { name: "description", content: "高嶺のなでしこの出演イベントをシリーズごとにまとめました。" },
 ];
 
@@ -14,7 +12,7 @@ export default function EventSeriesIndex() {
   return (
     <div className="container mx-auto lg:max-w-4xl">
       <div className="page-box space-y-8 px-4">
-        <h1 className="page-heading">{title}</h1>
+        <h1 className="page-heading">{eventSeriesIndexTitle}</h1>
         <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
           {eventSeries.map(({ slug, title: seriesTitle }) => (
             <li key={slug}>
