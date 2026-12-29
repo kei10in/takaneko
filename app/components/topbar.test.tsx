@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, assert, describe, expect, it } from "vitest";
 import { Topbar } from "./topbar.tsx";
 
 afterEach(cleanup);
@@ -56,16 +56,28 @@ describe("Topbar", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "メニューを開く" }));
   });
 
-  it("リンクを選ぶとページへ移動し、メニューを閉じる", async () => {
+  it("モバイルのデータベースからイベントシリーズへ移動するとメニューを閉じる", async () => {
     renderTopbar();
     fireEvent.click(screen.getByRole("button", { name: "メニューを開く" }));
 
     const menu = await screen.findByRole("navigation", { name: "サイトメニュー" });
-    fireEvent.click(within(menu).getByRole("link", { name: "スケジュール" }));
+    const database = within(menu).getByText("データベース").closest("li");
+    assert(database);
+    fireEvent.click(within(database).getByRole("link", { name: "イベントシリーズ" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("navigation", { name: "サイトメニュー" })).toBeNull();
     });
-    expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/calendar");
+    expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/events/series");
+  });
+
+  it("デスクトップのデータベースからイベントシリーズへ移動できる", async () => {
+    renderTopbar();
+    fireEvent.click(screen.getByRole("button", { name: "データベース" }));
+
+    const menu = await screen.findByRole("menu", { name: "データベース" });
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "イベントシリーズ" }));
+
+    expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/events/series");
   });
 });

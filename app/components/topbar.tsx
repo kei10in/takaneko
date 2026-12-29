@@ -11,6 +11,7 @@ import { Fragment } from "react";
 import {
   BsArrowLeftRight,
   BsCalendar,
+  BsCalendarEvent,
   BsCart,
   BsFilm,
   BsGraphUp,
@@ -21,7 +22,7 @@ import {
   BsPersonVcard,
 } from "react-icons/bs";
 import { HiBars3, HiXMark } from "react-icons/hi2";
-import { Link } from "react-router";
+import { href, Link } from "react-router";
 import { SiteName } from "~/constants.ts";
 import { iconButton } from "./styles/buttons";
 
@@ -67,6 +68,11 @@ const TopBarMenu: TopBarMenuItem[] = [
         title: "セットリスト",
         Icon: BsListOl,
         url: "/setlists",
+      },
+      {
+        title: "イベントシリーズ",
+        Icon: BsCalendarEvent,
+        url: href("/events/series"),
       },
       {
         title: "衣装",
