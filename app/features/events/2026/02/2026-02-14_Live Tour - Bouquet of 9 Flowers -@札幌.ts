@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "Live Tour - Bouquet of 9 Flowers -@札幌",
+  keywords: ["Bouquet of 9 Flowers"],
   category: "LIVE",
   liveType: "SOLO",
   date: "2026-02-14",
