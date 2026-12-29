@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "KBCラジオ「村重杏奈の真夜中クラブ」",
+  keywords: ["村重杏奈の真夜中クラブ"],
   category: "RADIO",
   date: "2022-09-25",
   start: "25:20",
