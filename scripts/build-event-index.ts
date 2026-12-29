@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { buildEventSeriesYears } from "~/features/event-indexes/buildEventSeriesYears.ts";
 import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
 import { buildSetlistEvents } from "~/features/event-indexes/buildSetlistEvents.ts";
 import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
@@ -7,6 +8,7 @@ import { buildLiveStatsData } from "~/features/event-indexes/liveStats.ts";
 import { buildPrefectureStatsData } from "~/features/event-indexes/prefectureStats.ts";
 import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
+import { eventSeries } from "~/features/events/series/eventSeries.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
@@ -22,6 +24,7 @@ const main = async () => {
   buildSetlistEventIndex(events, today);
   buildLiveStats(events, today);
   buildPrefectureStats(events, today);
+  buildEventSeriesIndexes(events);
 };
 
 const buildSongToLiveMap = (events: EventModule[], today: NaiveDate) => {
@@ -86,6 +89,15 @@ const buildPrefectureStats = (events: EventModule[], today: NaiveDate) => {
   const outputPath = "./public/data/stats/prefectures.json";
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, JSON.stringify(stats));
+};
+
+const buildEventSeriesIndexes = (events: EventModule[]) => {
+  Object.entries(eventSeries).forEach(([slug, { keyword }]) => {
+    const years = buildEventSeriesYears(events, keyword);
+    const outputPath = `./public/data/events/series/${slug}.json`;
+    mkdirSync(dirname(outputPath), { recursive: true });
+    writeFileSync(outputPath, JSON.stringify(years));
+  });
 };
 
 await main();
