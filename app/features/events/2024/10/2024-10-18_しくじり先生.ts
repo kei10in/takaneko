@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ABEMA「しくじり先生」",
+  keywords: ["しくじり先生 俺みたいになるな!!"],
   category: "ON_DEMAND",
   date: "2024-10-18",
   region: "Web",

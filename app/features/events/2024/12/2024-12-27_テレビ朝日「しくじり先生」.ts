@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "テレビ朝日「しくじり先生」",
+  keywords: ["しくじり先生 俺みたいになるな!!"],
   title: "テレビ朝日「しくじり先生 俺みたいになるな!!",
   category: "TV",
   date: "2024-12-27",
