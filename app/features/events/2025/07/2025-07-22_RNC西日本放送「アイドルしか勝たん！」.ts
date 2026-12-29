@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "RNC西日本放送「アイドルしか勝たん！」",
+  keywords: ["アイドルしか勝たん！"],
   category: "RADIO",
   date: "2025-07-22",
   start: "23:30",
