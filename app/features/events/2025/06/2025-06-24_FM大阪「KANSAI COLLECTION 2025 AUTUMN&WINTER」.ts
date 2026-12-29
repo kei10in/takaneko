@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "FM大阪「KANSAI COLLECTION 2025 AUTUMN&WINTER」",
+  keywords: ["関コレ"],
   category: "RADIO",
   liveType: undefined,
   date: "2025-06-24",
