@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "全国お招きツアー2023 〜First trip〜 TOUR FINAL@Zepp Shinjuku",
+  keywords: ["全国お招きツアー ～First trip～"],
   category: "LIVE",
   liveType: "SOLO",
   date: "2023-06-23",
