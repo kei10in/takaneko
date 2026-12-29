@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "超⼗代 -ULTRA TEENS FES- 2025",
+  keywords: ["超十代"],
   title: "超⼗代 -ULTRA TEENS FES- 2025 10th Anniversary presented by docomo",
   category: "FASHION",
   liveType: "EVENT_LIVE",
