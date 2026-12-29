@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "文化放送「idoLove You♬ -On The Radio-」",
+  keywords: ["idoLove You♬ -On The Radio-"],
   category: "RADIO",
   date: "2026-06-23",
   start: "28:30",
