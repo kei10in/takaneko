@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ハニフェス 2025 ～女子校文化祭 日比谷～",
+  keywords: ["ハニフェス"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2025-09-15",
