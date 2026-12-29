@@ -18,11 +18,11 @@ export const meta: EventMetaDescriptor = {
   ],
   link: {
     text: "TOKYO IDOL FESTIVAL 2022",
-    url: "https://official.idolfes.com/s/tif2022/page/timetable",
+    url: "https://official.idolfes.com/s/tif2022/",
   },
   acts: [
     {
-      title: "SIMLE GARDEN ステージ",
+      title: "SMILE GARDEN ステージ",
       types: ["LIVE"],
       setlist: [
         "衣装: アンチファン衣装",
