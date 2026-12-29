@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "トビデルたかねこ生配信！",
+  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
   title:
     "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリース・トビデル配信記念！トビデルたかねこ生配信！",
   category: "RELEASE_EVENT",

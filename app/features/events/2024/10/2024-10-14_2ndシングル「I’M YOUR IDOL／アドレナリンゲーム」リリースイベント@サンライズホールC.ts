@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント@サンライズホールC",
+  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["撮影会"],
   date: "2024-10-14",
