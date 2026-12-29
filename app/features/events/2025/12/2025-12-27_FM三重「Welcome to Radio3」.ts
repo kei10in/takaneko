@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "FM三重「Welcome to Radio3」",
+  keywords: ["Welcome to Radio3"],
   category: "RADIO",
   date: "2025-12-27",
   start: "13:55",
