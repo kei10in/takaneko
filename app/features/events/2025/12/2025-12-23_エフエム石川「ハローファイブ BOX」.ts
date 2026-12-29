@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "エフエム石川「ハローファイブ BOX」",
+  keywords: ["ハローファイブ BOX"],
   category: "RADIO",
   date: "2025-12-23",
   start: "20:55",
