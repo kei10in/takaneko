@@ -3,6 +3,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary:
     "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント@エアポートウォーク名古屋",
+  keywords: ["美しく生きろ / 恋を知った世界"],
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
   meetAndGreetTypes: ["握手会"],

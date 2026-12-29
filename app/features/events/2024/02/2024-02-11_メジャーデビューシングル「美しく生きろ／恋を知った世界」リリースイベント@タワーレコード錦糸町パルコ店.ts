@@ -3,6 +3,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary:
     "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント@タワーレコード錦糸町パルコ店",
+  keywords: ["美しく生きろ / 恋を知った世界"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["お渡し会"],
   date: "2024-02-11",

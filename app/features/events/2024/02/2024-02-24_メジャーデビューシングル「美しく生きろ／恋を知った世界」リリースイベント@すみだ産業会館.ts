@@ -3,6 +3,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary:
     "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント@すみだ産業会館",
+  keywords: ["美しく生きろ / 恋を知った世界"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["団体サイン会"],
   date: "2024-02-24",
