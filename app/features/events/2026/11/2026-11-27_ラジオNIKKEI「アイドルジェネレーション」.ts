@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ラジオNIKKEI「アイドルジェネレーション」",
+  keywords: ["アイドルジェネレーション"],
   category: "RADIO",
   date: "2026-11-27",
   start: "21:00",
