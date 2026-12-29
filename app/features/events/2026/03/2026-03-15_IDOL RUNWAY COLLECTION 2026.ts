@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "IDOL RUNWAY COLLECTION 2026",
+  keywords: ["IRC"],
   title: "CREATEs presents IDOL RUNWAY COLLECTION 2026 Supported by TGC",
   category: "FASHION",
   liveType: "EVENT_LIVE",
