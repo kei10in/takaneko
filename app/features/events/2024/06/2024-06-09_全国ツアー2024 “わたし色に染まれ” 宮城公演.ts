@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "全国ツアー2024 “わたし色に染まれ” 宮城公演",
+  keywords: ["わたし色に染まれ"],
   category: "LIVE",
   liveType: "SOLO",
   date: "2024-06-09",
