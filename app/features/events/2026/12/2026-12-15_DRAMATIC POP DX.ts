@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta";
 
 export const meta: EventMetaDescriptor = {
   summary: "DRAMATIC POP DX",
+  keywords: ["DRAMATIC POP"],
   title: "ドラマチックレコード presents DRAMATIC POP DX",
   category: "LIVE",
   liveType: "JOINT",

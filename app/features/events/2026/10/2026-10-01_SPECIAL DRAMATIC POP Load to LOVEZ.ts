@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "SPECIAL DRAMATIC POP Load to LOVEZ",
+  keywords: ["DRAMATIC POP"],
   title: "ドラマチックレコード presents SPECIAL DRAMATIC POP Load to LOVEZ",
   category: "LIVE",
   liveType: "JOINT",
