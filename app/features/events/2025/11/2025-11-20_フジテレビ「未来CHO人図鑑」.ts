@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "フジテレビ「未来CHO人図鑑」",
+  keywords: ["未来CHO人図鑑"],
   title: "フジテレビ「未来CHO人図鑑 アイドル突然ROCKコンサル Yukiya（1）」",
   category: "TV",
   date: "2025-11-20",
