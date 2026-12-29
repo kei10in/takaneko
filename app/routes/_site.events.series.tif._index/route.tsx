@@ -1,11 +1,11 @@
 import { MetaFunction, useLoaderData } from "react-router";
-import { eventSeries } from "~/features/events/series/eventSeries.ts";
+import { tifSeries } from "~/features/events/series/eventSeries.ts";
 import { EventSeriesPage } from "~/features/events/series/EventSeriesPage.tsx";
 import { loadEventSeriesYears } from "~/features/events/series/loadEventSeriesYears.server.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 import type { Route } from "./+types/route.ts";
 
-const { title } = eventSeries.tif;
+const { slug, title } = tifSeries;
 
 export const meta: MetaFunction = () => [
   { title: formatTitle(title) },
@@ -13,7 +13,7 @@ export const meta: MetaFunction = () => [
 ];
 
 export const loader = async (args: Route.LoaderArgs) => ({
-  years: await loadEventSeriesYears("tif", args),
+  years: await loadEventSeriesYears(slug, args),
 });
 
 export default function TifPage() {

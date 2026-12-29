@@ -1,9 +1,9 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { cloudflareContext } from "~/cloudflare-context.ts";
-import type { eventSeries, EventSeriesYear } from "./eventSeries.ts";
+import type { EventSeriesYear } from "./eventSeries.ts";
 
 export const loadEventSeriesYears = async (
-  slug: keyof typeof eventSeries,
+  slug: string,
   { request, context }: Pick<LoaderFunctionArgs, "request" | "context">,
 ): Promise<EventSeriesYear[]> => {
   const url = new URL(`/data/events/series/${slug}.json`, request.url).toString();

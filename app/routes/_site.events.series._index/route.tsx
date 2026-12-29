@@ -16,13 +16,13 @@ export default function EventSeriesIndex() {
       <div className="page-box space-y-8 px-4">
         <h1 className="page-heading">{title}</h1>
         <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
-          {Object.entries(eventSeries).map(([slug, series]) => (
+          {eventSeries.map(({ slug, title: seriesTitle }) => (
             <li key={slug}>
               <Link
                 className="inset-focus flex items-center justify-between gap-4 rounded-lg px-4 py-3 font-semibold text-zinc-900 hover:bg-zinc-50"
                 to={href("/events/series/:seriesSlug", { seriesSlug: slug })}
               >
-                {series.title}
+                {seriesTitle}
                 <HiChevronRight aria-hidden="true" className="size-5 shrink-0 text-zinc-400" />
               </Link>
             </li>

@@ -1,17 +1,27 @@
 type EventSeries = {
+  slug: string;
   title: string;
   keyword: string;
 };
 
-export const eventSeries = {
-  tif: { title: "TOKYO IDOL FESTIVAL (TIF)", keyword: "TIF" },
-  "takaneko-fes": { title: "たかねこフェス", keyword: "たかねこフェス" },
-  "jam-expo": { title: "@JAM EXPO", keyword: "@JAMEXPO" },
-  "cho-natsuzome": { title: "超NATSUZOME", keyword: "超NATSUZOME" },
-} satisfies Record<string, EventSeries>;
+export const tifSeries: EventSeries = {
+  slug: "tif",
+  title: "TOKYO IDOL FESTIVAL (TIF)",
+  keyword: "TIF",
+};
 
-export const isEventSeriesSlug = (slug: string | undefined): slug is keyof typeof eventSeries =>
-  slug != undefined && Object.hasOwn(eventSeries, slug);
+export const takanekoFesSeries: EventSeries = {
+  slug: "takaneko-fes",
+  title: "たかねこフェス",
+  keyword: "たかねこフェス",
+};
+
+export const eventSeries: EventSeries[] = [
+  tifSeries,
+  takanekoFesSeries,
+  { slug: "jam-expo", title: "@JAM EXPO", keyword: "@JAMEXPO" },
+  { slug: "cho-natsuzome", title: "超NATSUZOME", keyword: "超NATSUZOME" },
+];
 
 type EventSeriesEntry = {
   slug: string;

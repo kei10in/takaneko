@@ -6,13 +6,12 @@ import {
   useRouteError,
 } from "react-router";
 import { afterEach, expect, it } from "vitest";
-import type { eventSeries } from "~/features/events/series/eventSeries.ts";
 import { eventSeriesTestContext } from "~/utils/tests/eventSeries.ts";
 import SeriesPage, { loader } from "./route.tsx";
 
 afterEach(cleanup);
 
-const seriesPages: { slug: keyof typeof eventSeries; title: string; eventSlug: string }[] = [
+const seriesPages = [
   { slug: "jam-expo", title: "@JAM EXPO", eventSlug: "2026-08-29_@JAM EXPO 2026" },
   { slug: "cho-natsuzome", title: "超NATSUZOME", eventSlug: "2026-07-05_超NATSUZOME 2026 Day2" },
 ];

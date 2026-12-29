@@ -5,10 +5,10 @@ import { buildEventSeriesYears } from "~/features/event-indexes/buildEventSeries
 import { Events } from "~/features/events/events.ts";
 import { eventSeries } from "~/features/events/series/eventSeries.ts";
 
-export const eventSeriesTestContext = async (
-  seriesSlug: keyof typeof eventSeries,
-  eventSlugs: string[],
-) => {
+export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: string[]) => {
+  const series = eventSeries.find(({ slug }) => slug === seriesSlug);
+  assert(series, `イベントシリーズが見つかりません (${seriesSlug})`);
+
   const events = await Promise.all(
     eventSlugs.map(async (slug) => {
       const event = await Events.importEventModuleBySlug(slug);
@@ -24,7 +24,7 @@ export const eventSeriesTestContext = async (
         ASSETS: {
           fetch: async (url) =>
             url === `http://localhost/data/events/series/${seriesSlug}.json`
-              ? Response.json(buildEventSeriesYears(events, eventSeries[seriesSlug].keyword))
+              ? Response.json(buildEventSeriesYears(events, series.keyword))
               : new Response(null, { status: 404 }),
           connect: vi.fn<Fetcher["connect"]>(),
         },

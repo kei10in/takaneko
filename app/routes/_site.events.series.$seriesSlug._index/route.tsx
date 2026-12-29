@@ -1,18 +1,19 @@
 import { LoaderFunctionArgs, MetaFunction, useLoaderData } from "react-router";
-import { eventSeries, isEventSeriesSlug } from "~/features/events/series/eventSeries.ts";
+import { eventSeries } from "~/features/events/series/eventSeries.ts";
 import { EventSeriesPage } from "~/features/events/series/EventSeriesPage.tsx";
 import { loadEventSeriesYears } from "~/features/events/series/loadEventSeriesYears.server.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
 export const loader = async (args: LoaderFunctionArgs) => {
   const { seriesSlug } = args.params;
-  if (!isEventSeriesSlug(seriesSlug)) {
+  const series = eventSeries.find(({ slug }) => slug === seriesSlug);
+  if (series == undefined) {
     throw new Response("Event series is not found.", { status: 404 });
   }
 
   return {
-    title: eventSeries[seriesSlug].title,
-    years: await loadEventSeriesYears(seriesSlug, args),
+    title: series.title,
+    years: await loadEventSeriesYears(series.slug, args),
   };
 };
 

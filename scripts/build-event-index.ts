@@ -92,7 +92,7 @@ const buildPrefectureStats = (events: EventModule[], today: NaiveDate) => {
 };
 
 const buildEventSeriesIndexes = (events: EventModule[]) => {
-  Object.entries(eventSeries).forEach(([slug, { keyword }]) => {
+  eventSeries.forEach(({ slug, keyword }) => {
     const years = buildEventSeriesYears(events, keyword);
     const outputPath = `./public/data/events/series/${slug}.json`;
     mkdirSync(dirname(outputPath), { recursive: true });
