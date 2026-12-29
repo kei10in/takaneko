@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "たかねこフェス Vol.2 〜ウインターセッション2023〜",
+  keywords: ["たかねこフェス"],
   category: "LIVE",
   liveType: "HOSTED",
   date: "2023-12-08",

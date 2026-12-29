@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "たかねこフェス特別編「ガールズパーティ2023 春」",
+  keywords: ["たかねこフェス"],
   category: "LIVE",
   liveType: "HOSTED",
   date: "2023-05-21",
