@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "リミスタビンゴ大会",
+  keywords: ["リミスタビンゴ大会"],
   category: "STREAMING",
   date: "2026-06-07",
   open: undefined,
