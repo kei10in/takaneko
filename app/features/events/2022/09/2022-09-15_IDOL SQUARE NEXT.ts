@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "IDOL SQUARE NEXT 9/15 夜",
+  keywords: ["IDOL SQUARE NEXT"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2022-09-15",
