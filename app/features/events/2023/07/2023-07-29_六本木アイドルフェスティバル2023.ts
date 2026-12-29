@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "六本木アイドルフェスティバル2023",
+  keywords: ["RIF"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2023-07-29",
