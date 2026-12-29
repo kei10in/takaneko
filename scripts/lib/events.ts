@@ -8,7 +8,7 @@ const importGlob = (): Record<string, () => Promise<unknown>> => {
   const eventsDir = path.resolve(scriptDir, "..", "..", "app", "features", "events");
   // イベントの索引が従来どおり新しい日付から並ぶよう、パスを降順にそろえる。
   const files = glob
-    .sync(`${eventsDir.replace(/\\/gu, "/")}/*/**/*.{mdx,tsx,ts}`)
+    .sync(`${eventsDir.replace(/\\/gu, "/")}/*/*/*.{mdx,tsx,ts}`)
     .toSorted()
     .toReversed();
 
