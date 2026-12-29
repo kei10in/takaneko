@@ -28,6 +28,7 @@ type EventSeriesEntry = {
   date: string;
   title: string;
   location?: string;
+  imagePath?: string;
 };
 
 export type EventSeriesYear = {

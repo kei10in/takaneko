@@ -13,6 +13,7 @@ it("TIF の出演記録を新しい年から並べ、複数日の詳細に移動
     "2022-08-07_TOKYO IDOL FESTIVAL 2022",
     "2026-07-31_TOKYO IDOL FESTIVAL 2026",
     "2023-08-01_TIF2023 “超”決起集会",
+    "2024-08-04_TOKYO IDOL FESTIVAL 2024",
     "2026-08-01_TOKYO IDOL FESTIVAL 2026",
   ]);
 
@@ -24,7 +25,7 @@ it("TIF の出演記録を新しい年から並べ、複数日の詳細に移動
 
   await screen.findByRole("heading", { name: "TOKYO IDOL FESTIVAL (TIF)", level: 1 });
   const years = screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
-  expect(years).toEqual(["2026年", "2022年"]);
+  expect(years).toEqual(["2026年", "2024年", "2022年"]);
 
   const latestEdition = screen.getByRole("region", { name: "2026年" });
   const links = within(latestEdition).getAllByRole("link");
@@ -36,4 +37,19 @@ it("TIF の出演記録を新しい年から並べ、複数日の詳細に移動
   expect(links[1].getAttribute("href")).toBe(
     `/events/${encodeURIComponent("2026-08-01_TOKYO IDOL FESTIVAL 2026")}`,
   );
+
+  const thumbnail = links[1].querySelector("img");
+  expect(decodeURIComponent(thumbnail?.getAttribute("src") ?? "")).toContain(
+    "/events/2026/2026-08-01_TOKYO IDOL FESTIVAL 2026_高嶺のなでしこ出演タイムテーブル.jpg",
+  );
+  expect(thumbnail?.getAttribute("loading")).toBe("lazy");
+  expect(thumbnail?.getAttribute("alt")).toBe("");
+
+  const linkWithoutImage = screen.getByRole("link", { name: /TOKYO IDOL FESTIVAL 2024/u });
+  expect(linkWithoutImage.getAttribute("href")).toBe(
+    `/events/${encodeURIComponent("2024-08-04_TOKYO IDOL FESTIVAL 2024")}`,
+  );
+  expect(linkWithoutImage.querySelector("time")?.dateTime).toBe("2024-08-04");
+  expect(within(linkWithoutImage).getByText("お台場・青海周辺エリア")).toBeTruthy();
+  expect(linkWithoutImage.querySelector("img")).toBeNull();
 });

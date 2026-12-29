@@ -1,4 +1,5 @@
 import { href, Link } from "react-router";
+import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 import type { EventSeriesYear } from "./eventSeries.ts";
 
@@ -17,16 +18,26 @@ export function EventSeriesPage({ title, years }: { title: string; years: EventS
               {events.map((event) => (
                 <li key={event.slug}>
                   <Link
-                    className="inset-focus block rounded-lg px-4 py-3 hover:bg-zinc-50"
+                    className="inset-focus flex items-center gap-3 rounded-lg px-4 py-3 hover:bg-zinc-50"
                     to={href("/events/:eventSlug", { eventSlug: event.slug })}
                   >
-                    <time dateTime={event.date} className="block text-sm text-zinc-600">
-                      {displayDateWithDayOfWeek(event.date)}
-                    </time>
-                    <span className="block font-semibold text-zinc-900">{event.title}</span>
-                    {event.location && (
-                      <span className="block text-sm text-zinc-600">{event.location}</span>
+                    {event.imagePath != undefined && (
+                      <ThumbnailImage
+                        src={event.imagePath}
+                        alt=""
+                        loading="lazy"
+                        className="size-20 shrink-0 rounded-lg bg-zinc-100 object-contain p-1"
+                      />
                     )}
+                    <div className="min-w-0">
+                      <time dateTime={event.date} className="block text-sm text-zinc-600">
+                        {displayDateWithDayOfWeek(event.date)}
+                      </time>
+                      <span className="block font-semibold text-zinc-900">{event.title}</span>
+                      {event.location && (
+                        <span className="block text-sm text-zinc-600">{event.location}</span>
+                      )}
+                    </div>
                   </Link>
                 </li>
               ))}

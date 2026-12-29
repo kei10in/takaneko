@@ -13,7 +13,13 @@ export const buildEventSeriesYears = (
     .forEach(({ slug, meta }) => {
       const year = meta.date.slice(0, 4);
       const group = byYear.get(year) ?? { year, events: [] };
-      group.events.push({ slug, date: meta.date, title: meta.title, location: meta.location });
+      group.events.push({
+        slug,
+        date: meta.date,
+        title: meta.title,
+        location: meta.location,
+        imagePath: meta.images[0]?.path,
+      });
       byYear.set(year, group);
     });
   return [...byYear.values()].toReversed();
