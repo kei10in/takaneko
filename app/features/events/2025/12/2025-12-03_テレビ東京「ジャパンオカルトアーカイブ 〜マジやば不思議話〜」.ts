@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "テレビ東京「ジャパンオカルトアーカイブ 〜マジやば不思議話〜」",
+  keywords: ["ジャパンオカルトアーカイブ 〜マジやば不思議話〜"],
   title: "テレビ東京「ジャパンオカルトアーカイブ 〜マジやば不思議話〜 #3」",
   category: "TV",
   date: "2025-12-03",
