@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ハニワの日24時間生放送2026",
+  keywords: ["ハニワの日24時間生放送"],
   category: "STREAMING",
   date: "2026-08-28",
   start: undefined,
