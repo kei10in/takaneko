@@ -1,5 +1,7 @@
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { NaiveMonth } from "~/utils/datetime/NaiveMonth.ts";
+import { stem } from "~/utils/string.ts";
+import { compareEventMeta } from "./eventMeta.ts";
 import {
   EventModule,
   importEventModule,
@@ -49,10 +51,12 @@ export class EventRepository {
   };
 
   selectEventModulesByDate = (date: NaiveDate): ImportingModule[] => {
+    const y = date.year.toString().padStart(4, "0");
+    const m = date.month.toString().padStart(2, "0");
+    const prefix = `./${y}/${m}/${date.toString()}_`;
+
     const result = Object.entries(this.modules).flatMap(([filename, module]) => {
-      const y = date.year.toString().padStart(4, "0");
-      const m = date.month.toString().padStart(2, "0");
-      if (!filename.startsWith(`./${y}/${m}/${date.toString()}_`)) {
+      if (!filename.startsWith(prefix)) {
         return [];
       }
 
@@ -60,6 +64,50 @@ export class EventRepository {
     });
 
     return result;
+  };
+
+  importAdjacentEvents = async (
+    event: EventModule,
+  ): Promise<{ previous: EventModule | undefined; next: EventModule | undefined }> => {
+    const eventsInCalendarOrder = async (date: NaiveDate) => {
+      const events = await this.importEventModulesByDate(date);
+      return events.toSorted((a, b) => compareEventMeta(a.meta, b.meta));
+    };
+
+    const date = NaiveDate.parseUnsafe(event.meta.date);
+    const sameDay = await eventsInCalendarOrder(date);
+    const index = sameDay.findIndex((item) => item.filename === event.filename);
+    if (index === -1) {
+      return { previous: undefined, next: undefined };
+    }
+
+    const previous = sameDay[index - 1];
+    const next = sameDay[index + 1];
+    if (previous != undefined && next != undefined) {
+      return { previous, next };
+    }
+
+    // 開催日の一覧はファイル名から作り、候補の日付のイベントだけを読み込む。
+    const dates = [
+      ...new Set(Object.keys(this.modules).map((name) => stem(name).split("_", 1)[0])),
+    ].toSorted();
+    const dateIndex = dates.indexOf(date.toString());
+    const importEventOnNearbyDate = async (direction: -1 | 1) => {
+      for (let i = dateIndex + direction; i >= 0 && i < dates.length; i += direction) {
+        const events = await eventsInCalendarOrder(NaiveDate.parseUnsafe(dates[i]));
+        const closest = direction === -1 ? events.at(-1) : events[0];
+        if (closest != undefined) {
+          return closest;
+        }
+      }
+      return undefined;
+    };
+
+    const [previousEvent, nextEvent] = await Promise.all([
+      Promise.resolve(previous ?? importEventOnNearbyDate(-1)),
+      Promise.resolve(next ?? importEventOnNearbyDate(1)),
+    ]);
+    return { previous: previousEvent, next: nextEvent };
   };
 
   importEventModuleBySlug = async (slug: string): Promise<EventModule | undefined> => {

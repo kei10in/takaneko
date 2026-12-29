@@ -130,6 +130,11 @@
       @apply bg-nadeshiko-100 text-nadeshiko-800;
       @apply hover:bg-nadeshiko-200 hover:text-nadeshiko-900;
     }
+
+    &.button-white {
+      @apply box-border border border-zinc-300 bg-white text-zinc-600;
+      @apply hover:bg-zinc-100 hover:text-zinc-900;
+    }
   }
 
   .pill-tab-list {

@@ -1,7 +1,8 @@
 import fs from "node:fs";
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { NaiveMonth } from "~/utils/datetime/NaiveMonth.ts";
+import { EventRepository } from "./EventRepository.ts";
 import { Events } from "./events.ts";
 
 describe("EventRepository", () => {
@@ -56,6 +57,37 @@ describe("EventRepository", () => {
       const result = Events.selectEventModuleBySlug(slug);
 
       expect(result).toBeUndefined();
+    });
+  });
+
+  describe("importAdjacentEvents", () => {
+    const repository = new EventRepository({
+      "./2026/01/2026-01-03_最初の公演.ts": async () => ({
+        meta: { summary: "最初の公演", category: "LIVE", date: "2026-01-03" },
+        content: "",
+      }),
+      "./2025/12/2025-12-31_夜公演.ts": async () => ({
+        meta: { summary: "夜公演", category: "LIVE", date: "2025-12-31", start: "19:00" },
+        content: "",
+      }),
+      "./2025/12/2025-12-31_昼公演.ts": async () => ({
+        meta: { summary: "昼公演", category: "LIVE", date: "2025-12-31", start: "12:00" },
+        content: "",
+      }),
+    });
+
+    it.each([
+      ["2025-12-31_昼公演", undefined, "2025-12-31_夜公演"],
+      ["2025-12-31_夜公演", "2025-12-31_昼公演", "2026-01-03_最初の公演"],
+      ["2026-01-03_最初の公演", "2025-12-31_夜公演", undefined],
+    ])("%s の前後を開始時刻順に探し、日付と年をまたげる", async (slug, previousSlug, nextSlug) => {
+      const event = await repository.importEventModuleBySlug(slug);
+      assert(event != undefined);
+
+      const { previous, next } = await repository.importAdjacentEvents(event);
+
+      expect(previous?.slug).toBe(previousSlug);
+      expect(next?.slug).toBe(nextSlug);
     });
   });
 });
