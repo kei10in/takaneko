@@ -3,10 +3,10 @@ import { assert, vi } from "vitest";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { buildEventSeriesYears } from "~/features/event-indexes/buildEventSeriesYears.ts";
 import { Events } from "~/features/events/events.ts";
-import { eventSeries } from "~/features/events/series/eventSeries.ts";
+import { eventSeries, eventTours } from "~/features/events/series/eventSeries.ts";
 
 export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: string[]) => {
-  const series = eventSeries.find(({ slug }) => slug === seriesSlug);
+  const series = [...eventSeries, ...eventTours].find(({ slug }) => slug === seriesSlug);
   assert(series, `イベントシリーズが見つかりません (${seriesSlug})`);
 
   const events = await Promise.all(

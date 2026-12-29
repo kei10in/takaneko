@@ -8,7 +8,7 @@ import { buildLiveStatsData } from "~/features/event-indexes/liveStats.ts";
 import { buildPrefectureStatsData } from "~/features/event-indexes/prefectureStats.ts";
 import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
-import { eventSeries } from "~/features/events/series/eventSeries.ts";
+import { eventSeries, eventTours } from "~/features/events/series/eventSeries.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";
@@ -92,7 +92,7 @@ const buildPrefectureStats = (events: EventModule[], today: NaiveDate) => {
 };
 
 const buildEventSeriesIndexes = (events: EventModule[]) => {
-  eventSeries.forEach(({ slug, keyword }) => {
+  [...eventSeries, ...eventTours].forEach(({ slug, keyword }) => {
     const years = buildEventSeriesYears(events, keyword);
     const outputPath = `./public/data/events/series/${slug}.json`;
     mkdirSync(dirname(outputPath), { recursive: true });
