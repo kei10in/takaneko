@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "音泉「長月あおいのOne and Only 第4回」",
+  keywords: ["長月あおいのOne and Only"],
   category: "STREAMING",
   date: "2025-08-11",
   start: "",
