@@ -21,14 +21,16 @@ export function EventSeriesPage({ title, years }: { title: string; years: EventS
                     className="inset-focus flex items-center gap-3 rounded-lg px-4 py-3 hover:bg-zinc-50"
                     to={href("/events/:eventSlug", { eventSlug: event.slug })}
                   >
-                    {event.imagePath != undefined && (
-                      <ThumbnailImage
-                        src={event.imagePath}
-                        alt=""
-                        loading="lazy"
-                        className="size-20 shrink-0 rounded-lg bg-zinc-100 object-contain p-1"
-                      />
-                    )}
+                    <div aria-hidden="true" className="size-20 shrink-0 rounded-lg bg-zinc-100 p-1">
+                      {event.imagePath != undefined && (
+                        <ThumbnailImage
+                          src={event.imagePath}
+                          alt=""
+                          loading="lazy"
+                          className="size-full object-contain"
+                        />
+                      )}
+                    </div>
                     <div className="min-w-0">
                       <time dateTime={event.date} className="block text-sm text-zinc-600">
                         {displayDateWithDayOfWeek(event.date)}

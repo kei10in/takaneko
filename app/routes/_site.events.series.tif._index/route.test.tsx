@@ -52,4 +52,10 @@ it("TIF の出演記録を新しい年から並べ、複数日の詳細に移動
   expect(linkWithoutImage.querySelector("time")?.dateTime).toBe("2024-08-04");
   expect(within(linkWithoutImage).getByText("お台場・青海周辺エリア")).toBeTruthy();
   expect(linkWithoutImage.querySelector("img")).toBeNull();
+
+  const imageFrame = links[1].querySelector("time")?.parentElement?.previousElementSibling;
+  const emptyFrame = linkWithoutImage.querySelector("time")?.parentElement?.previousElementSibling;
+  expect(imageFrame?.contains(thumbnail)).toBe(true);
+  expect(emptyFrame?.childElementCount).toBe(0);
+  expect(emptyFrame?.className).toBe(imageFrame?.className);
 });
