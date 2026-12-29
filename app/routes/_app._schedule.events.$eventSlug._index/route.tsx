@@ -2,8 +2,8 @@ import { clsx } from "clsx";
 import { IconType } from "react-icons";
 import { BsCalendar3, BsPerson, BsPersonSlash } from "react-icons/bs";
 import {
-  HiOutlineArrowLeft,
-  HiOutlineArrowRight,
+  HiChevronLeft,
+  HiChevronRight,
   HiOutlineArrowTopRightOnSquare,
   HiOutlineCalendarDays,
   HiOutlineClock,
@@ -126,7 +126,7 @@ export default function EventPage() {
   const close = () => navigate({ pathname: "." }, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="container mx-auto lg:max-w-4xl">
+    <div className="container mx-auto mb-6 lg:max-w-4xl">
       <div className="px-4 py-4">
         <Breadcrumb
           items={[
@@ -322,9 +322,12 @@ export default function EventPage() {
         )}
       </article>
 
-      <div className="my-20 px-4">
+      <div className="mx-4 mt-18 mb-3 rounded-md bg-zinc-50 px-4 py-3">
+        <p className="text-center text-base text-zinc-500">
+          気になったイベントを iPhone や Android のカレンダーに登録できます。
+        </p>
         <Link
-          className="button mx-auto flex w-fit items-center gap-1.5"
+          className="button button-white mx-auto mt-3 flex w-fit items-center gap-1.5"
           to={eventIcsFile(slug).href}
           reloadDocument
           discover="none"
@@ -334,48 +337,64 @@ export default function EventPage() {
         </Link>
       </div>
 
-      <nav aria-label="イベントの移動" className="grid grid-cols-2 gap-2 px-4 pb-12 sm:gap-3">
-        {previous && (
+      <nav aria-label="イベントの移動" className="px-4">
+        <div className="mt-2 flex flex-nowrap items-stretch border-y border-zinc-200">
+          {previous && (
+            <Link
+              className={clsx(
+                "flex flex-1 items-center gap-2 py-3 transition-colors hover:bg-zinc-50",
+                "justify-start pr-2 text-start",
+              )}
+              to={href("/events/:eventSlug", { eventSlug: previous.slug })}
+              rel="prev"
+            >
+              <HiChevronLeft aria-hidden="true" className="size-6 shrink-0 text-zinc-400" />
+              <div>
+                <p className="text-sm text-zinc-400">前のイベント</p>
+                <p className="line-clamp-2 min-h-[2lh] text-base leading-snug">{previous.title}</p>
+                <p className="mt-auto text-sm leading-loose text-zinc-400">
+                  <time dateTime={previous.date}>{displayDateWithDayOfWeek(previous.date)}</time>
+                </p>
+              </div>
+            </Link>
+          )}
+
+          <div className="relative w-px">
+            <div className="absolute inset-0 flex w-px items-center">
+              <div className="h-80/100 w-px bg-zinc-100" />
+            </div>
+          </div>
+
+          {next && (
+            <Link
+              className={clsx(
+                "flex flex-1 items-center gap-2 py-3 transition-colors hover:bg-zinc-50",
+                "justify-end pl-2 text-end",
+              )}
+              to={href("/events/:eventSlug", { eventSlug: next.slug })}
+              rel="next"
+            >
+              <div>
+                <p className="flex items-center justify-end gap-1 text-sm text-zinc-400 sm:text-sm">
+                  次のイベント
+                </p>
+                <p className="line-clamp-2 min-h-[2lh] text-base leading-snug">{next.title}</p>
+                <p className="mt-auto text-sm leading-loose text-zinc-400">
+                  <time dateTime={next.date}>{displayDateWithDayOfWeek(next.date)}</time>
+                </p>
+              </div>
+              <HiChevronRight aria-hidden="true" className="size-6 shrink-0 text-zinc-400" />
+            </Link>
+          )}
+        </div>
+        <p className="mt-3 text-right">
           <Link
-            className="flex flex-col gap-1 rounded-xl border border-zinc-200 px-2.5 py-3 wrap-anywhere hover:bg-zinc-50 sm:px-4"
-            to={href("/events/:eventSlug", { eventSlug: previous.slug })}
-            rel="prev"
+            className="underline"
+            to={{ pathname: calendarMonthHref(m), hash: `#${d.toString()}` }}
           >
-            <span className="flex items-center gap-1 text-xs text-zinc-500 sm:text-sm">
-              <HiOutlineArrowLeft aria-hidden="true" className="size-4 shrink-0" />
-              <span>前のイベント</span>
-            </span>
-            <span className="text-sm leading-snug font-semibold sm:text-base">
-              {previous.title}
-            </span>
-            <time className="mt-auto text-xs text-zinc-500 sm:text-sm" dateTime={previous.date}>
-              {displayDateWithDayOfWeek(previous.date)}
-            </time>
+            スケジュールに戻る
           </Link>
-        )}
-        {next && (
-          <Link
-            className="col-start-2 flex flex-col gap-1 rounded-xl border border-zinc-200 px-2.5 py-3 text-right wrap-anywhere hover:bg-zinc-50 sm:px-4"
-            to={href("/events/:eventSlug", { eventSlug: next.slug })}
-            rel="next"
-          >
-            <span className="flex items-center justify-end gap-1 text-xs text-zinc-500 sm:text-sm">
-              <span>次のイベント</span>
-              <HiOutlineArrowRight aria-hidden="true" className="size-4 shrink-0" />
-            </span>
-            <span className="text-sm leading-snug font-semibold sm:text-base">{next.title}</span>
-            <time className="mt-auto text-xs text-zinc-500 sm:text-sm" dateTime={next.date}>
-              {displayDateWithDayOfWeek(next.date)}
-            </time>
-          </Link>
-        )}
-        <Link
-          className="button col-span-2 mx-auto flex w-fit items-center gap-1.5"
-          to={{ pathname: calendarMonthHref(m), hash: `#${d.toString()}` }}
-        >
-          <HiOutlineCalendarDays aria-hidden="true" className="size-5" />
-          カレンダーに戻る
-        </Link>
+        </p>
       </nav>
 
       {eventMeta.images.map((img, i) => (
