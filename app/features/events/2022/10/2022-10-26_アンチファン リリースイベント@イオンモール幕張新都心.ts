@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "アンチファン リリースイベント@イオンモール幕張新都心",
+  keywords: ["アンチファン"],
   title: "1st シングル「アンチファン」リリースイベント@イオンモール幕張新都心グランドスクエア",
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
