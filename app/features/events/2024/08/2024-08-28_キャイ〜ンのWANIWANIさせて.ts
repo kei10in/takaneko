@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "キャイ〜ンのWANIWANIさせて",
+  keywords: ["キャイ〜ンのWANIWANIさせて"],
   category: "RADIO",
   date: "2024-08-28",
   region: "ラジオ",

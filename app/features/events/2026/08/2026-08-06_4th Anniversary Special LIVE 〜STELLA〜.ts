@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "4th Anniversary Special LIVE 〜STELLA〜",
+  keywords: ["高嶺のなでしこ周年記念ライブ"],
   category: "LIVE",
   liveType: "SOLO",
   date: "2026-08-06",

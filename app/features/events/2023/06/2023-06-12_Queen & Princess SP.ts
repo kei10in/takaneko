@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "Queen & Princess SP",
+  keywords: ["Queen & Princess"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2023-06-12",

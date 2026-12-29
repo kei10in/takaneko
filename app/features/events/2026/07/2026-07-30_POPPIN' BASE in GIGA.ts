@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "POPPIN' BASE in GIGA",
+  keywords: ["POPPIN' BASE"],
   title: "THANKS 10TH GIGA Special LIVE「POPPIN' BASE in GIGA」",
   category: "LIVE",
   liveType: "FESTIVAL",

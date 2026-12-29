@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "まいにちフェス2025 ～真夏のお笑いLIVE～",
+  keywords: ["まいにちフェス"],
   title: "まいにちフェス2025 ～真夏のお笑いLIVE～ produced by au",
   category: "OTHER",
   liveType: undefined,

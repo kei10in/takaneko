@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "POPPIN' BASE in KYOTO 2025",
+  keywords: ["POPPIN' BASE"],
   title: "OSAKA GIGANTIC MUSIC FESTIVAL Special Live 「POPPIN' BASE in KYOTO 2025」",
   category: "LIVE",
   liveType: "FESTIVAL",

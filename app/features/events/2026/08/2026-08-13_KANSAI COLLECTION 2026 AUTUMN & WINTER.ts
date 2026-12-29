@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "KANSAI COLLECTION 2026 AUTUMN & WINTER",
+  keywords: ["関コレ"],
   category: "FASHION",
   liveType: undefined,
   date: "2026-08-13",

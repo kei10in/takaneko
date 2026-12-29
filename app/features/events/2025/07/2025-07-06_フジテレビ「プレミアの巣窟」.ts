@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "フジテレビ「プレミアの巣窟」",
+  keywords: ["プレミアの巣窟"],
   category: "TV",
   liveType: undefined,
   date: "2025-07-06",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "年末大感謝祭 2026",
+  keywords: ["年末大感謝祭"],
   title: "高嶺のなでしこ 年末大感謝祭 2026 個別 2 ショット撮影会・個別 TikTok 撮影会",
   category: "MEET_AND_GREET",
   liveType: undefined,

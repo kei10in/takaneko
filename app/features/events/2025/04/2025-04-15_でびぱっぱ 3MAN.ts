@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "でびぱっぱ 3MAN",
+  keywords: ["でびぱっぱ"],
   category: "LIVE",
   liveType: "JOINT",
   date: "2025-04-15",

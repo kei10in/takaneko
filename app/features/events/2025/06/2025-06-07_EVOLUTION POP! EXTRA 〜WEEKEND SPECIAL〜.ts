@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "EVOLUTION POP! EXTRA 〜WEEKEND SPECIAL〜",
+  keywords: ["EVOLUTION POP!"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2025-06-07",

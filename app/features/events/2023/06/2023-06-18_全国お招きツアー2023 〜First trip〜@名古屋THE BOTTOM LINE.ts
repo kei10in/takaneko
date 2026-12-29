@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "全国お招きツアー2023 〜First trip〜@名古屋THE BOTTOM LINE",
+  keywords: ["全国お招きツアー ～First trip～"],
   category: "LIVE",
   liveType: "HOSTED",
   date: "2023-06-18",

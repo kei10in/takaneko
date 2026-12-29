@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "lopi lopi × YUMENOHANASHI PREMIUM LIVE 0122 〜OMEDETOU〜",
+  keywords: ["YUMENOHANASHI PREMIUM LIVE"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2023-01-22",

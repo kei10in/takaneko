@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "~/features/events/eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "歌舞伎町UP GATE↑↑2026",
+  keywords: ["歌舞伎町UP GATE↑↑"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2026-05-04",

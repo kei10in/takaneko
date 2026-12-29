@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "1st アルバム「見上げるたびに、恋をする。」リリースイベント@ベルサール西新宿",
+  keywords: ["見上げるたびに、恋をする。"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["撮影会"],
   date: "2025-09-27",

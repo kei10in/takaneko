@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "年末大感謝祭2025",
+  keywords: ["年末大感謝祭"],
   category: "MEET_AND_GREET",
   meetAndGreetTypes: ["撮影会", "TikTok 撮影会"],
   date: "2025-12-27",

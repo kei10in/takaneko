@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "~/features/events/eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "TOKYO FM「山崎怜奈の誰かに話したかったこと。」",
+  keywords: ["山崎怜奈の誰かに話したかったこと。"],
   category: "RADIO",
   date: "2026-05-21",
   start: "13:00",

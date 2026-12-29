@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "オールナイトフジコ公開収録📺",
+  keywords: ["オールナイトフジコ"],
   category: "OTHER",
   date: "2024-08-14",
   region: "東京",

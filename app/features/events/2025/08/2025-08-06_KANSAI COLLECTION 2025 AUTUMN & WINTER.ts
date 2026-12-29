@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "KANSAI COLLECTION 2025 AUTUMN & WINTER",
+  keywords: ["関コレ"],
   status: "WITHDRAWN",
   category: "FASHION",
   date: "2025-08-06",

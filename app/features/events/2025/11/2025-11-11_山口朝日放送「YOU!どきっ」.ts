@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "山口朝日放送「YOU!どきっ」",
+  keywords: ["YOU!どきっ"],
   category: "TV",
   date: "2025-11-11",
   open: undefined,

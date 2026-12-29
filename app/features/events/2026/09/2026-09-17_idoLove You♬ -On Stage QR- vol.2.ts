@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "idoLove You♬ -On Stage QR- vol.2",
+  keywords: ["idoLove You♬ -On Stage QR-"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2026-09-17",

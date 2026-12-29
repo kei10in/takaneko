@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "24時間テレビ 日産チャリティーイベント",
+  keywords: ["24時間テレビ 日産チャリティーイベント"],
   category: "OTHER",
   liveType: "EVENT_LIVE",
   date: "2026-08-30",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ABCテレビ「Music House」",
+  keywords: ["Music House"],
   category: "TV",
   date: "2025-12-21",
   start: "26:25",

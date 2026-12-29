@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "生明祭 2024 MIF",
+  keywords: ["学園祭"],
   category: "LIVE",
   liveType: "EVENT_LIVE",
   date: "2024-11-03",

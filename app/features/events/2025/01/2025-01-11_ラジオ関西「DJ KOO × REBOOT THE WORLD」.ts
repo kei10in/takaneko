@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ラジオ関西「DJ KOO × REBOOT THE WORLD」",
+  keywords: ["DJ KOO × REBOOT THE WORLD"],
   category: "RADIO",
   date: "2025-01-11",
   start: "17:00",

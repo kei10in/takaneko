@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "文化放送「レコメン！」",
+  keywords: ["レコメン！"],
   category: "RADIO",
   date: "2024-02-21",
   region: "ラジオ",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "CROSS FM「MISHMASH FRIDAY -金ズマ-」",
+  keywords: ["MISHMASH FRIDAY -金ズマ-"],
   category: "RADIO",
   date: "2025-12-19",
   start: "18:00",

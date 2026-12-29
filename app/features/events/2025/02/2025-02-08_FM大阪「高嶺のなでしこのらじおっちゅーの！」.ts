@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "FM大阪「高嶺のなでしこのらじおっちゅーの！」",
+  keywords: ["高嶺のなでしこのらじおっちゅーの！"],
   category: "RADIO",
   status: "RESCHEDULED",
   date: "2025-02-08",

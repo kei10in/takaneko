@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "BS日テレ「ぽっかる」",
+  keywords: ["ぽっかる"],
   title:
     "BS日テレ「ぽっかる #31 超NATSUZOME2025 ダイジェスト②(虹のコンキスタドール・Appare!・高嶺のなでしこ・OCHA NORMA・AVAM・#2i2・Chum Toto)/ name:CMH / CiON / こがちゃんちゃん×黒嵜菜々子(Root mimi) / LINKL PLANET」",
   category: "TV",

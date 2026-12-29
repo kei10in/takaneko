@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ふるさと映画祭2025",
+  keywords: ["ふるさと映画祭"],
   category: "OTHER",
   liveType: undefined,
   date: "2025-12-26",

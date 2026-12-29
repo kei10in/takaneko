@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "KOOmic idol Festa",
+  keywords: ["KOOmic idol Festa"],
   title: "DJ KOO presents 「KOOmic idol Festa」",
   category: "LIVE",
   liveType: "FESTIVAL",

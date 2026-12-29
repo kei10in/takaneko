@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "HEROINES VALENTINE 2025",
+  keywords: ["HEROINES VALENTINE"],
   title: "TOKYO DOME presents HEROINES VALENTINE 2025",
   category: "LIVE",
   liveType: "FESTIVAL",

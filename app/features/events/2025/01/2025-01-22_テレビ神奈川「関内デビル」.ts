@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "テレビ神奈川「関内デビル」",
+  keywords: ["関内デビル"],
   category: "TV",
   date: "2025-01-22",
   start: "23:00",

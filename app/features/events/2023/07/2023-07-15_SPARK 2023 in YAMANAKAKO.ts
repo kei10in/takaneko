@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "SPARK 2023 in YAMANAKAKO",
+  keywords: ["SPARK"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2023-07-15",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta";
 
 export const meta: EventMetaDescriptor = {
   summary: "YORU-FES vol.12",
+  keywords: ["YORU-FES"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2026-12-20",

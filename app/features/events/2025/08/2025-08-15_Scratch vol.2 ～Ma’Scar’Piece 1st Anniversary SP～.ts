@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "Scratch vol.2 ～Ma’Scar’Piece 1st Anniversary SP～",
+  keywords: ["Scratch"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2025-08-15",

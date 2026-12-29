@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "今夜もHAKO-OSHI 秋のアイドル大運動会",
+  keywords: ["今夜もHAKO-OSHI 秋のアイドル大運動会"],
   category: "TV",
   date: "2023-09-11",
   region: "テレビ",

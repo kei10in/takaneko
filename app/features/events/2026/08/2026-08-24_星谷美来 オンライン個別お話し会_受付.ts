@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "星谷美来 オンライン個別お話し会 受付📋",
+  keywords: ["オンライン個別お話し会"],
   category: "SALES_OPEN",
   date: "2026-08-24",
   start: "21:10",

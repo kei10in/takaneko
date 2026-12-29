@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "柚姫の部屋 新春12時間スペシャル生配信！",
+  keywords: ["柚姫の部屋"],
   category: "STREAMING",
   date: "2025-01-13",
   region: "Web",

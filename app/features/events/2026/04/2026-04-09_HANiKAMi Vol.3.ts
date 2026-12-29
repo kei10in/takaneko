@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "HANiKAMi Vol.3",
+  keywords: ["HANiKAMi"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2026-04-09",

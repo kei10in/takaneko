@@ -3,6 +3,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary:
     "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント 追加オンラインサイン会",
+  keywords: ["美しく生きろ / 恋を知った世界"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン サイン会"],
   date: "2024-02-17",

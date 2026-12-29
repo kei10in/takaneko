@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "1st アルバム「見上げるたびに、恋をする。」リリースイベント オンラインサイン会&お話し会",
+  keywords: ["見上げるたびに、恋をする。"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン サイン会", "オンライン お話し会"],
   date: "2025-11-15",

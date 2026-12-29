@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "日テレ「FAVE IDOLS 〜今推したい最強アイドル〜」",
+  keywords: ["FAVE IDOLS 〜今推したい最強アイドル〜"],
   category: "TV",
   date: "2025-04-14",
   open: undefined,

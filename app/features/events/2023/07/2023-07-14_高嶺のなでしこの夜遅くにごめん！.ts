@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "高嶺のなでしこの夜遅くにごめん！",
+  keywords: ["高嶺のなでしこの夜遅くにごめん！"],
   category: "RADIO",
   date: "2023-07-14",
   region: "ラジオ",

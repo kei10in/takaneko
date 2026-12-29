@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta";
 
 export const meta: EventMetaDescriptor = {
   summary: "たかねこフェス vol.7 〜バレンタインパーティー2027〜",
+  keywords: ["たかねこフェス"],
   category: "LIVE",
   liveType: "HOSTED",
   date: "2027-02-14",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "YUMENOHANASHI Premium LIVE 0918@KBSホール",
+  keywords: ["YUMENOHANASHI PREMIUM LIVE"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2022-09-18",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "成城大学 柳祭2026 中夜祭",
+  keywords: ["学園祭"],
   category: "LIVE",
   liveType: "EVENT_LIVE",
   date: "2026-11-02",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "2nd アルバム「A World in Our Colors」リリースイベント@汐留シオサイト",
+  keywords: ["A World in Our Colors"],
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
   meetAndGreetTypes: ["撮影会", "握手会"],

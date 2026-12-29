@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "TOKYO FM「たかねこナイト」",
+  keywords: ["たかねこナイト"],
   title: "P-CREW Deep・高嶺のなでしこ ラジオ定期公演「たかねこナイト」",
   category: "RADIO",
   date: "2026-06-23",

@@ -3,6 +3,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary:
     "2nd アルバム「A World in Our Colors」リリースイベント 個別握手会@シティホール＆ギャラリー五反田",
+  keywords: ["A World in Our Colors"],
   category: "RELEASE_EVENT",
   liveType: undefined,
   meetAndGreetTypes: ["握手会"],

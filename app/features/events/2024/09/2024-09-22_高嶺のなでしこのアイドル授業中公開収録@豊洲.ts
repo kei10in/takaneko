@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "高嶺のなでしこのアイドル授業中 公開収録",
+  keywords: ["高嶺のなでしこのアイドル授業中"],
   category: "VARIETY",
   date: "2024-09-22",
   location: "ららぽーと豊洲 シーサイドデッキメインステージ",

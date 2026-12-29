@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "渋谷LOFT9アイドル倶楽部 vol.36",
+  keywords: ["渋谷LOFT9 アイドル倶楽部"],
   category: "OTHER",
   liveType: undefined,
   date: "2022-10-06",

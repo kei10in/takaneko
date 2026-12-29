@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "超iLiVE!",
+  keywords: ["iLiVE!"],
   title: "超iLiVE! supported by refrear",
   category: "LIVE",
   liveType: "FESTIVAL",

@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "オンライン個別お話し会 受付📋",
+  keywords: ["オンライン個別お話し会"],
   category: "SALES_OPEN",
   date: "2026-08-16",
   start: "21:00",

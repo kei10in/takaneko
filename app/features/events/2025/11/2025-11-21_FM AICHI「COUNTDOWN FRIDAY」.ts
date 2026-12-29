@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "FM AICHI「COUNTDOWN FRIDAY」",
+  keywords: ["COUNTDOWN FRIDAY"],
   category: "RADIO",
   date: "2025-11-21",
   start: "15:00",

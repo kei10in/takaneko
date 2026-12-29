@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "秋葉原アイドルサーキット vol.2",
+  keywords: ["秋葉原アイドルサーキット"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2022-11-03",

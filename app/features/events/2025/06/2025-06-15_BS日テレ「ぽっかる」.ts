@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "BS日テレ「ぽっかる」",
+  keywords: ["ぽっかる"],
   title:
     "BS日テレ「ぽっかる #28 ジャムムをきゅるして/LINKL PLANET/moxymill/TOKYO RAMBLE(マキシマムえいたそ☆成瀬瑛美・小峯愛未・まいきち・神志名和音)/超NATSUZOME2025(Appare!・OCHA NORMA・高嶺のなでしこ)」",
   category: "TV",

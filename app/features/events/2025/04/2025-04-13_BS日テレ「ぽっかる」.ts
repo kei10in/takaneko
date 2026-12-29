@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "BS日テレ「ぽっかる」",
+  keywords: ["ぽっかる"],
   title: "BS日テレ「ぽっかる #22 超十代2025特集①」",
   category: "TV",
   date: "2025-04-13",

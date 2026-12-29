@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "FM大阪「LOVE FLAP」",
+  keywords: ["LOVE FLAP"],
   title: "FM大阪「LOVE FLAP 成人の日 SPECIAL SDD〜PROMISE 20」",
   category: "RADIO",
   date: "2025-01-13",

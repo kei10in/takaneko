@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "dot yell fes 3周年SP",
+  keywords: ["dot yell fes"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2024-03-27",

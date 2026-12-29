@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ハニフェス 〜女子高文化祭 渋谷〜",
+  keywords: ["ハニフェス"],
   title: "HoneyWorks Presents ハニフェス 〜女子高文化祭 渋谷〜",
   category: "LIVE",
   liveType: "FESTIVAL",

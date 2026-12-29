@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "Seisen Festival Concert 2023",
+  keywords: ["学園祭"],
   category: "LIVE",
   liveType: "EVENT_LIVE",
   date: "2023-11-04",

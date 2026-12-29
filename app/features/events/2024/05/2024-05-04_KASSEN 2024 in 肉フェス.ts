@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "KASSEN 2024 in 肉フェス",
+  keywords: ["KASSEN"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2024-05-04",

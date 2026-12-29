@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "Appare!のなでしこ vol.2",
+  keywords: ["Appare!のなでしこ"],
   title: "『Appare!のなでしこ〜Appare!×高嶺のなでしこ 2マンライブ！〜』vol.2",
   category: "LIVE",
   liveType: "JOINT",

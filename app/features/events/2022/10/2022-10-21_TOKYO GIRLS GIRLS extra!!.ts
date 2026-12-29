@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "TOKYO GIRLS GIRLS extra!!",
+  keywords: ["TOKYO GIRLS GIRLS"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2022-10-21",

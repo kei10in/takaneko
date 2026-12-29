@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ラフメディカルアイドル科 vol.3",
+  keywords: ["ラフメディカルアイドル科"],
   category: "OTHER",
   date: "2026-09-01",
   open: "18:25",

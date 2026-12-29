@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "NATSLIVE「たかねこ初恋キッチン。#2 初恋麻婆豆腐。」",
+  keywords: ["たかねこ初恋キッチン。"],
   category: "VARIETY",
   liveType: undefined,
   date: "2026-02-25",
