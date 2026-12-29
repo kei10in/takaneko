@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "アイふた vol.45",
+  keywords: ["アイふた"],
   category: "OTHER",
   date: "2023-10-23",
   region: "東京",
