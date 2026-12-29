@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "たかねこLiFE! のあにゃんハッピーバースデー",
+  keywords: ["たかねこLiFE"],
   category: "LIVE",
   liveType: "JOINT",
   date: "2026-07-07",

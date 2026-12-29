@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "たかねこライフ！",
+  keywords: ["たかねこLiFE"],
   title: "EVOLUTION POP! Vol.79 〜たかねこライフ！ Premium〜",
   category: "LIVE",
   liveType: "JOINT",
