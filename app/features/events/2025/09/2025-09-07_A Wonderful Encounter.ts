@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "A Wonderful Encounter",
+  keywords: ["高嶺のなでしこ周年記念ライブ"],
   title: "3rd ANNIVERSARY CONCERT 「A Wonderful Encounter」",
   category: "LIVE",
   liveType: "SOLO",
