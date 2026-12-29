@@ -23,7 +23,7 @@ it("TIF の出演記録を新しい年から並べ、複数日の詳細に移動
   );
   render(<RouterProvider router={router} />);
 
-  await screen.findByRole("heading", { name: "TOKYO IDOL FESTIVAL (TIF)", level: 1 });
+  await screen.findByRole("heading", { name: "TIF", level: 1 });
   const years = screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
   expect(years).toEqual(["2026年", "2024年", "2022年"]);
 

@@ -6,7 +6,7 @@ type EventSeries = {
 
 export const tifSeries: EventSeries = {
   slug: "tif",
-  title: "TOKYO IDOL FESTIVAL (TIF)",
+  title: "TIF",
   keyword: "TIF",
 };
 
