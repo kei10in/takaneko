@@ -30,9 +30,9 @@ it("TIF の出演記録を新しい年から並べ、複数日の詳細に移動
   const latestEdition = screen.getByRole("region", { name: "2026年" });
   const links = within(latestEdition).getAllByRole("link");
   expect(links.map((link) => link.querySelector("time")?.dateTime)).toEqual([
-    "2026-07-31",
-    "2026-08-01",
     "2026-08-02",
+    "2026-08-01",
+    "2026-07-31",
   ]);
   expect(links[1].getAttribute("href")).toBe(
     `/events/${encodeURIComponent("2026-08-01_TOKYO IDOL FESTIVAL 2026")}`,

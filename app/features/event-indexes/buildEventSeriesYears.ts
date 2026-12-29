@@ -9,7 +9,10 @@ export const buildEventSeriesYears = (
   const byYear = new Map<string, EventSeriesYear>();
   events
     .filter(({ meta }) => meta.keywords.includes(keyword))
-    .toSorted((a, b) => compareEventMeta(a.meta, b.meta))
+    .toSorted((a, b) => {
+      const dateOrder = b.meta.date.localeCompare(a.meta.date);
+      return dateOrder !== 0 ? dateOrder : compareEventMeta(a.meta, b.meta);
+    })
     .forEach(({ slug, meta }) => {
       const year = meta.date.slice(0, 4);
       const group = byYear.get(year) ?? { year, events: [] };
@@ -22,5 +25,5 @@ export const buildEventSeriesYears = (
       });
       byYear.set(year, group);
     });
-  return [...byYear.values()].toReversed();
+  return [...byYear.values()];
 };
