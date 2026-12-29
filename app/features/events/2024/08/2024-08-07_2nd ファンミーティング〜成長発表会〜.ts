@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "2nd ファンミーティング〜成長発表会〜",
+  keywords: ["たかねこファンミ"],
   category: "LIVE",
   liveType: "SOLO",
   date: "2024-08-07",
