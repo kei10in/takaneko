@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "東名阪ツアー2025 – Spring Ride – 愛知公演",
+  keywords: ["Spring Ride"],
   title: "高嶺のなでしこ 東名阪ツアー 2025 – Spring Ride – 愛知公演",
   category: "LIVE",
   liveType: "SOLO",
