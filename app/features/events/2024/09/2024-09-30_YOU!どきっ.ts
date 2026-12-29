@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "YOU! どきっ",
+  keywords: ["YOU!どきっ"],
   category: "TV",
   date: "2024-09-30",
   region: "テレビ",
