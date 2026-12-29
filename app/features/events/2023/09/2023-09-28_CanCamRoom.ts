@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "CanCamRoom",
+  keywords: ["CanCam Room"],
   category: "STREAMING",
   date: "2023-09-28",
   region: "Web",
