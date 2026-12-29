@@ -19,7 +19,7 @@ export const buildEventSeriesYears = (
       group.events.push({
         slug,
         date: meta.date,
-        title: meta.title,
+        title: meta.summary,
         location: meta.location,
         imagePath: meta.images[0]?.path,
       });

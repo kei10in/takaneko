@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import {
   createMemoryRouter,
   isRouteErrorResponse,
@@ -12,8 +12,18 @@ import SeriesPage, { loader } from "./route.tsx";
 afterEach(cleanup);
 
 const seriesPages = [
-  { slug: "jam-expo", title: "@JAM EXPO", eventSlug: "2026-08-29_@JAM EXPO 2026" },
-  { slug: "cho-natsuzome", title: "超NATSUZOME", eventSlug: "2026-07-05_超NATSUZOME 2026 Day2" },
+  {
+    slug: "jam-expo",
+    title: "@JAM EXPO",
+    eventSlug: "2026-08-29_@JAM EXPO 2026",
+    eventName: "@JAM EXPO 2026",
+  },
+  {
+    slug: "cho-natsuzome",
+    title: "超NATSUZOME",
+    eventSlug: "2026-07-05_超NATSUZOME 2026 Day2",
+    eventName: "超NATSUZOME 2026 Day2",
+  },
 ];
 
 const renderSeries = (
@@ -40,7 +50,7 @@ const renderSeries = (
 
 it.each(seriesPages)(
   "$title の開催回から詳細ページに進める",
-  async ({ slug, title, eventSlug }) => {
+  async ({ slug, title, eventSlug, eventName }) => {
     const getContext = await eventSeriesTestContext(
       slug,
       seriesPages.map((series) => series.eventSlug),
@@ -52,6 +62,7 @@ it.each(seriesPages)(
     expect(links.map((link) => decodeURIComponent(link.getAttribute("href") ?? ""))).toEqual([
       `/events/${eventSlug}`,
     ]);
+    expect(within(links[0]).getByText(eventName)).toBeTruthy();
   },
 );
 
