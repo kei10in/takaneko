@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ONE AND ONLY Vol.46 SP",
+  keywords: ["ONE AND ONLY"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2026-10-29",
