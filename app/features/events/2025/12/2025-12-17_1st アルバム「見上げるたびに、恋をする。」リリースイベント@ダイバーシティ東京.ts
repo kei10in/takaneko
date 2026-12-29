@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "1st アルバム「見上げるたびに、恋をする。」リリースイベント@ダイバーシティ東京",
+  keywords: ["見上げるたびに、恋をする。"],
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
   meetAndGreetTypes: ["握手会"],
