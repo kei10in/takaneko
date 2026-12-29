@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta";
 
 export const meta: EventMetaDescriptor = {
   summary: "Anime Festival Asia Singapore 2026",
+  keywords: ["AFA"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2026-11-29",
