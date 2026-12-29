@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "うるトラすフェスタ 2023 〜夏スペシャル in 豊洲PIT〜",
+  keywords: ["うるトラすフェスタ"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2023-07-14",
