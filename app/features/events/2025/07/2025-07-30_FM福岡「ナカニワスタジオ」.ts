@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "FM福岡「ナカニワスタジオ」",
+  keywords: ["ナカニワスタジオ"],
   category: "RADIO",
   date: "2025-07-30",
   start: "20:30",
