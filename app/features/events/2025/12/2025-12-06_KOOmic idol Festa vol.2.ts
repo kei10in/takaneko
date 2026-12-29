@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "KOOmic idol Festa vol.2",
+  keywords: ["KOOmic idol Festa"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2025-12-06",
