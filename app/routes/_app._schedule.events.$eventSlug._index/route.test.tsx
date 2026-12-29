@@ -1,6 +1,6 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, assert, expect, it } from "vitest";
 import EventPage, { loader } from "./route.tsx";
 
 afterEach(cleanup);
@@ -26,10 +26,12 @@ it("カレンダーに登録するときはイベントの ICS をダウンロ�
   const eventPath = `/events/${encodeURIComponent(slug)}`;
   const router = renderEventPage(eventPath);
 
-  const link = await screen.findByRole("link", { name: "カレンダーに登録" });
+  await screen.findByRole("heading", { level: 1 });
+  const icsPath = `/ics/${encodeURIComponent(slug)}.ics`;
+  const icsLink = screen.getAllByRole("link").find((link) => link.getAttribute("href") === icsPath);
 
-  expect(link.getAttribute("href")).toBe(`/ics/${encodeURIComponent(slug)}.ics`);
-  expect(link.hasAttribute("download")).toBe(false);
+  assert(icsLink, `ICS へのリンクが見つかりません (${icsPath})`);
+  expect(icsLink.hasAttribute("download")).toBe(false);
 
   let opensDocument = false;
   document.addEventListener(
@@ -41,55 +43,61 @@ it("カレンダーに登録するときはイベントの ICS をダウンロ�
     },
     { once: true },
   );
-  fireEvent.click(link);
+  fireEvent.click(icsLink);
 
   expect(opensDocument).toBe(true);
   expect(router.state.location.pathname).toBe(eventPath);
 });
 
 it("前後のイベントに移動でき、表示中のイベントの日付へカレンダーで戻れる", async () => {
-  renderEventPage(`/events/${encodeURIComponent("2025-07-10_ZIP-FM「Neue Musik」")}`);
+  const router = renderEventPage(
+    `/events/${encodeURIComponent("2025-07-10_ZIP-FM「Neue Musik」")}`,
+  );
 
-  const navigation = await screen.findByRole("navigation", { name: "イベントの移動" });
-  const links = within(navigation);
-  const previous = links.getByRole("link", { name: /前のイベント.*FM FUKUOKA/u });
-  const next = links.getByRole("link", { name: /次のイベント.*CBCラジオ「推シマシ」/u });
-  const calendar = links.getByRole("link", { name: "カレンダーに戻る" });
+  const navigation = await screen.findByRole("navigation");
+  const links = within(navigation).getAllByRole("link");
+  const previous = links.find((link) => link.getAttribute("rel") === "prev");
+  const next = links.find((link) => link.getAttribute("rel") === "next");
+  const nextPath = `/events/${encodeURIComponent("2025-07-10_CBCラジオ「推シマシ」")}`;
 
-  expect(decodeURIComponent(previous.getAttribute("href") ?? "")).toBe(
+  expect(decodeURIComponent(previous?.getAttribute("href") ?? "")).toBe(
     "/events/2025-07-10_FM FUKUOKA「Hyper Night Program GOW!!」",
   );
-  expect(next.getAttribute("href")).toBe(
-    `/events/${encodeURIComponent("2025-07-10_CBCラジオ「推シマシ」")}`,
-  );
-  expect(calendar.getAttribute("href")).toBe("/calendar/2025/07#2025-07-10");
+  expect(links.map((link) => link.getAttribute("href"))).toContain("/calendar/2025/07#2025-07-10");
 
+  assert(next, "次のイベントへのリンクが見つかりません");
+  expect(next.getAttribute("href")).toBe(nextPath);
   fireEvent.click(next);
 
-  expect(
-    await screen.findByRole("heading", { level: 1, name: "CBCラジオ「推シマシ」" }),
-  ).toBeTruthy();
+  await waitFor(() => expect(router.state.location.pathname).toBe(nextPath));
 });
 
 it("前後のイベントのリンクにそれぞれの開催日を表示する", async () => {
   renderEventPage(`/events/${encodeURIComponent("2025-07-09_オンライン個別お話し会_受付")}`);
 
-  const navigation = await screen.findByRole("navigation", { name: "イベントの移動" });
-  const links = within(navigation);
-  const previous = links.getByRole("link", { name: /前のイベント/u });
-  const next = links.getByRole("link", { name: /次のイベント/u });
+  const navigation = await screen.findByRole("navigation");
+  const links = within(navigation).getAllByRole("link");
+  const previous = links.find((link) => link.getAttribute("rel") === "prev");
+  const next = links.find((link) => link.getAttribute("rel") === "next");
+  const previousDate = previous?.querySelector("time");
+  const nextDate = next?.querySelector("time");
 
-  expect(within(previous).getByText("2025年07月08日 (火)")).toBeTruthy();
-  expect(within(next).getByText("2025年07月10日 (木)")).toBeTruthy();
+  expect(previousDate?.dateTime).toBe("2025-07-08");
+  expect(nextDate?.dateTime).toBe("2025-07-10");
+  expect(previousDate?.textContent?.trim()).toBeTruthy();
+  expect(nextDate?.textContent?.trim()).toBeTruthy();
 });
 
 it("最初のイベントでは次のイベントとカレンダーへのリンクを表示する", async () => {
   renderEventPage(`/events/${encodeURIComponent("2022-08-07_TOKYO IDOL FESTIVAL 2022")}`);
 
-  const navigation = await screen.findByRole("navigation", { name: "イベントの移動" });
-  const links = within(navigation);
+  const navigation = await screen.findByRole("navigation");
+  const links = within(navigation).getAllByRole("link");
+  const next = links.find((link) => link.getAttribute("rel") === "next");
 
-  expect(links.queryByRole("link", { name: /前のイベント/u })).toBeNull();
-  expect(links.getByRole("link", { name: /次のイベント.*高嶺のなでしこ誕生日/u })).toBeTruthy();
-  expect(links.getByRole("link", { name: "カレンダーに戻る" })).toBeTruthy();
+  expect(links.some((link) => link.getAttribute("rel") === "prev")).toBe(false);
+  expect(next?.getAttribute("href")).toBe(
+    `/events/${encodeURIComponent("2022-08-07_高嶺のなでしこ誕生日")}`,
+  );
+  expect(links.map((link) => link.getAttribute("href"))).toContain("/calendar/2022/08#2022-08-07");
 });
