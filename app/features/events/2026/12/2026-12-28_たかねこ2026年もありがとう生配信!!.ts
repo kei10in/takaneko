@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta";
 
 export const meta: EventMetaDescriptor = {
   summary: "たかねこ2026年もありがとう生配信!!",
+  keywords: ["たかねこ年末ありがとう生配信"],
   category: "STREAMING",
   date: "2026-12-28",
   open: undefined,

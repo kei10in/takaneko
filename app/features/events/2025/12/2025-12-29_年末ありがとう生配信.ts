@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "年末ありがとう生配信",
+  keywords: ["たかねこ年末ありがとう生配信"],
   category: "STREAMING",
   date: "2025-12-29",
   open: undefined,
