@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "「たかねこナイト」特別公演 生配信スペシャル",
+  keywords: ["たかねこナイト"],
   category: "STREAMING",
   liveType: undefined,
   date: "2025-12-16",
