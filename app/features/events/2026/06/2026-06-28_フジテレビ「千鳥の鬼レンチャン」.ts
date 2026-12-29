@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "フジテレビ「千鳥の鬼レンチャン」",
+  keywords: ["千鳥の鬼レンチャン"],
   category: "TV",
   date: "2026-06-28",
   start: "19:00",
