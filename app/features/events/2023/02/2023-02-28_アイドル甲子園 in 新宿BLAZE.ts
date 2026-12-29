@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "アイドル甲子園 in 新宿BLAZE",
+  keywords: ["アイドル甲子園"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2023-02-28",

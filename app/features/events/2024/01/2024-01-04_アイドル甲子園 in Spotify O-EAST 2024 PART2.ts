@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "アイドル甲子園 in Spotify O-EAST 2024 PART2",
+  keywords: ["アイドル甲子園"],
   category: "LIVE",
   liveType: "FESTIVAL",
   date: "2024-01-04",
