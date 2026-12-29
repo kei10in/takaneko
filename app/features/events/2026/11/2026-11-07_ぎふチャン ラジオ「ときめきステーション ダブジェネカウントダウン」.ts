@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ぎふチャン ラジオ「ときめきステーション ダブジェネカウントダウン」",
+  keywords: ["ときめきステーション ダブジェネカウントダウン"],
   category: "RADIO",
   date: "2026-11-07",
   start: "12:00",
