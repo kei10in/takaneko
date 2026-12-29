@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "産業能率大学 第61回産能祭",
+  keywords: ["学園祭"],
   title: "産業能率大学 第61回産能祭 SANNO FES SPECIAL LIVE 2026 ~Pave Smiles.~",
   category: "LIVE",
   liveType: "EVENT_LIVE",
