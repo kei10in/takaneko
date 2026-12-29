@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "STARRZ TOKYO 2025",
+  keywords: ["STARRZ TOKYO"],
   category: "LIVE",
   liveType: "EVENT_LIVE",
   date: "2025-09-23",
