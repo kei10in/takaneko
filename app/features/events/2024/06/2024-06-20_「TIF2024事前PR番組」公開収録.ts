@@ -1,7 +1,7 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "TIF2024事前PR番組 公開収録",
+  summary: "「TIF2024事前PR番組」公開収録",
   category: "OTHER",
   liveType: "EVENT_LIVE",
   date: "2024-06-20",
