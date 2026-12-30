@@ -29,6 +29,7 @@ import { Mdx } from "~/components/Mdx.tsx";
 import { EventMetaChips } from "~/features/calendars/EventMetaChips.tsx";
 import { EventTypeLabel } from "~/features/calendars/EventTypeLabel.tsx";
 import { calendarMonthHref, dateHref } from "~/features/calendars/utils.ts";
+import { allEventSeries } from "~/features/event-series/eventSeries.ts";
 import { Events } from "~/features/events/events.ts";
 import { EventType } from "~/features/events/EventType.ts";
 import { twitterCard } from "~/features/events/twitterCard.ts";
@@ -92,10 +93,14 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
   }
 
   const { previous, next } = await Events.importAdjacentEvents(event);
+  const relatedSeries = allEventSeries
+    .filter(({ keyword }) => event.meta.keywords.includes(keyword))
+    .map(({ slug, title }) => ({ slug, title }));
 
   return {
     slug: event.slug,
     eventMeta: event.meta,
+    relatedSeries,
     previous: previous && {
       slug: previous.slug,
       title: previous.meta.title ?? previous.meta.summary,
@@ -110,7 +115,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 };
 
 export default function EventPage() {
-  const { slug, eventMeta, previous, next } = useLoaderData<typeof loader>();
+  const { slug, eventMeta, relatedSeries, previous, next } = useLoaderData<typeof loader>();
   const d = NaiveDate.parseUnsafe(eventMeta.date);
   const m = d.naiveMonth();
 
@@ -336,6 +341,27 @@ export default function EventPage() {
           <p>カレンダーに登録</p>
         </Link>
       </div>
+
+      {relatedSeries.length > 0 && (
+        <section aria-labelledby="related-event-series-heading" className="my-12 space-y-3 px-4">
+          <h2 id="related-event-series-heading" className="text-lg text-zinc-900">
+            関連イベント
+          </h2>
+          <ul className="flex flex-wrap items-center">
+            {relatedSeries.map(({ slug: seriesSlug, title }) => (
+              <li key={seriesSlug}>
+                <Link
+                  className="flex h-10 w-fit items-center rounded-xl border border-zinc-300 bg-white px-4 text-sm leading-tight text-zinc-500 hover:bg-zinc-100 hover:text-zinc-600"
+                  to={href("/events/series/:seriesSlug", { seriesSlug })}
+                >
+                  <span>#</span>
+                  <span>{title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <nav aria-label="イベントの移動" className="px-4">
         <div className="mt-2 flex flex-nowrap items-stretch border-y border-zinc-200">

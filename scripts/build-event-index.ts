@@ -7,7 +7,7 @@ import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities
 import { buildLiveStatsData } from "~/features/event-indexes/liveStats.ts";
 import { buildPrefectureStatsData } from "~/features/event-indexes/prefectureStats.ts";
 import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
-import { eventSeries, eventTours } from "~/features/event-series/eventSeries.ts";
+import { allEventSeries } from "~/features/event-series/eventSeries.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
@@ -94,7 +94,7 @@ const buildPrefectureStats = (events: EventModule[], today: NaiveDate) => {
 const buildEventSeriesIndexes = (events: EventModule[]) => {
   const outputDir = "./public/data/events/series";
   mkdirSync(outputDir, { recursive: true });
-  [...eventSeries, ...eventTours].forEach(({ slug, keyword }) => {
+  allEventSeries.forEach(({ slug, keyword }) => {
     const years = buildEventSeriesYears(events, keyword);
     writeFileSync(`${outputDir}/${slug}.json`, JSON.stringify(years));
   });

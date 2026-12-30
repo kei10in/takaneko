@@ -2,11 +2,11 @@ import { RouterContextProvider } from "react-router";
 import { assert, vi } from "vitest";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { buildEventSeriesYears } from "~/features/event-indexes/buildEventSeriesYears.ts";
-import { eventSeries, eventTours } from "~/features/event-series/eventSeries.ts";
+import { allEventSeries } from "~/features/event-series/eventSeries.ts";
 import { Events } from "~/features/events/events.ts";
 
 export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: string[]) => {
-  const series = [...eventSeries, ...eventTours].find(({ slug }) => slug === seriesSlug);
+  const series = allEventSeries.find(({ slug }) => slug === seriesSlug);
   assert(series, `イベントシリーズが見つかりません (${seriesSlug})`);
 
   const events = await Promise.all(

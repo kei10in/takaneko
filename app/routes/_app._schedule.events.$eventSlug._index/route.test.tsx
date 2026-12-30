@@ -1,9 +1,33 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { afterEach, assert, expect, it } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
+import { Events } from "~/features/events/events.ts";
+import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
 import EventPage, { loader } from "./route.tsx";
 
-afterEach(cleanup);
+vi.mock(import("~/features/event-series/eventSeries.ts"), () => ({
+  allEventSeries: [
+    {
+      slug: "test-festival",
+      title: "テストフェス",
+      keyword: "フェスのキーワード",
+      pageTitle: "テストフェスの出演履歴",
+      pageDescription: "テストフェスの出演履歴です。",
+    },
+    {
+      slug: "test-tour",
+      title: "テストツアー",
+      keyword: "ツアーのキーワード",
+      pageTitle: "テストツアーの公演一覧",
+      pageDescription: "テストツアーの公演一覧です。",
+    },
+  ],
+}));
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 const renderEventPage = (eventPath: string) => {
   const router = createMemoryRouter(
@@ -20,6 +44,45 @@ const renderEventPage = (eventPath: string) => {
   render(<RouterProvider router={router} />);
   return router;
 };
+
+const renderEventPageWithKeywords = (keywords: string[]) => {
+  const slug = "2025-08-01_test-event";
+  vi.spyOn(Events, "importEventModuleBySlug").mockResolvedValue({
+    slug,
+    filename: `./2025/08/${slug}.ts`,
+    meta: makeEventMetaForTest({ keywords }),
+    Content: () => null,
+  });
+  vi.spyOn(Events, "importAdjacentEvents").mockResolvedValue({
+    previous: undefined,
+    next: undefined,
+  });
+
+  renderEventPage(`/events/${slug}`);
+};
+
+it("カレンダー登録の下に掲載先のライブ・イベントまとめへのリンクを表示する", async () => {
+  renderEventPageWithKeywords(["フェスのキーワード", "ツアーのキーワード"]);
+
+  const series = await screen.findByRole("region", { name: "関連イベント" });
+  const links = within(series).getAllByRole("link");
+  expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+    ["#テストフェス", "/events/series/test-festival"],
+    ["#テストツアー", "/events/series/test-tour"],
+  ]);
+
+  const calendar = screen.getByRole("link", { name: "カレンダーに登録" });
+  const navigation = screen.getByRole("navigation", { name: "イベントの移動" });
+  expect(calendar.compareDocumentPosition(series)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(series.compareDocumentPosition(navigation)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});
+
+it("掲載先のライブ・イベントまとめがない場合はブロックを表示しない", async () => {
+  renderEventPageWithKeywords(["フェスのキーワードを含む別のキーワード"]);
+
+  await screen.findByRole("link", { name: "カレンダーに登録" });
+  expect(screen.queryByRole("region", { name: "関連イベント" })).toBeNull();
+});
 
 it("カレンダーに登録するときはイベントの ICS をダウンロード指定なしで開く", async () => {
   const slug = "2025-07-10_ZIP-FM「Neue Musik」";

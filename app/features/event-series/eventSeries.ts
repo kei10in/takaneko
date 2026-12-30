@@ -195,6 +195,8 @@ export const eventTours: EventSeries[] = [
   firstTripTour,
 ];
 
+export const allEventSeries: readonly EventSeries[] = [...eventSeries, ...eventTours];
+
 type EventSeriesEntry = {
   slug: string;
   date: string;
