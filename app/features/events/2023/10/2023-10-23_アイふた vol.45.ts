@@ -7,7 +7,7 @@ export const meta: EventMetaDescriptor = {
   date: "2023-10-23",
   region: "東京",
   location: "渋谷LOFT9",
-  present: ["高嶺のなでしこ"],
+  present: ["涼海すう"],
   images: [
     {
       path: "",

@@ -7,6 +7,7 @@ export const meta: EventMetaDescriptor = {
   date: "2024-09-20",
   region: "東京",
   location: "東京都港区北青山 3-5-33",
+  present: ["籾山ひめり"],
   images: [
     {
       path: "/events/2024/2024-09-20_TOKYO RESIDENT Issue002_サイン&お渡し会.jpg",

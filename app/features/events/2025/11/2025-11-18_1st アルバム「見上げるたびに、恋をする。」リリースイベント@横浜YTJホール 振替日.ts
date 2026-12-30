@@ -11,8 +11,7 @@ export const meta: EventMetaDescriptor = {
   end: undefined,
   region: "東京",
   location: "渋谷ファーストタワー10F",
-  present: ["高嶺のなでしこ2"],
-  absent: ["東山恵里沙"],
+  present: ["東山恵里沙"],
   images: [
     {
       path: "/events/2025/2025-11-01_1st アルバム「見上げるたびに、恋をする。」リリースイベント@横浜YTJホール_ビクターオンラインストア.jpg",

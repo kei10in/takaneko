@@ -7,7 +7,7 @@ export const meta: EventMetaDescriptor = {
   date: "2024-04-13",
   region: "熊本",
   location: "グランメッセ熊本",
-  present: ["橋本桃呼", "橋本桃呼"],
+  present: ["橋本桃呼", "松本ももな"],
   images: [
     {
       path: "",
