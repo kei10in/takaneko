@@ -18,7 +18,10 @@ export const meta: EventMetaDescriptor = {
   acts: [
     {
       types: ["COLLABORATION LIVE"],
-      setlist: ["[コラボ]可愛くてごめん (RIZINガール2023; 高嶺のなでしこ)"],
+      setlist: [
+        "衣装: 美しく生きろ衣装",
+        "[コラボ]可愛くてごめん (RIZINガール2023; 高嶺のなでしこ)",
+      ],
     },
   ],
   updatedAt: "2025-06-14",
