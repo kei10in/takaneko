@@ -16,11 +16,11 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
     <p className="flex items-center gap-1.5 text-sm">
       {items.map((item, index) => (
         <Fragment key={index}>
-          <Link className="text-zinc-700" to={item.to}>
+          <Link className="line-clamp-1 min-w-0 text-zinc-700" to={item.to}>
             {item.label}
           </Link>
           {index < items.length - 1 && (
-            <HiChevronRight className="inline-block h-3 text-zinc-700" />
+            <HiChevronRight className="inline-block h-3 shrink-0 text-zinc-700" />
           )}
         </Fragment>
       ))}
