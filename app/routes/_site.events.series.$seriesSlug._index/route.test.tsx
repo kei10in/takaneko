@@ -122,11 +122,9 @@ it.each(seriesPages)(
     renderSeries(slug, getContext);
 
     await screen.findByRole("heading", { name: title, level: 1 });
-    const links = screen.getAllByRole("link");
-    expect(links.map((link) => decodeURIComponent(link.getAttribute("href") ?? ""))).toEqual([
-      `/events/${eventSlug}`,
-    ]);
-    expect(within(links[0]).getByText(eventName)).toBeTruthy();
+    const link = screen.getByRole<HTMLAnchorElement>("link");
+    expect(decodeURIComponent(link.pathname)).toBe(`/events/${eventSlug}`);
+    expect(within(link).getByText(eventName)).toBeTruthy();
   },
 );
 

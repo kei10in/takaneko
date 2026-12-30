@@ -92,11 +92,11 @@ const buildPrefectureStats = (events: EventModule[], today: NaiveDate) => {
 };
 
 const buildEventSeriesIndexes = (events: EventModule[]) => {
+  const outputDir = "./public/data/events/series";
+  mkdirSync(outputDir, { recursive: true });
   [...eventSeries, ...eventTours].forEach(({ slug, keyword }) => {
     const years = buildEventSeriesYears(events, keyword);
-    const outputPath = `./public/data/events/series/${slug}.json`;
-    mkdirSync(dirname(outputPath), { recursive: true });
-    writeFileSync(outputPath, JSON.stringify(years));
+    writeFileSync(`${outputDir}/${slug}.json`, JSON.stringify(years));
   });
 };
 

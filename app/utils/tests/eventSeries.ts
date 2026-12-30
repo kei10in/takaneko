@@ -16,6 +16,7 @@ export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: str
       return event;
     }),
   );
+  const years = buildEventSeriesYears(events, series.keyword);
 
   return () => {
     const context = new RouterContextProvider();
@@ -24,7 +25,7 @@ export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: str
         ASSETS: {
           fetch: async (url) =>
             url === `http://localhost/data/events/series/${seriesSlug}.json`
-              ? Response.json(buildEventSeriesYears(events, series.keyword))
+              ? Response.json(years)
               : new Response(null, { status: 404 }),
           connect: vi.fn<Fetcher["connect"]>(),
         },

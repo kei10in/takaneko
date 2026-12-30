@@ -73,9 +73,7 @@ it.each(pages)(
     render(<RouterProvider router={router} />);
 
     await screen.findByRole("heading", { name: title, level: 1 });
-    const links = screen.getAllByRole("link");
-    expect(links.map((link) => decodeURIComponent(link.getAttribute("href") ?? ""))).toEqual([
-      `/events/${eventSlug}`,
-    ]);
+    const link = screen.getByRole<HTMLAnchorElement>("link");
+    expect(decodeURIComponent(link.pathname)).toBe(`/events/${eventSlug}`);
   },
 );
