@@ -18,7 +18,16 @@ export const WHITE_graph_011: Publication = {
   ],
   featuredMembers: ["松本ももな"],
   officialTwitter: "https://x.com/takanenofficial/status/1785944849981804988",
-  links: [],
+  links: [
+    {
+      text: "かとゆり、北爪さくら、沢田京海、松本ももなの『WHITE graph』011の先行カット解禁 | ENTAME next - アイドル情報総合ニュースサイト",
+      url: "https://entamenext.com/articles/gallery/31883/154636",
+    },
+    {
+      text: "🍭 松本ももな（高嶺のなでしこ）、ヘソ見せ部屋着など大人なシチュエーションに初挑戦！『WHITE graph 011』登場【コメントあり】 - Pop'n'Roll(ポップンロール)",
+      url: "https://popnroll.tv/articles/38807",
+    },
+  ],
 };
 
 export const 松本ももな_SweetDateTime: Publication = {
