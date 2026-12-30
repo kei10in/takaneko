@@ -2,6 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "お台場冒険王2024",
+  title: "お台場冒険王2024〜人気者にアイ♡ランド〜",
   category: "LIVE",
   liveType: "EVENT_LIVE",
   date: "2024-07-27",
@@ -15,7 +16,9 @@ export const meta: EventMetaDescriptor = {
     },
   ],
   acts: {
+    title: "TIF presents アイドルステージ",
     types: ["LIVE"],
+    start: "11:30",
     setlist: [
       "衣装:わたし色に染まれ衣装",
       "[撮影可能]可愛くてごめん",
