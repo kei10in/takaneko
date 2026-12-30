@@ -327,7 +327,7 @@ export default function EventPage() {
         )}
       </article>
 
-      <div className="mx-4 mt-18 mb-3 rounded-md bg-zinc-50 px-4 py-3">
+      <div className="mx-4 mt-18 mb-12 rounded-md bg-zinc-50 px-4 py-3">
         <p className="text-center text-base text-zinc-500">
           気になったイベントを iPhone や Android のカレンダーに登録できます。
         </p>
