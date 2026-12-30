@@ -11,6 +11,7 @@ export const meta: EventMetaDescriptor = {
   region: "愛知",
   location: "エアポートウォーク名古屋",
   present: ["高嶺のなでしこ"],
+  absent: ["日向端ひな"],
   images: [
     {
       path: "",
@@ -95,6 +96,7 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## リンク
 
+  - [日向端ひな欠席のお知らせ - 公式 X](https://x.com/takanenofficial/status/1753946579722178581)
   - [公式ニュース](https://takanenonadeshiko.jp/?p=1725)
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=1742)
 `;
