@@ -23,6 +23,11 @@ export const eventFesSeries: EventSeries[] = [
   takanekoFesSeries,
   { slug: "jam-expo", title: "@JAM EXPO", keyword: "@JAMEXPO" },
   { slug: "cho-natsuzome", title: "超NATSUZOME", keyword: "超NATSUZOME" },
+  { slug: "roppongi-idol-festival", title: "六本木アイドルフェスティバル", keyword: "RIF" },
+  { slug: "idorise-festival", title: "IDORISE!! FESTIVAL", keyword: "IDORISE!! FESTIVAL" },
+  { slug: "spark", title: "SPARK", keyword: "SPARK" },
+  { slug: "kabukicho-up-gate", title: "歌舞伎町UP GATE↑↑", keyword: "歌舞伎町UP GATE↑↑" },
+  { slug: "nig-fes", title: "NIG FES", keyword: "NIG FES" },
 ];
 
 export const eventReleaseSeries: EventSeries[] = [

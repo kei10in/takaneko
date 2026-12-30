@@ -44,5 +44,10 @@ it("ツアーの次にリリースイベント、その次にフェス・対バ�
     ["たかねこフェス", "/events/series/takaneko-fes"],
     ["@JAM EXPO", "/events/series/jam-expo"],
     ["超NATSUZOME", "/events/series/cho-natsuzome"],
+    ["六本木アイドルフェスティバル", "/events/series/roppongi-idol-festival"],
+    ["IDORISE!! FESTIVAL", "/events/series/idorise-festival"],
+    ["SPARK", "/events/series/spark"],
+    ["歌舞伎町UP GATE↑↑", "/events/series/kabukicho-up-gate"],
+    ["NIG FES", "/events/series/nig-fes"],
   ]);
 });

@@ -25,6 +25,36 @@ const seriesPages = [
     eventName: "超NATSUZOME 2026 Day2",
   },
   {
+    slug: "roppongi-idol-festival",
+    title: "六本木アイドルフェスティバル",
+    eventSlug: "2026-07-26_六本木アイドルフェスティバル2026 Day2",
+    eventName: "六本木アイドルフェスティバル2026 Day2",
+  },
+  {
+    slug: "idorise-festival",
+    title: "IDORISE!! FESTIVAL",
+    eventSlug: "2025-03-09_IDORISE!! FESTIVAL 2025",
+    eventName: "IDORISE!! FESTIVAL 2025",
+  },
+  {
+    slug: "spark",
+    title: "SPARK",
+    eventSlug: "2026-09-23_SPARK 2026 in YAMANAKAKO",
+    eventName: "SPARK 2026 in YAMANAKAKO",
+  },
+  {
+    slug: "kabukicho-up-gate",
+    title: "歌舞伎町UP GATE↑↑",
+    eventSlug: "2026-05-04_歌舞伎町UP GATE↑↑2026",
+    eventName: "歌舞伎町UP GATE↑↑2026",
+  },
+  {
+    slug: "nig-fes",
+    title: "NIG FES",
+    eventSlug: "2026-03-27_NIG FES 2026",
+    eventName: "NIG FES 2026",
+  },
+  {
     slug: "a-world-in-our-colors",
     title: "A World in Our Colors",
     eventSlug: "2026-11-23_2nd アルバム「A World in Our Colors」リリースイベント",
