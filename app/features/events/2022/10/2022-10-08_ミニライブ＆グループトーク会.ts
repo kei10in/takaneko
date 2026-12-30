@@ -2,12 +2,13 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "ミニライブ＆グループトーク会",
+  keywords: ["アンチファン"],
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
   meetAndGreetTypes: ["対面お話し会"],
   date: "2022-10-08",
   region: "大阪",
-  location: "タワーレコードNU茶屋町店",
+  location: "タワーレコード梅田NU茶屋町店",
   present: ["高嶺のなでしこ"],
   absent: ["日向端ひな"],
   images: [

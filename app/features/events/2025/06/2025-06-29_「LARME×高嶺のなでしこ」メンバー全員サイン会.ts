@@ -9,7 +9,7 @@ export const meta: EventMetaDescriptor = {
   start: "18:00",
   end: "20:00",
   region: "東京",
-  location: "",
+  location: "マーチエキュート神田万世橋内「万世橋チューブ」",
   present: ["高嶺のなでしこ"],
   absent: ["春野莉々"],
   images: [

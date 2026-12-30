@@ -9,7 +9,7 @@ export const meta: EventMetaDescriptor = {
   meetAndGreetTypes: ["撮影会"],
   date: "2024-11-20",
   region: "東京",
-  location: undefined,
+  location: "ビクターエンタテインメント本社",
   present: ["高嶺のなでしこ"],
   absent: ["橋本桃呼"],
   images: [
