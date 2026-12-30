@@ -2,7 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "LIVE AROUND 2025 – Spring Ride – in Guangzhou",
-  keywords: ["Spring Ride"],
+  keywords: ["LIVE AROUND 2025 – Spring Ride –"],
   title: "高嶺のなでしこ LIVE AROUND 2025 – Spring Ride – in Guangzhou",
   category: "LIVE",
   liveType: "SOLO",
