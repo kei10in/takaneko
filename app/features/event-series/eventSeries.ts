@@ -58,7 +58,7 @@ export const eventFesSeries: EventSeries[] = [
   {
     slug: "jam-expo",
     title: "@JAM EXPO",
-    keyword: "@JAMEXPO",
+    keyword: "@JAM EXPO",
     pageTitle: titleToPageTitleForFes("@JAM EXPO"),
     pageDescription: descriptionForFest("@JAM EXPO"),
   },
