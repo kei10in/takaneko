@@ -1,6 +1,6 @@
+import type { EventSeriesYear } from "~/features/event-series/eventSeries.ts";
 import { compareEventMeta } from "~/features/events/eventMeta.ts";
 import type { EventModule } from "~/features/events/eventModule.ts";
-import type { EventSeriesYear } from "~/features/events/series/eventSeries.ts";
 import { groupBy } from "~/utils/map/groupBy.ts";
 
 export const buildEventSeriesYears = (

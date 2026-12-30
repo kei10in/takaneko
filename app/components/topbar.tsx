@@ -24,7 +24,7 @@ import {
 import { HiBars3, HiXMark } from "react-icons/hi2";
 import { href, Link } from "react-router";
 import { SiteName } from "~/constants.ts";
-import { eventSeriesIndexTitle } from "~/features/events/series/eventSeries.ts";
+import { eventSeriesIndexTitle } from "~/features/event-series/eventSeries.ts";
 import { iconButton } from "./styles/buttons";
 
 type TopBarLink = {

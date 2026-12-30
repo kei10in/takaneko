@@ -1,7 +1,7 @@
 import { LoaderFunctionArgs, MetaFunction, useLoaderData } from "react-router";
-import { eventSeries } from "~/features/events/series/eventSeries.ts";
-import { EventSeriesPage } from "~/features/events/series/EventSeriesPage.tsx";
-import { loadEventSeriesYears } from "~/features/events/series/loadEventSeriesYears.server.ts";
+import { eventSeries } from "~/features/event-series/eventSeries.ts";
+import { EventSeriesPage } from "~/features/event-series/EventSeriesPage.tsx";
+import { loadEventSeriesYears } from "~/features/event-series/loadEventSeriesYears.server.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
 export const loader = async (args: LoaderFunctionArgs) => {

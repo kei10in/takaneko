@@ -7,8 +7,8 @@ import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities
 import { buildLiveStatsData } from "~/features/event-indexes/liveStats.ts";
 import { buildPrefectureStatsData } from "~/features/event-indexes/prefectureStats.ts";
 import { makeSongPerformedList } from "~/features/event-indexes/songPerformanceStats.ts";
+import { eventSeries, eventTours } from "~/features/event-series/eventSeries.ts";
 import { EventModule } from "~/features/events/eventModule.ts";
-import { eventSeries, eventTours } from "~/features/events/series/eventSeries.ts";
 import { ALL_SONGS } from "~/features/songs/songs.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 import { Events } from "./lib/events.ts";

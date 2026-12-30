@@ -5,7 +5,7 @@ import {
   eventReleaseSeries,
   eventSeriesIndexTitle,
   eventTours,
-} from "~/features/events/series/eventSeries.ts";
+} from "~/features/event-series/eventSeries.ts";
 import { formatTitle } from "~/utils/htmlHeader.ts";
 
 export const meta: MetaFunction = () => [

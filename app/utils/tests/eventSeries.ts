@@ -2,8 +2,8 @@ import { RouterContextProvider } from "react-router";
 import { assert, vi } from "vitest";
 import { cloudflareContext } from "~/cloudflare-context.ts";
 import { buildEventSeriesYears } from "~/features/event-indexes/buildEventSeriesYears.ts";
+import { eventSeries, eventTours } from "~/features/event-series/eventSeries.ts";
 import { Events } from "~/features/events/events.ts";
-import { eventSeries, eventTours } from "~/features/events/series/eventSeries.ts";
 
 export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: string[]) => {
   const series = [...eventSeries, ...eventTours].find(({ slug }) => slug === seriesSlug);
