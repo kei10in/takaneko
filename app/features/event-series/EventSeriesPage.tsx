@@ -1,12 +1,24 @@
 import { GiMicrophone } from "react-icons/gi";
-import { href, Link } from "react-router";
+import { href, Link, useLocation } from "react-router";
+import { Breadcrumb } from "~/components/Breadcrumb.tsx";
 import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
-import type { EventSeriesYear } from "./eventSeries.ts";
+import { eventSeriesIndexTitle, type EventSeriesYear } from "./eventSeries.ts";
 
 export function EventSeriesPage({ title, years }: { title: string; years: EventSeriesYear[] }) {
+  const { pathname } = useLocation();
+
   return (
     <div className="container mx-auto lg:max-w-4xl">
+      <nav aria-label="パンくずリスト" className="px-4 py-2">
+        <Breadcrumb
+          items={[
+            { label: eventSeriesIndexTitle, to: href("/events/series") },
+            { label: title, to: pathname },
+          ]}
+        />
+      </nav>
+
       <div className="page-box space-y-10 px-4">
         <h1 className="page-heading">{title}</h1>
 

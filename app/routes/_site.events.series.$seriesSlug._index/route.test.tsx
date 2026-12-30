@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import {
   createMemoryRouter,
   isRouteErrorResponse,
@@ -122,9 +122,10 @@ it.each(seriesPages)(
     renderSeries(slug, getContext);
 
     await screen.findByRole("heading", { name: title, level: 1 });
-    const link = screen.getByRole<HTMLAnchorElement>("link");
+    const link = screen.getByRole<HTMLAnchorElement>("link", {
+      name: (name) => name.includes(eventName),
+    });
     expect(decodeURIComponent(link.pathname)).toBe(`/events/${eventSlug}`);
-    expect(within(link).getByText(eventName)).toBeTruthy();
   },
 );
 
