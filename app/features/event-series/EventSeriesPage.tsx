@@ -5,7 +5,15 @@ import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx"
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 import { eventSeriesIndexTitle, type EventSeriesYear } from "./eventSeries.ts";
 
-export function EventSeriesPage({ title, years }: { title: string; years: EventSeriesYear[] }) {
+export function EventSeriesPage({
+  title,
+  keyword,
+  years,
+}: {
+  title: string;
+  keyword: string;
+  years: EventSeriesYear[];
+}) {
   const { pathname } = useLocation();
 
   return (
@@ -14,7 +22,7 @@ export function EventSeriesPage({ title, years }: { title: string; years: EventS
         <Breadcrumb
           items={[
             { label: eventSeriesIndexTitle, to: href("/events/series") },
-            { label: title, to: pathname },
+            { label: keyword, to: pathname },
           ]}
         />
       </nav>

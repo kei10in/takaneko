@@ -13,6 +13,7 @@ export const loader = async (args: LoaderFunctionArgs) => {
 
   return {
     title: series.title,
+    keyword: series.keyword,
     pageTitle: series.pageTitle,
     pageDescription: series.pageDescription,
     years: await loadEventSeriesYears(series.slug, args),
@@ -28,7 +29,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData, location }) => {
 };
 
 export default function SeriesPage() {
-  const { title, years } = useLoaderData<typeof loader>();
+  const { title, keyword, years } = useLoaderData<typeof loader>();
 
-  return <EventSeriesPage title={title} years={years} />;
+  return <EventSeriesPage title={title} keyword={keyword} years={years} />;
 }
