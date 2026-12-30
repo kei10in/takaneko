@@ -48,6 +48,7 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=2885)
   - [公式ニュース](https://takanenonadeshiko.jp/?p=2904)
   - [公式 X 告知](https://x.com/takanenofficial/status/1858820011038503237)

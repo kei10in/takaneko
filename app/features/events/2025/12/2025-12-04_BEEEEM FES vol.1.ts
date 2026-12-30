@@ -12,6 +12,7 @@ export const meta: EventMetaDescriptor = {
   region: "東京",
   location: "Zepp Shinjuku",
   present: ["高嶺のなでしこ2"],
+  absent: ["葉月紗蘭"],
   images: [
     {
       path: "/events/2025/2025-12-04_BEEEEM FES vol.1.jpg",
@@ -65,6 +66,7 @@ export const content = /* md */ `
   - [出演報告 - 公式 X](https://x.com/takanenofficial/status/1996529952913793324)
   - [本日のおチェキ](https://x.com/takanekomanager/status/1996536815432687691)
   - [#あしたのたかねこ](https://x.com/takanenofficial/status/1996217874512564557)
+  - [葉月紗蘭欠席のお知らせ - 公式 X](https://x.com/takanenofficial/status/1996459502460387381)
   - [会場で「BEEEEM」創刊号を販売 - BEEEEM ニュース X](https://x.com/BEEEEM_NEWS/status/1993998238123278497)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/1986784890608816524)
 `;

@@ -8,6 +8,8 @@ export const meta: EventMetaDescriptor = {
   date: "2024-09-29",
   location: "Zepp Fukuoka",
   region: "福岡",
+  present: ["高嶺のなでしこ"],
+  absent: ["城月菜央"],
   images: [
     {
       path: "/events/2024/2024-09-15_Zepp TOUR 2024 「瞬きさえ忘れる。」.jpg",

@@ -55,6 +55,7 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [公式ニュース](https://takanenonadeshiko.jp/?p=2832)
   - [VICTOR ONLINE STORE](https://victor-store.jp/special/takaneko20241120)
   - [公式 X 詳細告知](https://x.com/takanenofficial/status/1855922180187365790)

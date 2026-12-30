@@ -8,6 +8,8 @@ export const meta: EventMetaDescriptor = {
   date: "2024-11-19",
   location: "豊洲 PIT",
   region: "東京",
+  present: ["高嶺のなでしこ"],
+  absent: ["橋本桃呼"],
   images: [
     {
       path: "/events/2024/2024-11-19_ッスッゴイライブ〜SP LIVE〜.jpg",
@@ -57,5 +59,6 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [ッスッゴイライブ 公式 X 告知](https://x.com/ssuggoi_live/status/1834925093157564786)
 `;

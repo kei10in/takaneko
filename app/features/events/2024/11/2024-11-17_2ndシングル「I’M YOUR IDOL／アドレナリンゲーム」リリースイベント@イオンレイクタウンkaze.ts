@@ -10,6 +10,8 @@ export const meta: EventMetaDescriptor = {
   date: "2024-11-17",
   region: "埼玉",
   location: "イオンレイクタウン kaze 翼の広場",
+  present: ["高嶺のなでしこ"],
+  absent: ["橋本桃呼"],
   images: [
     {
       path: "/events/2024/2024-11-17_2nd シングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント@埼玉.jpg",
@@ -106,6 +108,7 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [公式ニュース](https://takanenonadeshiko.jp/?p=2825)
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=2591)
   - [公式 X 詳細告知](https://x.com/takanenofficial/status/1855196348448116755)

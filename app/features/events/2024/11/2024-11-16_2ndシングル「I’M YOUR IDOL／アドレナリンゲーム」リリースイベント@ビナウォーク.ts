@@ -9,6 +9,8 @@ export const meta: EventMetaDescriptor = {
   date: "2024-11-16",
   region: "神奈川",
   location: "ビナウォーク 5 番館",
+  present: ["高嶺のなでしこ"],
+  absent: ["橋本桃呼"],
   images: [
     {
       path: "/events/2024/2024-11-16_2nd シングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント@神奈川.jpg",
@@ -103,6 +105,7 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [公式ニュース](https://takanenonadeshiko.jp/?p=2826)
   - [公式スケジュール](https://takanenonadeshiko.jp/?p=2589)
   - [公式 X 詳細告知](https://x.com/takanenofficial/status/1855196348448116755)

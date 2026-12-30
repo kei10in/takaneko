@@ -8,6 +8,7 @@ export const meta: EventMetaDescriptor = {
   date: "2024-11-11",
   location: "Spotify O-EAST",
   region: "東京",
+  present: ["高嶺のなでしこ"],
   images: [
     {
       path: "/events/2024/2024-11-11_でびぱっぱ.jpg",

@@ -8,6 +8,8 @@ export const meta: EventMetaDescriptor = {
   date: "2024-11-21",
   location: "豊洲 PIT",
   region: "東京",
+  present: ["高嶺のなでしこ"],
+  absent: ["橋本桃呼"],
   images: [
     {
       path: "/events/2024/2024-11-21_iLiVE! Vol.16.jpg",
@@ -54,6 +56,7 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [公式 X 告知](https://x.com/takanenofficial/status/1849390383899574648)
   - [iLiVE! 公式 X 告知](https://x.com/info_iLiVE/status/1849390385057128497)
 `;

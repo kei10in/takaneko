@@ -7,6 +7,8 @@ export const meta: EventMetaDescriptor = {
   meetAndGreetTypes: ["オンライン サイン会"],
   date: "2024-11-15",
   region: "Web",
+  present: ["高嶺のなでしこ"],
+  absent: ["橋本桃呼"],
   images: [
     {
       path: "/events/2024/2024-11-15_2nd シングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント@オンラインサイン会.jpg",
@@ -17,8 +19,6 @@ export const meta: EventMetaDescriptor = {
     text: "公式ニュース",
     url: "https://takanenonadeshiko.jp/?p=2793",
   },
-  present: ["高嶺のなでしこ"],
-  absent: ["橋本桃呼"],
   meetAndGreet: {
     sessions: [
       {
@@ -49,6 +49,7 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [公式ニュース](https://takanenonadeshiko.jp/?p=2793)
   - [ビクター エンターテイメント ニュース](https://www.jvcmusic.co.jp/-/News/A028511/16.html)
 `;

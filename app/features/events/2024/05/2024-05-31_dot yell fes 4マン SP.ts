@@ -12,6 +12,7 @@ export const meta: EventMetaDescriptor = {
   region: "東京",
   location: "Zepp Shinjuku",
   present: ["高嶺のなでしこ"],
+  absent: ["松本ももな"],
   images: [
     {
       path: "/events/2024/2024-05-31_dot yell fes 4マン SP.jpg",

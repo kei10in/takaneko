@@ -7,13 +7,14 @@ export const meta: EventMetaDescriptor = {
   date: "2024-09-29",
   location: "Zepp Fukuoka",
   region: "福岡",
+  present: ["高嶺のなでしこ"],
+  absent: ["城月菜央"],
   images: [
     {
       path: "/events/2024/2024-09-16_高嶺のなでしこ 2周年記念 Zepp TOUR 2024「瞬きさえ忘れる。」公演記念 エリア別サイン会.jpg",
       ref: "https://x.com/takanenofficial/status/1828356791119585411",
     },
   ],
-  absent: ["城月菜央"],
   meetAndGreet: {
     title: "個別サイン会",
     sessions: [

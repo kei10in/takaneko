@@ -8,6 +8,8 @@ export const meta: EventMetaDescriptor = {
   date: "2024-11-18",
   location: "Spotify O-East",
   region: "東京",
+  present: ["高嶺のなでしこ"],
+  absent: ["橋本桃呼"],
   images: [
     {
       path: "/events/2024/2024-11-18_MARQUEE Fes.jpg",
@@ -50,6 +52,7 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [橋本桃呼の活動に関するご報告 - 公式ニュース](https://takanenonadeshiko.jp/?p=2851)
   - [公式 X 告知](https://x.com/takanenofficial/status/1843962128023388495)
   - [MARQUEE 祭 X 告知](https://x.com/MARQUEE_matsuri/status/1840949758497866212)
 `;

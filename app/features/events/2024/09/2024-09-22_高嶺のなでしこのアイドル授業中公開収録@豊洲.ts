@@ -5,8 +5,10 @@ export const meta: EventMetaDescriptor = {
   keywords: ["高嶺のなでしこのアイドル授業中"],
   category: "VARIETY",
   date: "2024-09-22",
-  location: "ららぽーと豊洲 シーサイドデッキメインステージ",
   region: "東京",
+  location: "ららぽーと豊洲 シーサイドデッキメインステージ",
+  present: ["高嶺のなでしこ"],
+  absent: ["籾山ひめり"],
   images: [
     {
       path: "/events/2024/2024-09-22_高嶺のなでしこのアイドル授業中公開収録@豊洲.jpg",
@@ -28,5 +30,6 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [籾山ひめりイベント欠席に関するお知らせ](https://takanenonadeshiko.jp/?p=2473)
   - [MUSIC BIRD 告知](https://x.com/musicbird_fm/status/1837433540948251044)
 `;
