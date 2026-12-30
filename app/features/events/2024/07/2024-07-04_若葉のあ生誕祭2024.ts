@@ -32,7 +32,7 @@ export const meta: EventMetaDescriptor = {
   acts: {
     types: ["COLLABORATION LIVE"],
     setlist: [
-      "衣装: 私服: セーラーワンピース",
+      "衣装: セーラーワンピース",
       "[コラボ]可愛くてごめん (iLiFE!: 若葉のあ; 高嶺のなでしこ: 松本ももな)",
       "[コラボ]初恋のひと。 (iLiFE!: 若葉のあ; 高嶺のなでしこ: 松本ももな)",
     ],

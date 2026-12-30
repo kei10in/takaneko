@@ -164,12 +164,16 @@ export const SpecialCostumeNames: string[] = SpecialCostumeName.options;
 
 export const UncategorizedCostumeName = z.enum(["生誕グッズ衣装", "私服"]);
 
+// ゲスト出演など、特殊な状況で着用される衣装
+export const LimitedCostumeName = z.enum(["セーラーワンピース"]);
+
 export const CostumeName = z.enum({
   ...StageCostumeName.enum,
   ...MvCostumeName.enum,
   ...TShirtCostumeName.enum,
   ...SpecialCostumeName.enum,
   ...UncategorizedCostumeName.enum,
+  ...LimitedCostumeName.enum,
 });
 export type CostumeName = z.infer<typeof CostumeName>;
 
