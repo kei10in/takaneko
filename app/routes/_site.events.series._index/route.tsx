@@ -22,7 +22,13 @@ export default function EventSeriesIndex() {
   return (
     <div className="container mx-auto lg:max-w-4xl">
       <div className="page-box space-y-8 px-4">
-        <h1 className="page-heading">{eventSeriesIndexTitle}</h1>
+        <div className="space-y-1">
+          <h1 className="page-heading">{eventSeriesIndexTitle}</h1>
+          <p className="page-description">
+            ツアーやリリースイベント、フェスや対バンの種類ごとに公演・出演履歴をまとめました。現在試作中です。URL
+            も含めて掲載内容は随時変更されます。
+          </p>
+        </div>
         <section aria-labelledby="event-tours-heading" className="space-y-4">
           <h2 id="event-tours-heading" className="section-heading">
             ツアー
