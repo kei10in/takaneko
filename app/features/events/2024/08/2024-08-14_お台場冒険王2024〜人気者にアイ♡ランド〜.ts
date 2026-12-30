@@ -13,7 +13,7 @@ export const meta: EventMetaDescriptor = {
   present: ["高嶺のなでしこ"],
   acts: [
     {
-      types: ["PUBLIC RECORDING"],
+      types: ["PUBLIC RECORDING", "LIVE"],
       setlist: [
         "衣装: わたし色に染まれ衣装",
         "モテチェン！",

@@ -25,7 +25,7 @@ export const meta: EventMetaDescriptor = {
   },
   acts: [
     {
-      types: ["PUBLIC RECORDING"],
+      types: ["PUBLIC RECORDING", "LIVE"],
       setlist: ["衣装: わたし色に染まれ衣装", "可愛くてごめん"],
     },
   ],
