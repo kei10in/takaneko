@@ -6,12 +6,17 @@ import {
   eventSeriesIndexTitle,
   eventTours,
 } from "~/features/event-series/eventSeries.ts";
-import { formatTitle } from "~/utils/htmlHeader.ts";
+import { eventSeriesPageMeta } from "~/features/event-series/eventSeriesMeta.ts";
 
-export const meta: MetaFunction = () => [
-  { title: formatTitle(eventSeriesIndexTitle) },
-  { name: "description", content: "高嶺のなでしこの出演イベントをシリーズごとにまとめました。" },
-];
+export const meta: MetaFunction = ({ location }) =>
+  eventSeriesPageMeta(
+    {
+      pageTitle: eventSeriesIndexTitle,
+      pageDescription:
+        "高嶺のなでしこのライブ・イベントをシリーズ別にまとめました。ツアー、リリースイベント、フェス・対バンの公演や出演履歴を探せます。",
+    },
+    location.pathname,
+  );
 
 export default function EventSeriesIndex() {
   return (

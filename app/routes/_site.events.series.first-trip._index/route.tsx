@@ -1,16 +1,14 @@
 import { MetaFunction, useLoaderData } from "react-router";
 import { firstTripTour } from "~/features/event-series/eventSeries.ts";
+import { eventSeriesPageMeta } from "~/features/event-series/eventSeriesMeta.ts";
 import { EventSeriesPage } from "~/features/event-series/EventSeriesPage.tsx";
 import { loadEventSeriesYears } from "~/features/event-series/loadEventSeriesYears.server.ts";
-import { formatTitle } from "~/utils/htmlHeader.ts";
 import type { Route } from "./+types/route.ts";
 
-const { slug, title } = firstTripTour;
+const { slug, title: title } = firstTripTour;
 
-export const meta: MetaFunction = () => [
-  { title: formatTitle(title) },
-  { name: "description", content: `${title} の公演一覧。` },
-];
+export const meta: MetaFunction = ({ location }) =>
+  eventSeriesPageMeta(firstTripTour, location.pathname);
 
 export const loader = async (args: Route.LoaderArgs) => ({
   years: await loadEventSeriesYears(slug, args),

@@ -1,8 +1,8 @@
 import { LoaderFunctionArgs, MetaFunction, useLoaderData } from "react-router";
 import { eventSeries } from "~/features/event-series/eventSeries.ts";
+import { eventSeriesPageMeta } from "~/features/event-series/eventSeriesMeta.ts";
 import { EventSeriesPage } from "~/features/event-series/EventSeriesPage.tsx";
 import { loadEventSeriesYears } from "~/features/event-series/loadEventSeriesYears.server.ts";
-import { formatTitle } from "~/utils/htmlHeader.ts";
 
 export const loader = async (args: LoaderFunctionArgs) => {
   const { seriesSlug } = args.params;
@@ -13,20 +13,18 @@ export const loader = async (args: LoaderFunctionArgs) => {
 
   return {
     title: series.title,
+    pageTitle: series.pageTitle,
+    pageDescription: series.pageDescription,
     years: await loadEventSeriesYears(series.slug, args),
   };
 };
 
-export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
+export const meta: MetaFunction<typeof loader> = ({ loaderData, location }) => {
   if (loaderData == undefined) {
     return [];
   }
 
-  const { title } = loaderData;
-  return [
-    { title: formatTitle(title) },
-    { name: "description", content: `${title} の高嶺のなでしこの出演記録。` },
-  ];
+  return eventSeriesPageMeta(loaderData, location.pathname);
 };
 
 export default function SeriesPage() {

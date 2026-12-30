@@ -56,19 +56,19 @@ const seriesPages = [
   },
   {
     slug: "a-world-in-our-colors",
-    title: "A World in Our Colors",
+    title: "2nd アルバム「A World in Our Colors」",
     eventSlug: "2026-11-23_2nd アルバム「A World in Our Colors」リリースイベント",
     eventName: "2nd アルバム「A World in Our Colors」リリースイベント@横浜ワールドポーターズ",
   },
   {
     slug: "miageru-tabi-ni-koi-o-suru",
-    title: "見上げるたびに、恋をする。",
+    title: "1st アルバム「見上げるたびに、恋をする。」",
     eventSlug: "2025-11-02_1st アルバム「見上げるたびに、恋をする。」リリースイベント@TFTホール",
     eventName: "1st アルバム「見上げるたびに、恋をする。」リリースイベント@TFTホール",
   },
   {
     slug: "im-your-idol",
-    title: "I’M YOUR IDOL / アドレナリンゲーム",
+    title: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」",
     eventSlug:
       "2024-12-01_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント@阪急西宮ガーデンズ",
     eventName:
@@ -76,7 +76,7 @@ const seriesPages = [
   },
   {
     slug: "utsukushiku-ikiro",
-    title: "美しく生きろ / 恋を知った世界",
+    title: "メジャー 1st シングル「美しく生きろ / 恋を知った世界」",
     eventSlug:
       "2024-01-27_メジャーデビューシングル「美しく生きろ／恋を知った世界」リリースイベント@ダイバーシティ東京",
     eventName:
@@ -84,7 +84,7 @@ const seriesPages = [
   },
   {
     slug: "anti-fan",
-    title: "アンチファン",
+    title: "1st シングル「アンチファン」",
     eventSlug: "2022-10-29_アンチファン リリースイベント@カメイドクロック",
     eventName: "アンチファン リリースイベント@カメイドクロック",
   },

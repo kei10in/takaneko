@@ -30,7 +30,7 @@ const pages = [
   },
   {
     slug: "spring-ride",
-    title: "Spring Ride",
+    title: "東名阪ツアー 2025 – Spring Ride –",
     eventSlug: "2025-06-20_「LIVE AROUND 2025 – Spring Ride – in Guangzhou」",
     Component: SpringRidePage,
     loader: springRideLoader,
