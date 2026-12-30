@@ -34,6 +34,12 @@ export const 約束: SongMetaDescriptor = {
       videoId: "https://www.youtube.com/watch?v=wt0-O6UJlnQ",
       publishedAt: "2026-11-18",
     },
+    {
+      type: "dance-practice",
+      text: "Dance Practice Video",
+      videoId: "https://www.youtube.com/watch?v=Zy2tSSX0liY",
+      publishedAt: "2026-11-22",
+    },
   ],
 
   recordings: [
