@@ -58,7 +58,7 @@ export const eventFesSeries: EventSeries[] = [
   {
     slug: "jam-expo",
     title: "@JAM EXPO",
-    keyword: "@JAMEXPO",
+    keyword: "@JAM EXPO",
     pageTitle: titleToPageTitleForFes("@JAM EXPO"),
     pageDescription: descriptionForFest("@JAM EXPO"),
   },
@@ -189,7 +189,7 @@ export const springRideTour: EventSeries = {
 export const mabatakiSaeWasureruTour: EventSeries = {
   slug: "mabataki-sae-wasureru",
   title: "2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」",
-  keyword: "瞬きさえ忘れる。",
+  keyword: "「瞬きさえ忘れる。」",
   pageTitle: titleForTour("2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」"),
   pageDescription: descriptionForTour("2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」"),
 };
@@ -205,7 +205,7 @@ export const watashiIroNiSomareTour: EventSeries = {
 export const firstTripTour: EventSeries = {
   slug: "first-trip",
   title: "全国お招きツアー2023 〜First trip〜",
-  keyword: "全国お招きツアー ～First trip～",
+  keyword: "全国お招きツアー",
   pageTitle: titleForTour("全国お招きツアー2023 〜First trip〜"),
   pageDescription: descriptionForTour("全国お招きツアー2023 〜First trip〜"),
 };

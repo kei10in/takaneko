@@ -67,8 +67,8 @@ it("カレンダー登録の下に掲載先のライブ・イベントまとめ�
   const series = await screen.findByRole("region", { name: "関連イベント" });
   const links = within(series).getAllByRole("link");
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-    ["#テストフェス", "/events/series/test-festival"],
-    ["#テストツアー", "/events/series/test-tour"],
+    ["#フェスのキーワード", "/events/series/test-festival"],
+    ["#ツアーのキーワード", "/events/series/test-tour"],
   ]);
 
   const calendar = screen.getByRole("link", { name: "カレンダーに登録" });

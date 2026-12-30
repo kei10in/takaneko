@@ -8,6 +8,7 @@ const args = {
   location: { pathname: `${path}/`, search: "?ref=test", hash: "", state: null, key: "default" },
   loaderData: {
     title: "見出しのサンプル",
+    keyword: "キーワードのサンプル",
     pageTitle: "検索用タイトルのサンプル",
     pageDescription: "紹介文のサンプル",
     years: [],

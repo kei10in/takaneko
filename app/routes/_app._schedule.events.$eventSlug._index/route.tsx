@@ -95,7 +95,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
   const { previous, next } = await Events.importAdjacentEvents(event);
   const relatedSeries = allEventSeries
     .filter(({ keyword }) => event.meta.keywords.includes(keyword))
-    .map(({ slug, title }) => ({ slug, title }));
+    .map(({ slug, keyword }) => ({ slug, keyword }));
 
   return {
     slug: event.slug,
@@ -348,14 +348,14 @@ export default function EventPage() {
             関連イベント
           </h2>
           <ul className="flex flex-wrap items-center">
-            {relatedSeries.map(({ slug: seriesSlug, title }) => (
+            {relatedSeries.map(({ slug: seriesSlug, keyword }) => (
               <li key={seriesSlug}>
                 <Link
                   className="flex h-10 w-fit items-center rounded-xl border border-zinc-300 bg-white px-4 text-sm leading-tight text-zinc-500 hover:bg-zinc-100 hover:text-zinc-600"
                   to={href("/events/series/:seriesSlug", { seriesSlug })}
                 >
                   <span>#</span>
-                  <span>{title}</span>
+                  <span>{keyword}</span>
                 </Link>
               </li>
             ))}

@@ -2,7 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "@JAM EXPO 2026",
-  keywords: ["@JAMEXPO"],
+  keywords: ["@JAM EXPO"],
   title: "@JAM EXPO 2026 supported by UP-T",
   category: "LIVE",
   liveType: "FESTIVAL",

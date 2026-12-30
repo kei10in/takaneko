@@ -2,7 +2,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」大阪公演",
-  keywords: ["高嶺のなでしこ周年記念ライブ", "瞬きさえ忘れる。"],
+  keywords: ["高嶺のなでしこ周年記念ライブ", "「瞬きさえ忘れる。」"],
   category: "LIVE",
   liveType: "SOLO",
   date: "2024-09-27",

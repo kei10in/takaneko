@@ -5,7 +5,7 @@ import { EventSeriesPage } from "~/features/event-series/EventSeriesPage.tsx";
 import { loadEventSeriesYears } from "~/features/event-series/loadEventSeriesYears.server.ts";
 import type { Route } from "./+types/route.ts";
 
-const { slug, title: title } = tifSeries;
+const { slug, title, keyword } = tifSeries;
 
 export const meta: MetaFunction = ({ location }) =>
   eventSeriesPageMeta(tifSeries, location.pathname);
@@ -17,5 +17,5 @@ export const loader = async (args: Route.LoaderArgs) => ({
 export default function TifPage() {
   const { years } = useLoaderData<typeof loader>();
 
-  return <EventSeriesPage title={title} years={years} />;
+  return <EventSeriesPage title={title} keyword={keyword} years={years} />;
 }
