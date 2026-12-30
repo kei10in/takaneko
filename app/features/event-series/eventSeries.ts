@@ -205,7 +205,7 @@ export const watashiIroNiSomareTour: EventSeries = {
 export const firstTripTour: EventSeries = {
   slug: "first-trip",
   title: "全国お招きツアー2023 〜First trip〜",
-  keyword: "全国お招きツアー ～First trip～",
+  keyword: "全国お招きツアー",
   pageTitle: titleForTour("全国お招きツアー2023 〜First trip〜"),
   pageDescription: descriptionForTour("全国お招きツアー2023 〜First trip〜"),
 };
