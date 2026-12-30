@@ -5,7 +5,12 @@ import EventSeriesIndex from "./route.tsx";
 
 afterEach(cleanup);
 
-it("ツアーのリンクをほかのイベントシリーズより先に表示する", () => {
+const seriesLinks = (section: string) =>
+  within(screen.getByRole("region", { name: section }))
+    .getAllByRole("link")
+    .map((link) => [link.textContent, link.getAttribute("href")]);
+
+it("ツアーの次にリリースイベント、その次にフェス・対バンを表示する", () => {
   render(
     <MemoryRouter initialEntries={["/events/series"]}>
       <EventSeriesIndex />
@@ -13,20 +18,31 @@ it("ツアーのリンクをほかのイベントシリーズより先に表示�
   );
 
   expect(screen.getByRole("heading", { name: "ライブ・イベント出演 (β)", level: 1 })).toBeTruthy();
-  const tours = screen.getByRole("region", { name: "ツアー" });
-  expect(within(tours).getByRole("heading", { name: "ツアー", level: 2 })).toBeTruthy();
+  const headings = screen.getAllByRole("heading", { level: 2 });
+  expect(headings.map((heading) => heading.textContent)).toEqual([
+    "ツアー",
+    "リリースイベント",
+    "フェス・対バン",
+  ]);
 
-  const links = screen.getAllByRole("link");
-  expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+  expect(seriesLinks("ツアー")).toEqual([
     ["Live Tour - Bouquet of 9 Flowers -", "/events/series/bouquet-of-9-flowers"],
     ["Spring Ride", "/events/series/spring-ride"],
     ["2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」", "/events/series/mabataki-sae-wasureru"],
     ["全国ツアー2024 “わたし色に染まれ”", "/events/series/watashi-iro-ni-somare"],
     ["全国お招きツアー2023 〜First trip〜", "/events/series/first-trip"],
+  ]);
+  expect(seriesLinks("リリースイベント")).toEqual([
+    ["A World in Our Colors", "/events/series/a-world-in-our-colors"],
+    ["見上げるたびに、恋をする。", "/events/series/miageru-tabi-ni-koi-o-suru"],
+    ["I’M YOUR IDOL / アドレナリンゲーム", "/events/series/im-your-idol"],
+    ["美しく生きろ / 恋を知った世界", "/events/series/utsukushiku-ikiro"],
+    ["アンチファン", "/events/series/anti-fan"],
+  ]);
+  expect(seriesLinks("フェス・対バン")).toEqual([
     ["TIF", "/events/series/tif"],
     ["たかねこフェス", "/events/series/takaneko-fes"],
     ["@JAM EXPO", "/events/series/jam-expo"],
     ["超NATSUZOME", "/events/series/cho-natsuzome"],
   ]);
-  expect(within(tours).getAllByRole("link")).toEqual(links.slice(0, 5));
 });

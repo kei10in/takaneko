@@ -1,7 +1,8 @@
 import { HiChevronRight } from "react-icons/hi2";
 import { href, Link, MetaFunction } from "react-router";
 import {
-  eventSeries,
+  eventFesSeries,
+  eventReleaseSeries,
   eventSeriesIndexTitle,
   eventTours,
 } from "~/features/events/series/eventSeries.ts";
@@ -23,11 +24,17 @@ export default function EventSeriesIndex() {
           </h2>
           <SeriesLinks series={eventTours} />
         </section>
+        <section aria-labelledby="event-release-heading" className="space-y-4">
+          <h2 id="event-release-heading" className="section-heading">
+            リリースイベント
+          </h2>
+          <SeriesLinks series={eventReleaseSeries} />
+        </section>
         <section aria-labelledby="event-fes-or-joint-heading" className="space-y-4">
           <h2 id="event-fes-or-joint-heading" className="section-heading">
             フェス・対バン
           </h2>
-          <SeriesLinks series={eventSeries} />
+          <SeriesLinks series={eventFesSeries} />
         </section>
       </div>
     </div>

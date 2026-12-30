@@ -18,12 +18,22 @@ export const takanekoFesSeries: EventSeries = {
   keyword: "たかねこフェス",
 };
 
-export const eventSeries: EventSeries[] = [
+export const eventFesSeries: EventSeries[] = [
   tifSeries,
   takanekoFesSeries,
   { slug: "jam-expo", title: "@JAM EXPO", keyword: "@JAMEXPO" },
   { slug: "cho-natsuzome", title: "超NATSUZOME", keyword: "超NATSUZOME" },
 ];
+
+export const eventReleaseSeries: EventSeries[] = [
+  { slug: "a-world-in-our-colors", title: "A World in Our Colors" },
+  { slug: "miageru-tabi-ni-koi-o-suru", title: "見上げるたびに、恋をする。" },
+  { slug: "im-your-idol", title: "I’M YOUR IDOL / アドレナリンゲーム" },
+  { slug: "utsukushiku-ikiro", title: "美しく生きろ / 恋を知った世界" },
+  { slug: "anti-fan", title: "アンチファン" },
+].map((series) => ({ ...series, keyword: series.title }));
+
+export const eventSeries: EventSeries[] = [...eventFesSeries, ...eventReleaseSeries];
 
 export const bouquetOf9FlowersTour: EventSeries = {
   slug: "bouquet-of-9-flowers",
