@@ -56,16 +56,26 @@ describe("Topbar", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "メニューを開く" }));
   });
 
-  it("リンクを選ぶとページへ移動し、メニューを閉じる", async () => {
+  it("モバイルでライブ・イベントまとめを開くとメニューを閉じる", async () => {
     renderTopbar();
     fireEvent.click(screen.getByRole("button", { name: "メニューを開く" }));
 
     const menu = await screen.findByRole("navigation", { name: "サイトメニュー" });
-    fireEvent.click(within(menu).getByRole("link", { name: "スケジュール" }));
+    fireEvent.click(within(menu).getByRole("link", { name: "ライブ・イベントまとめ (β)" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("navigation", { name: "サイトメニュー" })).toBeNull();
     });
-    expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/calendar");
+    expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/events/series");
+  });
+
+  it("デスクトップのデータベースからライブ・イベントまとめを開ける", async () => {
+    renderTopbar();
+    fireEvent.click(screen.getByRole("button", { name: "データベース" }));
+
+    const menu = await screen.findByRole("menu", { name: "データベース" });
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "ライブ・イベントまとめ (β)" }));
+
+    expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/events/series");
   });
 });

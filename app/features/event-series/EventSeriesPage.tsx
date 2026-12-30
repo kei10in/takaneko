@@ -1,0 +1,57 @@
+import { GiMicrophone } from "react-icons/gi";
+import { href, Link } from "react-router";
+import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
+import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
+import type { EventSeriesYear } from "./eventSeries.ts";
+
+export function EventSeriesPage({ title, years }: { title: string; years: EventSeriesYear[] }) {
+  return (
+    <div className="container mx-auto lg:max-w-4xl">
+      <div className="page-box space-y-10 px-4">
+        <h1 className="page-heading">{title}</h1>
+
+        {years.map(({ year, events }) => (
+          <section key={year} aria-labelledby={`year-${year}`} className="space-y-4">
+            <h2 id={`year-${year}`} className="section-heading">
+              {year}年
+            </h2>
+            <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+              {events.map((event) => (
+                <li key={event.slug}>
+                  <Link
+                    className="inset-focus flex items-center gap-3 rounded-lg px-4 py-3 hover:bg-zinc-50"
+                    to={href("/events/:eventSlug", { eventSlug: event.slug })}
+                  >
+                    <div aria-hidden="true" className="size-20 shrink-0 rounded-lg bg-zinc-100 p-1">
+                      {event.imagePath != undefined ? (
+                        <ThumbnailImage
+                          src={event.imagePath}
+                          alt=""
+                          loading="lazy"
+                          className="size-full object-contain"
+                        />
+                      ) : (
+                        <div className="flex size-full items-center justify-center text-zinc-500">
+                          <GiMicrophone className="text-3xl" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <time dateTime={event.date} className="block text-sm text-zinc-600">
+                        {displayDateWithDayOfWeek(event.date)}
+                      </time>
+                      <span className="block font-semibold text-zinc-900">{event.title}</span>
+                      {event.location && (
+                        <span className="block text-sm text-zinc-600">{event.location}</span>
+                      )}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
