@@ -18190,6 +18190,10 @@
         "count": 1,
       },
       {
+        "costumeName": "アイドル衣装衣装",
+        "count": 1,
+      },
+      {
         "costumeName": "高嶺のなでしこ 2024 衣装 + 茨城ロボッツ ユニフォーム",
         "count": 1,
       },
@@ -18198,7 +18202,7 @@
         "count": 1,
       },
     ],
-    "count": 87,
+    "count": 88,
     "lives": [
       {
         "event": {
@@ -19391,6 +19395,29 @@
               "2025 春衣装",
             ],
             "index": 5,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
+          "date": "2025-06-13",
+          "image": undefined,
+          "liveType": "EVENT_LIVE",
+          "location": "お台場",
+          "region": "東京",
+          "slug": "2025-06-13_「TIF2025事前PR番組」公開収録",
+          "summary": "「TIF2025事前PR番組」公開収録",
+          "title": "「TIF2025事前PR番組」公開収録",
+        },
+        "segments": [
+          {
+            "actTitle": undefined,
+            "costumeNames": [
+              "アイドル衣装衣装",
+            ],
+            "index": 0,
             "members": undefined,
             "section": "main",
           },

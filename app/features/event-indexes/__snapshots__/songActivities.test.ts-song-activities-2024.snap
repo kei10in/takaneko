@@ -2318,7 +2318,7 @@
       },
       {
         "costumeName": "わたし色に染まれ衣装",
-        "count": 7,
+        "count": 8,
       },
       {
         "costumeName": "僕は君になれない衣装",
@@ -2349,7 +2349,7 @@
         "count": 1,
       },
     ],
-    "count": 29,
+    "count": 30,
     "lives": [
       {
         "event": {
@@ -2561,6 +2561,29 @@
       },
       {
         "event": {
+          "date": "2024-08-11",
+          "image": undefined,
+          "liveType": "EVENT_LIVE",
+          "location": "ベルエポック美容専門学校 イベントホール",
+          "region": "東京",
+          "slug": "2024-08-11_Popteen ばちかわフェス 2024",
+          "summary": "Popteen ばちかわフェス 2024",
+          "title": "Popteen ばちかわフェス 2024",
+        },
+        "segments": [
+          {
+            "actTitle": "昼の部",
+            "costumeNames": [
+              "わたし色に染まれ衣装",
+            ],
+            "index": 1,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
           "date": "2024-07-28",
           "image": undefined,
           "liveType": "FESTIVAL",
@@ -2591,11 +2614,11 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -7258,11 +7281,11 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -9002,7 +9025,7 @@
       },
       {
         "costumeName": "わたし色に染まれ衣装",
-        "count": 8,
+        "count": 10,
       },
       {
         "costumeName": "僕は君になれない衣装",
@@ -9037,7 +9060,7 @@
         "count": 1,
       },
     ],
-    "count": 33,
+    "count": 35,
     "lives": [
       {
         "event": {
@@ -9607,6 +9630,52 @@
       },
       {
         "event": {
+          "date": "2024-08-14",
+          "image": undefined,
+          "liveType": "EVENT_LIVE",
+          "location": " お台場冒険王 ステージ",
+          "region": "東京",
+          "slug": "2024-08-14_お台場冒険王2024〜人気者にアイ♡ランド〜",
+          "summary": "オールナイトフジコ公開収録📺",
+          "title": "オールナイトフジコ公開収録📺",
+        },
+        "segments": [
+          {
+            "actTitle": undefined,
+            "costumeNames": [
+              "わたし色に染まれ衣装",
+            ],
+            "index": 0,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
+          "date": "2024-08-11",
+          "image": undefined,
+          "liveType": "EVENT_LIVE",
+          "location": "ベルエポック美容専門学校 イベントホール",
+          "region": "東京",
+          "slug": "2024-08-11_Popteen ばちかわフェス 2024",
+          "summary": "Popteen ばちかわフェス 2024",
+          "title": "Popteen ばちかわフェス 2024",
+        },
+        "segments": [
+          {
+            "actTitle": "昼の部",
+            "costumeNames": [
+              "わたし色に染まれ衣装",
+            ],
+            "index": 2,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
           "date": "2024-08-07",
           "image": undefined,
           "liveType": "SOLO",
@@ -9738,11 +9807,11 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -13151,11 +13220,11 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -14690,7 +14759,7 @@
       },
       {
         "costumeName": "わたし色に染まれ衣装",
-        "count": 25,
+        "count": 27,
       },
       {
         "costumeName": "I’M YOUR IDOL 衣装",
@@ -14741,7 +14810,7 @@
         "count": 1,
       },
     ],
-    "count": 104,
+    "count": 106,
     "lives": [
       {
         "event": {
@@ -15840,6 +15909,29 @@
       },
       {
         "event": {
+          "date": "2024-08-11",
+          "image": undefined,
+          "liveType": "EVENT_LIVE",
+          "location": "ベルエポック美容専門学校 イベントホール",
+          "region": "東京",
+          "slug": "2024-08-11_Popteen ばちかわフェス 2024",
+          "summary": "Popteen ばちかわフェス 2024",
+          "title": "Popteen ばちかわフェス 2024",
+        },
+        "segments": [
+          {
+            "actTitle": "昼の部",
+            "costumeNames": [
+              "わたし色に染まれ衣装",
+            ],
+            "index": 0,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
           "date": "2024-08-07",
           "image": undefined,
           "liveType": "SOLO",
@@ -15939,11 +16031,11 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -16081,6 +16173,29 @@
               "わたし色に染まれ衣装",
             ],
             "index": 8,
+            "members": undefined,
+            "section": "main",
+          },
+        ],
+      },
+      {
+        "event": {
+          "date": "2024-06-20",
+          "image": undefined,
+          "liveType": "EVENT_LIVE",
+          "location": "東京都内某所",
+          "region": "東京",
+          "slug": "2024-06-20_「TIF2024事前PR番組」公開収録",
+          "summary": "「TIF2024事前PR番組」公開収録",
+          "title": "「TIF2024事前PR番組」公開収録",
+        },
+        "segments": [
+          {
+            "actTitle": undefined,
+            "costumeNames": [
+              "わたし色に染まれ衣装",
+            ],
+            "index": 0,
             "members": undefined,
             "section": "main",
           },
@@ -22940,11 +23055,11 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],
@@ -26749,11 +26864,11 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
         "segments": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
             "costumeNames": [
               "わたし色に染まれ衣装",
             ],

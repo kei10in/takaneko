@@ -697,8 +697,25 @@
   {
     "costumeName": "アイドル衣装衣装",
     "costumeSlug": "アイドル衣装衣装",
-    "count": 3,
+    "count": 4,
     "lives": [
+      {
+        "acts": [
+          {
+            "actTitle": undefined,
+          },
+        ],
+        "event": {
+          "category": "OTHER",
+          "date": "2025-06-13",
+          "liveType": "EVENT_LIVE",
+          "location": "お台場",
+          "region": "東京",
+          "slug": "2025-06-13_「TIF2025事前PR番組」公開収録",
+          "summary": "「TIF2025事前PR番組」公開収録",
+          "title": "「TIF2025事前PR番組」公開収録",
+        },
+      },
       {
         "acts": [
           {

@@ -816,7 +816,7 @@
   {
     "costumeName": "わたし色に染まれ衣装",
     "costumeSlug": "わたし色に染まれ衣装",
-    "count": 38,
+    "count": 41,
     "lives": [
       {
         "acts": [
@@ -1093,6 +1093,40 @@
       {
         "acts": [
           {
+            "actTitle": undefined,
+          },
+        ],
+        "event": {
+          "category": "OTHER",
+          "date": "2024-08-14",
+          "liveType": "EVENT_LIVE",
+          "location": " お台場冒険王 ステージ",
+          "region": "東京",
+          "slug": "2024-08-14_お台場冒険王2024〜人気者にアイ♡ランド〜",
+          "summary": "オールナイトフジコ公開収録📺",
+          "title": "オールナイトフジコ公開収録📺",
+        },
+      },
+      {
+        "acts": [
+          {
+            "actTitle": "昼の部",
+          },
+        ],
+        "event": {
+          "category": "OTHER",
+          "date": "2024-08-11",
+          "liveType": "EVENT_LIVE",
+          "location": "ベルエポック美容専門学校 イベントホール",
+          "region": "東京",
+          "slug": "2024-08-11_Popteen ばちかわフェス 2024",
+          "summary": "Popteen ばちかわフェス 2024",
+          "title": "Popteen ばちかわフェス 2024",
+        },
+      },
+      {
+        "acts": [
+          {
             "actTitle": "第一部",
           },
         ],
@@ -1178,7 +1212,7 @@
       {
         "acts": [
           {
-            "actTitle": undefined,
+            "actTitle": "TIF presents アイドルステージ",
           },
         ],
         "event": {
@@ -1189,7 +1223,7 @@
           "region": "東京",
           "slug": "2024-07-27_お台場冒険王2024",
           "summary": "お台場冒険王2024",
-          "title": "お台場冒険王2024",
+          "title": "お台場冒険王2024〜人気者にアイ♡ランド〜",
         },
       },
       {
@@ -1298,6 +1332,23 @@
           "slug": "2024-06-23_全国ツアー2024 “わたし色に染まれ” 広島公演",
           "summary": "全国ツアー2024 “わたし色に染まれ” 広島公演",
           "title": "全国ツアー2024 “わたし色に染まれ” 広島公演",
+        },
+      },
+      {
+        "acts": [
+          {
+            "actTitle": undefined,
+          },
+        ],
+        "event": {
+          "category": "OTHER",
+          "date": "2024-06-20",
+          "liveType": "EVENT_LIVE",
+          "location": "東京都内某所",
+          "region": "東京",
+          "slug": "2024-06-20_「TIF2024事前PR番組」公開収録",
+          "summary": "「TIF2024事前PR番組」公開収録",
+          "title": "「TIF2024事前PR番組」公開収録",
         },
       },
       {
