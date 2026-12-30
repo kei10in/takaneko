@@ -189,7 +189,7 @@ export const springRideTour: EventSeries = {
 export const mabatakiSaeWasureruTour: EventSeries = {
   slug: "mabataki-sae-wasureru",
   title: "2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」",
-  keyword: "瞬きさえ忘れる。",
+  keyword: "「瞬きさえ忘れる。」",
   pageTitle: titleForTour("2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」"),
   pageDescription: descriptionForTour("2周年記念 Zepp TOUR 2024 「瞬きさえ忘れる。」"),
 };
