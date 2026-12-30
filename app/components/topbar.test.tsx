@@ -63,7 +63,7 @@ describe("Topbar", () => {
     const menu = await screen.findByRole("navigation", { name: "サイトメニュー" });
     const database = within(menu).getByText("データベース").closest("li");
     assert(database);
-    fireEvent.click(within(database).getByRole("link", { name: "ライブ・イベント出演 (β)" }));
+    fireEvent.click(within(database).getByRole("link", { name: "ライブ・イベントまとめ (β)" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("navigation", { name: "サイトメニュー" })).toBeNull();
@@ -76,7 +76,7 @@ describe("Topbar", () => {
     fireEvent.click(screen.getByRole("button", { name: "データベース" }));
 
     const menu = await screen.findByRole("menu", { name: "データベース" });
-    fireEvent.click(within(menu).getByRole("menuitem", { name: "ライブ・イベント出演 (β)" }));
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "ライブ・イベントまとめ (β)" }));
 
     expect(screen.getByRole("status", { name: "現在のパス" }).textContent).toBe("/events/series");
   });

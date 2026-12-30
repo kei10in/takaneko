@@ -1,4 +1,4 @@
-export const eventSeriesIndexTitle = "ライブ・イベント出演 (β)";
+export const eventSeriesIndexTitle = "ライブ・イベントまとめ (β)";
 
 type EventSeries = {
   slug: string;

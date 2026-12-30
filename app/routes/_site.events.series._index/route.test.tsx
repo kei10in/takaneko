@@ -17,7 +17,9 @@ it("ツアーの次にリリースイベント、その次にフェス・対バ�
     </MemoryRouter>,
   );
 
-  expect(screen.getByRole("heading", { name: "ライブ・イベント出演 (β)", level: 1 })).toBeTruthy();
+  expect(
+    screen.getByRole("heading", { name: "ライブ・イベントまとめ (β)", level: 1 }),
+  ).toBeTruthy();
   const headings = screen.getAllByRole("heading", { level: 2 });
   expect(headings.map((heading) => heading.textContent)).toEqual([
     "ツアー",
