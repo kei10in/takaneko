@@ -33,9 +33,28 @@ export const takanekoFesSeries: EventSeries = {
     "高嶺のなでしこの「たかねこフェス」の開催履歴です。回ごとの出演日や会場、セットリストなどを確認できます。",
 };
 
+export const eventHostedSeries: EventSeries[] = [
+  {
+    slug: "christmas-party",
+    title: "たかねこクリスマスパーティー",
+    keyword: "たかねこクリパ",
+    pageTitle: "たかねこクリスマスパーティー 開催履歴",
+    pageDescription:
+      "たかねこクリスマスパーティーの開催履歴です。各年の開催日や会場、セットリストなどを確認できます。",
+  },
+  {
+    slug: "fan-meeting",
+    title: "ファンミーティング",
+    keyword: "たかねこファンミ",
+    pageTitle: "高嶺のなでしこ ファンミーティング 開催履歴",
+    pageDescription:
+      "高嶺のなでしこのファンミーティングの開催履歴です。回ごとの開催日や会場、セットリストなどを確認できます。",
+  },
+  takanekoFesSeries,
+];
+
 export const eventFesSeries: EventSeries[] = [
   tifSeries,
-  takanekoFesSeries,
   {
     slug: "jam-expo",
     title: "@JAM EXPO",
@@ -137,7 +156,11 @@ export const eventReleaseSeries: EventSeries[] = [
   },
 ];
 
-export const eventSeries: EventSeries[] = [...eventFesSeries, ...eventReleaseSeries];
+export const eventSeries: EventSeries[] = [
+  ...eventHostedSeries,
+  ...eventFesSeries,
+  ...eventReleaseSeries,
+];
 
 const titleForTour = (title: string) => {
   return `高嶺のなでしこ ${title} 公演一覧`;

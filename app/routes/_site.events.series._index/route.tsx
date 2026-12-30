@@ -2,6 +2,7 @@ import { HiChevronRight } from "react-icons/hi2";
 import { href, Link, MetaFunction } from "react-router";
 import {
   eventFesSeries,
+  eventHostedSeries,
   eventReleaseSeries,
   eventSeriesIndexTitle,
   eventTours,
@@ -13,7 +14,7 @@ export const meta: MetaFunction = ({ location }) =>
     {
       pageTitle: eventSeriesIndexTitle,
       pageDescription:
-        "高嶺のなでしこのライブ・イベントをシリーズ別にまとめました。ツアー、リリースイベント、フェス・対バンの公演や出演履歴を探せます。",
+        "高嶺のなでしこのライブ・イベントをシリーズ別にまとめました。ツアー、主催イベント、リリースイベント、フェス・対バンの開催・出演履歴を探せます。",
     },
     location.pathname,
   );
@@ -25,7 +26,7 @@ export default function EventSeriesIndex() {
         <div className="space-y-1">
           <h1 className="page-heading">{eventSeriesIndexTitle}</h1>
           <p className="page-description">
-            ツアーやリリースイベント、フェスや対バンの種類ごとに公演・出演履歴をまとめました。現在試作中です。URL
+            ツアー、主催イベント、リリースイベント、フェス・対バンの開催・出演履歴をまとめました。現在試作中です。URL
             も含めて掲載内容は随時変更されます。
           </p>
         </div>
@@ -34,6 +35,12 @@ export default function EventSeriesIndex() {
             ツアー
           </h2>
           <SeriesLinks series={eventTours} />
+        </section>
+        <section aria-labelledby="event-hosted-heading" className="space-y-4">
+          <h2 id="event-hosted-heading" className="section-heading">
+            主催イベント
+          </h2>
+          <SeriesLinks series={eventHostedSeries} />
         </section>
         <section aria-labelledby="event-release-heading" className="space-y-4">
           <h2 id="event-release-heading" className="section-heading">
