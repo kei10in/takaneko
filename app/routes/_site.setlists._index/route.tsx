@@ -160,9 +160,8 @@ export default function Component() {
     <div className="container mx-auto lg:max-w-5xl">
       <section className="page-box px-4">
         <div>
-          <h1 className="page-heading mb-6">セットリスト</h1>
-
-          <p className="mx-2 mb-2">
+          <h1 className="page-heading mb-1">セットリスト</h1>
+          <p className="page-description mx-2 mb-2">
             過去のライブのセットリストを、イベント名・曲名・衣装名・会場名から探せます。
           </p>
 
@@ -178,7 +177,7 @@ export default function Component() {
           </div>
         </div>
 
-        <div className="mt-8 space-y-4">
+        <div className="mt-12 space-y-4">
           <div className="box-border flex h-10 items-center gap-2 rounded-full border border-zinc-300 px-3 focus-within:border-zinc-400">
             <HiMagnifyingGlass className="flex-none text-zinc-400" />
             <input
