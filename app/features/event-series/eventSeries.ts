@@ -140,11 +140,11 @@ export const eventReleaseSeries: EventSeries[] = [
   },
   {
     slug: "utsukushiku-ikiro",
-    title: "メジャー 1st シングル「美しく生きろ / 恋を知った世界」",
+    title: "メジャーデビューシングル「美しく生きろ / 恋を知った世界」",
     keyword: "美しく生きろ / 恋を知った世界",
-    pageTitle: titleForReleaseEvent("メジャー 1st シングル「美しく生きろ / 恋を知った世界」"),
+    pageTitle: titleForReleaseEvent("メジャーデビューシングル「美しく生きろ / 恋を知った世界」"),
     pageDescription: descriptionForReleaseEvent(
-      "メジャー 1st シングル「美しく生きろ / 恋を知った世界」",
+      "メジャーデビューシングル「美しく生きろ / 恋を知った世界」",
     ),
   },
   {

@@ -44,7 +44,10 @@ it("ツアー、主催イベント、リリースイベント、フェス・対�
     ["2nd アルバム「A World in Our Colors」", "/events/series/a-world-in-our-colors"],
     ["1st アルバム「見上げるたびに、恋をする。」", "/events/series/miageru-tabi-ni-koi-o-suru"],
     ["2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」", "/events/series/im-your-idol"],
-    ["メジャー 1st シングル「美しく生きろ / 恋を知った世界」", "/events/series/utsukushiku-ikiro"],
+    [
+      "メジャーデビューシングル「美しく生きろ / 恋を知った世界」",
+      "/events/series/utsukushiku-ikiro",
+    ],
     ["1st シングル「アンチファン」", "/events/series/anti-fan"],
   ]);
   expect(seriesLinks("フェス・対バン")).toEqual([
