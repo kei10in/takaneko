@@ -1,10 +1,12 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "1st アルバム「見上げるたびに、恋をする。」リリースイベント",
+  summary: "1st アルバム「見上げるたびに、恋をする。」リリースイベント ファン大感謝祭",
+  title:
+    "1st アルバム「見上げるたびに、恋をする。」リリースイベント ファン大感謝祭 オンラインサイン会・お話し会・抽選会",
   keywords: ["見上げるたびに、恋をする。"],
   category: "RELEASE_EVENT",
-  meetAndGreetTypes: ["オンライン サイン会", "オンライン お話し会"],
+  meetAndGreetTypes: ["オンライン サイン会", "オンライン お話し会", "オンライン 抽選会"],
   date: "2025-12-21",
   open: undefined,
   start: "13:00",
@@ -21,13 +23,22 @@ export const meta: EventMetaDescriptor = {
       path: "/events/2025/2025-12-21_1st アルバム「見上げるたびに、恋をする。」リリースイベント オンラインお話し会.jpg",
       ref: "https://takanenonadeshiko.jp/?p=4556",
     },
+    {
+      path: "/events/2025/2025-12-21_YouTube Live「1st アルバム「見上げるたびに、恋をする。」ファン大感謝祭 生配信」.jpg",
+      ref: "https://takanenonadeshiko.jp/?p=4859",
+    },
   ],
   link: {
-    text: "",
-    url: "",
+    text: "配信詳細 - 公式ニュース",
+    url: "https://takanenonadeshiko.jp/?p=4859",
   },
   ticket: "",
-  streamings: undefined,
+  streamings: [
+    {
+      text: "「見上げるたびに、恋をする。」ファン大感謝祭 生配信",
+      url: "https://www.youtube.com/live/7a00DIAJC8A",
+    },
+  ],
   goods: {
     time: undefined,
     lineup: undefined,
@@ -65,7 +76,7 @@ export const meta: EventMetaDescriptor = {
       },
     ],
   },
-  updatedAt: "2026-04-04",
+  updatedAt: "2026-12-31",
 };
 
 export const content = /* md */ `
@@ -98,10 +109,15 @@ export const content = /* md */ `
 
   [オンラインお話し会 購入ページ](https://limista.com/shipping_groups/7004/projects/7003)
 
+  ## ファン大感謝祭 生配信・抽選会
+
+  19:00 から YouTube Live で生配信と抽選会を実施。
+
   ## リンク
 
   - [#あしたのたかねこ](https://x.com/takanenofficial/status/2002370905259868546)
   - [オンラインサイン会詳細 - 公式ニュース](https://takanenonadeshiko.jp/?p=4864)
   - [オンラインお話し会詳細 - 公式ニュース](https://takanenonadeshiko.jp/?p=4863)
-  - [イベント詳細告知 - 公式ニュース](https://x.com/takanenofficial/status/2001166719063404742)
+  - [抽選会詳細 - 公式ニュース](https://takanenonadeshiko.jp/?p=4859)
+  - [イベント詳細告知 - 公式 X](https://x.com/takanenofficial/status/2001166719063404742)
 `;
