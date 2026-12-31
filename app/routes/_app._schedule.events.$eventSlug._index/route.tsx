@@ -17,6 +17,7 @@ import {
   Link,
   LoaderFunctionArgs,
   MetaFunction,
+  redirect,
   useLoaderData,
   useLocation,
   useNavigate,
@@ -44,6 +45,7 @@ import { LdJsonMeta } from "~/utils/jsonLd/react-router.ts";
 import { findMemberDescription } from "../../features/profile/members.ts";
 import { EventDetails } from "./EventDetails.tsx";
 import { EventOverview } from "./EventOverview.tsx";
+import { eventSlugRedirects } from "./eventSlugRedirects.ts";
 import { makePageDescription } from "./makePageDescription.ts";
 import { MeetAndGreetTimeSchedule } from "./TimeScheduleForMeetAndGreet.tsx";
 
@@ -80,7 +82,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   ];
 };
 
-export const loader = async ({ params }: LoaderFunctionArgs) => {
+export const loader = async ({ params, url }: LoaderFunctionArgs) => {
   const { eventSlug } = params;
 
   if (eventSlug == undefined) {
@@ -89,6 +91,14 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 
   const event = await Events.importEventModuleBySlug(eventSlug);
   if (event == undefined) {
+    const targetSlug = eventSlugRedirects.find(([oldSlug]) => oldSlug === eventSlug)?.[1];
+    if (
+      targetSlug != undefined &&
+      (await Events.importEventModuleBySlug(targetSlug)) != undefined
+    ) {
+      throw redirect(href("/events/:eventSlug", { eventSlug: targetSlug }) + url.search, 301);
+    }
+
     throw new Response("", { status: 404 });
   }
 
