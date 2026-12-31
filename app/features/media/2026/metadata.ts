@@ -3,6 +3,17 @@ import { MediaDetails } from "~/features/media/types.ts";
 export const metadata2026: MediaDetails[] = [
   {
     kind: "ogp",
+    key: "https://www.tvlife.jp/pickup/kizukinao/825572",
+    title: "ホラー大好き城月菜央の「ホラー、ほら、おもろい」第19回『NEW GROUP』 | TV LIFE web",
+    authorName: "TV LIFE web",
+    publishedAt: "2026-12-31",
+    mediaUrl: "https://www.tvlife.jp/pickup/kizukinao/825572",
+    imageUrl: "https://www.tvlife.jp/wps/wp-content/uploads/2026/12/825572_01.jpg",
+    category: "article",
+    presents: ["城月菜央"],
+  },
+  {
+    kind: "ogp",
     key: "https://entamenext.com/articles/detail/49505",
     title:
       "高嶺のなでしこ・松本ももな、SNSのプロフ“可愛いは作れる”への思い「最初から完璧じゃなかった」 | ENTAME next - アイドル情報総合ニュースサイト",

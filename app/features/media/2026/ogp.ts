@@ -2,6 +2,13 @@ import { OgpMediaDescriptor } from "../types.ts";
 
 export const Ogp2026: OgpMediaDescriptor[] = [
   {
+    mediaUrl: "https://www.tvlife.jp/pickup/kizukinao/825572",
+    publishedAt: "2026-12-31",
+    category: "article",
+    presents: ["城月菜央"],
+    officialTwitter: "https://x.com/takanenofficial/status/2138613646477381763",
+  },
+  {
     mediaUrl: "https://entamenext.com/articles/detail/49505",
     siteName: "ENTAME next",
     publishedAt: "2026-12-24",
