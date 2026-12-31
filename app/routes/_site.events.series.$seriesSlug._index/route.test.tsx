@@ -58,7 +58,7 @@ const seriesPages = [
     slug: "a-world-in-our-colors",
     title: "2nd アルバム「A World in Our Colors」",
     eventSlug: "2026-11-23_2nd アルバム「A World in Our Colors」リリースイベント",
-    eventName: "2nd アルバム「A World in Our Colors」リリースイベント@横浜ワールドポーターズ",
+    eventName: "2nd アルバム「A World in Our Colors」リリースイベント",
   },
   {
     slug: "miageru-tabi-ni-koi-o-suru",
