@@ -64,7 +64,7 @@ const seriesPages = [
     slug: "miageru-tabi-ni-koi-o-suru",
     title: "1st アルバム「見上げるたびに、恋をする。」",
     eventSlug: "2025-11-02_1st アルバム「見上げるたびに、恋をする。」リリースイベント@TFTホール",
-    eventName: "1st アルバム「見上げるたびに、恋をする。」リリースイベント@TFTホール",
+    eventName: "1st アルバム「見上げるたびに、恋をする。」リリースイベント",
   },
   {
     slug: "im-your-idol",
