@@ -4,6 +4,7 @@ export const meta: EventMetaDescriptor = {
   summary: "「瞬きさえ忘れる。」完全全通限定ファンミーティング",
   title:
     "2周年記念 Zepp TOUR 2024「瞬きさえ忘れる。」スタンプラリー企画 ＜完全全通限定ファンミーティング＞",
+  makeupFrom: [{ slug: "2024-12-21_「瞬きさえ忘れる。」完全全通限定ファンミーティング" }],
   category: "VARIETY",
   date: "2025-02-22",
   open: "16:00",

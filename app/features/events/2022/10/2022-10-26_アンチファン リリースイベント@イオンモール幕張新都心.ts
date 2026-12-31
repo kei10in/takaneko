@@ -31,7 +31,6 @@ export const meta: EventMetaDescriptor = {
     },
     {
       title: "グループトーク会",
-      status: "RESCHEDULED",
       types: ["MEET_AND_GREET"],
       meetAndGreet: {
         costume: "アンチファン衣装",

@@ -3,6 +3,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary: "1st シングル「アンチファン」リリースイベント",
   keywords: ["アンチファン"],
+  makeupFrom: [{ slug: "2022-09-19_ミニライブ＆グループトーク会" }],
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
   meetAndGreetTypes: ["対面お話し会"],

@@ -6,8 +6,12 @@ export const meta: EventMetaDescriptor = {
   category: "LIVE",
   liveType: "SOLO",
   date: "2024-11-08",
-  location: "KT Zepp Yokohama",
+  open: "18:00",
+  start: "19:00",
+  end: undefined,
   region: "横浜",
+  location: "KT Zepp Yokohama",
+  present: ["高嶺のなでしこ"],
   images: [
     {
       path: "/events/2024/2024-09-15_Zepp TOUR 2024 「瞬きさえ忘れる。」.jpg",

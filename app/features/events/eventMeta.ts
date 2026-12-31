@@ -36,6 +36,9 @@ const EventMeta = z
     keywords: z.array(z.string()).default([]),
 
     status: EventStatus.optional(),
+    makeupFrom: z
+      .array(z.object({ slug: z.string(), member: z.array(MemberIdEnum).optional() }))
+      .optional(),
     category: EventTypeEnum,
     liveType: LiveTypeEnum.optional(),
     meetAndGreetTypes: z.array(MeetAndGreetTypeEnum).default([]),

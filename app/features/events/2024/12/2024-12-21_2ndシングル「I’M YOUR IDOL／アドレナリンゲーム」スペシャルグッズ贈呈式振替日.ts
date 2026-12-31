@@ -2,6 +2,12 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
   summary: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」スペシャルグッズ贈呈式 振替日",
+  makeupFrom: [
+    {
+      slug: "2024-12-15_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」スペシャルグッズ贈呈式",
+      member: ["城月菜央", "東山恵里沙"],
+    },
+  ],
   category: "MEET_AND_GREET",
   meetAndGreetTypes: ["お渡し会"],
   date: "2024-12-21",

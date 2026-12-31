@@ -5,6 +5,12 @@ export const meta: EventMetaDescriptor = {
   title:
     "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリース記念個別対面お話し会 & スペシャル抽選会 春野莉々 振替イベント",
   keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
+  makeupFrom: [
+    {
+      slug: "2025-02-02_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント個別対面お話し会@大阪",
+      member: ["春野莉々"],
+    },
+  ],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["対面お話し会"],
   date: "2025-02-19",

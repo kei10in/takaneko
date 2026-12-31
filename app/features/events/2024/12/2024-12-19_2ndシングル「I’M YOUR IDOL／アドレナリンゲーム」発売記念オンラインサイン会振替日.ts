@@ -3,6 +3,12 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント 振替日",
   keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
+  makeupFrom: [
+    {
+      slug: "2024-11-15_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」発売記念オンラインサイン会",
+      member: ["橋本桃呼"],
+    },
+  ],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン サイン会"],
   status: "RESCHEDULED",

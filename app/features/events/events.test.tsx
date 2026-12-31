@@ -23,6 +23,16 @@ describe("event module", async () => {
     expect(filenameFromEvents).toEqual(filenameFromModules);
   });
 
+  test("makeupFrom references point to existing events", () => {
+    const missingReferences = allEvents.flatMap((event) =>
+      (event.meta.makeupFrom ?? [])
+        .filter(({ slug }) => Events.selectEventModuleBySlug(slug) == undefined)
+        .map(({ slug }) => ({ eventSlug: event.slug, makeupFromSlug: slug })),
+    );
+
+    expect(missingReferences).toEqual([]);
+  });
+
   describe.each(allEvents.map((e) => [e.filename, e]))("Event: %s", (filename, event) => {
     it("should have filename compliant with year, month and date", () => {
       const [year, month, slug] = filename.split("/").slice(-3);

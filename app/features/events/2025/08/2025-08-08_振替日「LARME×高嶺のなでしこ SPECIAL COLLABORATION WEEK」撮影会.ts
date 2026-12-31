@@ -1,9 +1,15 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "振替日「LARME×高嶺のなでしこ SPECIAL COLLABORATION WEEK」撮影会",
+  summary: "「LARME×高嶺のなでしこ SPECIAL COLLABORATION WEEK」撮影会 振替日",
   title:
-    "振替日「LARME×⾼嶺のなでしこ SPECIAL COLLABORATION WEEK」『個別TikTok撮影会』、『個別2ショット撮影会』",
+    "「LARME×⾼嶺のなでしこ SPECIAL COLLABORATION WEEK」『個別TikTok撮影会』、『個別2ショット撮影会』振替日",
+  makeupFrom: [
+    {
+      slug: "2025-06-28_「LARME×高嶺のなでしこ SPECIAL COLLABORATION WEEK」撮影会",
+      member: ["松本ももな"],
+    },
+  ],
   category: "MEET_AND_GREET",
   meetAndGreetTypes: ["撮影会", "TikTok 撮影会"],
   date: "2025-08-08",
@@ -32,9 +38,9 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## タイムスケジュール
 
-  - 11:00-12:00 (受付終了 11:40)『個別2ショット撮影会』振替
-  - 13:40-14:40 (受付終了 14:20)『個別TikTok撮影会』振替
-  - 16:10-17:10 (受付終了 16:50)『個別2ショット撮影会』 振替
+  - 11:00-12:00 (受付終了 11:20)『個別2ショット撮影会』振替
+  - 13:40-14:40 (受付終了 14:00)『個別TikTok撮影会』振替
+  - 16:10-17:10 (受付終了 16:30)『個別2ショット撮影会』 振替
 
   ## リンク
 

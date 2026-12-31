@@ -21,7 +21,7 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## 放送
 
-  別番組放送のため 2025年 2 月 9 日 21:30 〜 20:00 に日程変更されました。
+  別番組放送のため 2025年 2 月 9 日 21:30 〜 22:00 に日程変更されました。
 
   [FM 大阪 X 放送時間変更のお知らせ](https://x.com/fmosaka851/status/1885636714464481650)
 
