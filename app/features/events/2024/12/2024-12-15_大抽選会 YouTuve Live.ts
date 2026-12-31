@@ -1,8 +1,9 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "大抽選会",
-  title: "2ndシングル「IʼM YOUR IDOL/アドレナリンゲーム」発売記念 大抽選会！",
+  summary: "2nd シングル「IʼM YOUR IDOL / アドレナリンゲーム」リリースイベント",
+  title: "2nd シングル「IʼM YOUR IDOL / アドレナリンゲーム」ファン大感謝祭！大抽選会 YouTube Live",
+  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
   category: "STREAMING",
   date: "2024-12-15",
   start: "19:00",

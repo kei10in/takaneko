@@ -71,8 +71,7 @@ const seriesPages = [
     title: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」",
     eventSlug:
       "2024-12-01_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント@阪急西宮ガーデンズ",
-    eventName:
-      "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント@阪急西宮ガーデンズ",
+    eventName: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント",
   },
   {
     slug: "utsukushiku-ikiro",

@@ -1,11 +1,10 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary:
-    "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント 個別対面お話し会@大阪",
-  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
+  summary: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント",
   title:
     "2nd シングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント「個別対面お話し会 & スペシャル抽選会」@サンライズホールC",
+  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["対面お話し会"],
   date: "2025-02-02",

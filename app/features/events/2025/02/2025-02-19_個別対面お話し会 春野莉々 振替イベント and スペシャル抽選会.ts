@@ -1,9 +1,10 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "個別対面お話し会 春野莉々 振替イベント & スペシャル抽選会",
+  summary: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント 振替日",
   title:
-    "2nd シングル「I’M YOUR IDOL／アドレナリンゲーム」リリース記念個別対面お話し会 & スペシャル抽選会 春野莉々 振替イベント",
+    "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリース記念個別対面お話し会 & スペシャル抽選会 春野莉々 振替イベント",
+  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["対面お話し会"],
   date: "2025-02-19",

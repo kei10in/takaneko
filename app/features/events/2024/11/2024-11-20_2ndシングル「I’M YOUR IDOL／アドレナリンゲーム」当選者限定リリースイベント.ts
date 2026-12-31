@@ -1,10 +1,10 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」当選者限定リリースイベント",
-  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
+  summary: "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント",
   title:
     "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」当選者限定リリースイベント「I’M YOUR IDOL」MV コメンタリー & MV 衣装グループ撮影会",
+  keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["撮影会"],
   date: "2024-11-20",
