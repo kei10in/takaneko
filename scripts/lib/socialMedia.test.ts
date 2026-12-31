@@ -73,7 +73,7 @@ describe("createAnnouncePost", () => {
     expect(posts[0]).toBe(dedent`
       🐈‍⬛きょうの #たかねこの予定🌸
 
-      🌸振替日「LARME×高嶺のなでしこ SPECIAL COLLABORATION WEEK」撮影会
+      🌸「LARME×高嶺のなでしこ SPECIAL COLLABORATION WEEK」撮影会 振替日
 
       📺テレビ東京「歌のサンセット」
       ⏰17:30〜17:55
