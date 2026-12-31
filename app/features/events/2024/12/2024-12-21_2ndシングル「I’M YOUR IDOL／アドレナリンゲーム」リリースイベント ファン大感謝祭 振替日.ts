@@ -1,9 +1,10 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "2nd シングル「IʼM YOUR IDOL / アドレナリンゲーム」リリースイベント 振替日",
+  summary:
+    "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント ファン大感謝祭！振替日",
   title:
-    "2nd シングル「IʼM YOUR IDOL / アドレナリンゲーム」ファン大感謝祭！オンライントーク会 振替日",
+    "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント ファン大感謝祭！オンライントーク会 振替日",
   keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン お話し会"],
