@@ -97,4 +97,35 @@ describe("validateEventMeta", () => {
 
     expect(meta?.acts).toMatchObject([{ types: ["LIVE", "COLLABORATION LIVE"] }]);
   });
+
+  it("accepts an event without makeup information", () => {
+    const meta = validateEventMeta({
+      summary: "Test Event",
+      category: "LIVE",
+      date: "2025-08-01",
+    });
+
+    expect(meta?.date).toBe("2025-08-01");
+    expect(meta?.makeupFrom).toBeUndefined();
+  });
+
+  it("keeps the original event references when the makeup date is postponed", () => {
+    const makeupFrom = [
+      { slug: "2025-07-01_個別お話し会 東京", member: ["城月菜央", "涼海すう"] },
+      { slug: "2025-07-02_個別お話し会 大阪" },
+    ];
+    const meta = validateEventMeta({
+      summary: "Test Event",
+      category: "LIVE",
+      date: "2025-08-01",
+      status: "RESCHEDULED",
+      makeupFrom,
+    });
+
+    expect(meta).toMatchObject({
+      date: "2025-08-01",
+      status: "RESCHEDULED",
+      makeupFrom,
+    });
+  });
 });
