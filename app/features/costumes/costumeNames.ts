@@ -23,6 +23,7 @@ export type StageCostumeName = z.infer<typeof StageCostumeName>;
 export const StageCostumeNames: string[] = StageCostumeName.options;
 
 export const MvCostumeName = z.enum([
+  "「かわいいは常識♡」DPV 衣装",
   "「我武者羅」DPV 衣装",
   "「純情乙女のイタズラ宣言」MV 衣装",
   "「僕らの青」MV 衣装",

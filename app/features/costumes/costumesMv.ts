@@ -1,5 +1,84 @@
 import { MvCostume } from "./types.ts";
 
+export const かわいいは常識DPV衣装 = {
+  kind: "mv",
+  name: "「かわいいは常識♡」DPV 衣装",
+  slug: "かわいいは常識DPV衣装",
+
+  images: [
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装.jpg",
+      ref: "https://x.com/himeri_momiyama/status/2137542241468186958",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_城月菜央.jpg",
+      ref: "https://x.com/nao_kizuki/status/2137534788919779539",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_涼海すう.jpg",
+      ref: "https://x.com/su_suzumi_/status/2137532725146104073",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_橋本桃呼.jpg",
+      ref: "https://www.instagram.com/momoko__3628/p/Dhfg_X1GGP_/",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_葉月紗蘭.jpg",
+      ref: "https://x.com/saara_hazuki/status/2137526049479250426",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_東山恵里沙.jpg",
+      ref: "https://x.com/erisahigasiyama/status/2137529680697905173",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_日向端ひな.jpg",
+      ref: "https://x.com/hina_hinahata/status/2137536798654120100",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_松本ももな.jpg",
+      ref: "https://x.com/momonamatsumoto/status/2137533404837290353",
+    },
+    {
+      path: "/takaneko/costumes/mv/かわいいは常識/かわいいは常識DPV衣装_籾山ひめり.jpg",
+      ref: "https://x.com/himeri_momiyama/status/2137542241468186958",
+    },
+  ],
+  links: [
+    {
+      text: "城月菜央 X",
+      url: "https://x.com/nao_kizuki/status/2138251564381094154",
+    },
+    {
+      text: "涼海すう X",
+      url: "https://x.com/su_suzumi_/status/2137832103027044366",
+    },
+    {
+      text: "橋本桃呼 X",
+      url: "https://x.com/MomokoHashimoto/status/2137527199695851632",
+    },
+    {
+      text: "葉月紗蘭 X",
+      url: "https://x.com/saara_hazuki/status/2137732346929680778",
+    },
+    {
+      text: "葉月紗蘭 Instagram",
+      url: "https://www.instagram.com/saara_hazuki/p/DhfXOWDHzro/",
+    },
+    {
+      text: "松本ももな Instagram",
+      url: "https://www.instagram.com/momona.1012/p/DhfrlrHjjQr/",
+    },
+    {
+      text: "籾山ひめり X",
+      url: "https://x.com/himeri_momiyama/status/2137563963118518385",
+    },
+    {
+      text: "籾山ひめり Instagram",
+      url: "https://www.instagram.com/momichan_hime/p/Dhft_iHmH6K/",
+    },
+  ],
+} satisfies MvCostume;
+
 export const 我武者羅DPV衣装 = {
   kind: "mv",
   name: "「我武者羅」DPV 衣装",
@@ -963,6 +1042,7 @@ export const ユメムスビMV衣装 = {
 } satisfies MvCostume;
 
 export const AllMvCostumes: MvCostume[] = [
+  かわいいは常識DPV衣装,
   我武者羅DPV衣装,
   純情乙女のイタズラ宣言MV衣装,
   僕らの青MV衣装,
