@@ -151,6 +151,23 @@ const EventPage = () => {
   const navigate = useNavigate();
   return <button onClick={() => void navigate(-1)}>一覧へ戻る</button>;
 };
+
+describe("セットリストの一覧", () => {
+  it("イベントの summary をカードの見出しと画像の代替テキストに使う", async () => {
+    await setup([
+      {
+        ...events[0],
+        title: "イベント詳細のタイトル",
+        summary: "一覧用のイベント名",
+        image: { path: "/test-event.webp", ref: "" },
+      },
+    ]);
+
+    expect(screen.getByRole("heading", { name: "一覧用のイベント名", level: 2 })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "一覧用のイベント名" })).toBeTruthy();
+  });
+});
+
 describe("セットリストのフィルタ", () => {
   it.each(["閉じる", "検索する", "Escape"])(
     "%s で閉じるとフィルタボタンにフォーカスを戻し、選択を保持する",
@@ -493,6 +510,7 @@ describe("セットリストのモーダル", () => {
       ...events[0],
       slug: `live-${index}`,
       title: `ライブ ${index}`,
+      summary: `ライブ ${index}`,
       location: `会場 ${index}`,
     }));
     const router = createMemoryRouter(
@@ -554,6 +572,7 @@ describe("セットリストのモーダル", () => {
       ...events[0],
       slug: `live-${index}`,
       title: `ライブ ${index}`,
+      summary: `ライブ ${index}`,
       location: `会場 ${index}`,
     }));
     await setup(items);

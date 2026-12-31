@@ -37,7 +37,7 @@ export const SetlistEventCard = ({ event, to }: SetlistEventCardProps) => {
                 src={event.image?.path}
                 loading="lazy"
                 className="h-full w-full object-contain text-xs"
-                alt={event.title}
+                alt={event.summary}
               />
             </div>
           ) : (
@@ -54,7 +54,7 @@ export const SetlistEventCard = ({ event, to }: SetlistEventCardProps) => {
           </div>
 
           <h2 className="line-clamp-2 leading-snug font-semibold transition-colors group-hover:text-nadeshiko-800">
-            {event.title}
+            {event.summary}
           </h2>
 
           <div className="line-clamp-1 flex items-center text-sm text-zinc-500">

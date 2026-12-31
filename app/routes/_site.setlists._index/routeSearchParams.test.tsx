@@ -49,7 +49,12 @@ describe("セットリストの URL 同期", () => {
   it("カードのリンク先を開くと検索条件とセットリストを復元する", async () => {
     const source = "/setlists?q=テスト&y=2025&ref=shared";
     const items: SetlistEvents = [
-      { ...events[0], slug: "2025-01-01_別のテスト公演", title: "別のテスト公演" },
+      {
+        ...events[0],
+        slug: "2025-01-01_別のテスト公演",
+        title: "別のテスト公演",
+        summary: "別のテスト公演",
+      },
       { ...events[0], slug: "2025-01-01_テストライブ 昼公演" },
     ];
     renderPage([source], items);
@@ -348,11 +353,12 @@ describe("セットリストの URL 同期", () => {
   it("URL の衣装スラッグを対応する衣装名に変換して検索する", async () => {
     const costume = 見上げるたびに恋をする衣装;
     const items = [
-      { ...events[0], title: "通常公演" },
+      { ...events[0], title: "通常公演", summary: "通常公演" },
       {
         ...events[0],
         slug: "2025-01-01_衣装公演",
         title: "衣装公演",
+        summary: "衣装公演",
         acts: [{ ...events[0].acts[0], costumeNames: [costume.name] }],
       },
     ];
@@ -447,6 +453,7 @@ describe("セットリストの URL 同期", () => {
           ...events[0],
           slug: "2025-01-01_camera",
           title: "撮影ありライブ",
+          summary: "撮影ありライブ",
           actCount: 2,
           acts: [
             ordinaryAct,
