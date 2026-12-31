@@ -85,7 +85,7 @@ const seriesPages = [
     slug: "anti-fan",
     title: "1st シングル「アンチファン」",
     eventSlug: "2022-10-29_アンチファン リリースイベント@カメイドクロック",
-    eventName: "アンチファン リリースイベント@カメイドクロック",
+    eventName: "1st シングル「アンチファン」リリースイベント",
   },
 ];
 
