@@ -30,7 +30,7 @@ export const meta: EventMetaDescriptor = {
   ticket: "https://eplus.jp/takanenonadeshiko/",
   streamings: undefined,
   goods: {
-    time: undefined,
+    time: ["13:00"],
     lineup: [
       "個別アクリルスタンド (新春ライブ 2027 ver.)",
       "個別うちわ (新春ライブ 2027 ver.)",
@@ -45,16 +45,31 @@ export const meta: EventMetaDescriptor = {
       "たかねこニットキャップ",
       "ジップアップパーカー",
       "ベンチコート",
+      "終演後ハイタッチ会参加券",
     ],
     url: "https://x.com/takanenofficial/status/2136650706836959260",
   },
-  acts: [],
-  updatedAt: "2026-12-26",
+  acts: [
+    {
+      title: "ライブ",
+      types: ["LIVE"],
+      setlist: [],
+    },
+    {
+      title: "終演後ハイタッチ会",
+      types: ["MEET_AND_GREET"],
+      start: "終演後準備整い次第",
+      end: "21:00",
+    },
+  ],
+  updatedAt: "2026-12-31",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [終演後ハイタッチ会詳細 - 公式ニュース](https://takanenonadeshiko.jp/?p=5963)
+  - [終演後ハイタッチ会開催告知 - 公式 X](https://x.com/takanenofficial/status/2138270130035380514)
   - [グッズメニュー公開 - 公式 X](https://x.com/takanenofficial/status/2136650706836959260)
   - [イベント詳細 - 公式ニュース](https://takanenonadeshiko.jp/?p=5901)
   - [告知 - 公式 X](https://x.com/takanenofficial/status/2130271187809063007)
