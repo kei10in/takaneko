@@ -1,8 +1,14 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント",
+  summary: "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント 振替日",
   keywords: ["美しく生きろ / 恋を知った世界"],
+  makeupFrom: [
+    {
+      slug: "2024-01-28_メジャーデビューシングル「美しく生きろ／恋を知った世界」リリースオンラインイベント",
+      member: ["橋本桃呼", "葉月紗蘭", "東山恵里沙"],
+    },
+  ],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン お話し会", "オンライン サイン会"],
   date: "2024-02-17",

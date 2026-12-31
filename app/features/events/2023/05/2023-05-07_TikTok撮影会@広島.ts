@@ -107,6 +107,8 @@ export const content = /* md */ `
 
   ## リンク
 
+  - [籾山ひめりの振替・返金の案内 - 公式ニュース](https://takanenonadeshiko.jp/?p=991)
+  - [橋本桃呼の振替・返金の案内 - 公式ニュース](https://takanenonadeshiko.jp/?p=974)
   - [当日券・衣装について - 公式ニュース](https://takanenonadeshiko.jp/?p=982)
   - [橋本桃呼の活動に関するご報告](https://takanenonadeshiko.jp/?p=966)
   - [籾山ひめりの欠席に関するお知らせ](https://takanenonadeshiko.jp/?p=986)

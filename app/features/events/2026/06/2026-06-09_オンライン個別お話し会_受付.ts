@@ -28,7 +28,7 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## 開催情報
 
-  販売受付は 2026年06月14日 (木) に延期されました。
+  販売受付は 2026年06月11日 (木) に延期されました。
 
   **販売開始:** 2026年06月09日 (火) 21:00 〜 順次
 

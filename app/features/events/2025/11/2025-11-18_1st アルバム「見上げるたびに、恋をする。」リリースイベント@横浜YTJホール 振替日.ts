@@ -3,6 +3,12 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary: "1st アルバム「見上げるたびに、恋をする。」リリースイベント",
   keywords: ["見上げるたびに、恋をする。"],
+  makeupFrom: [
+    {
+      slug: "2025-11-01_1st アルバム「見上げるたびに、恋をする。」リリースイベント@横浜YTJホール",
+      member: ["東山恵里沙"],
+    },
+  ],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["握手会"],
   date: "2025-11-18",
@@ -38,7 +44,7 @@ export const content = /* md */ `
 
   個別握手会
 
-  2025年11月01日(土) 1st アルバム「見上げるたびに、恋をする。」リリースイベント@TFTホールの振替日です。
+  2025年11月01日(土) 1st アルバム「見上げるたびに、恋をする。」リリースイベント@横浜YTJホールの振替日です。
 
   ## リンク
 

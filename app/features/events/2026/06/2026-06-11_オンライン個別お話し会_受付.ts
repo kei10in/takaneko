@@ -3,6 +3,7 @@ import { EventMetaDescriptor } from "../../eventMeta.ts";
 export const meta: EventMetaDescriptor = {
   summary: "オンライン個別お話し会 受付📋",
   keywords: ["オンライン個別お話し会"],
+  makeupFrom: [{ slug: "2026-06-09_オンライン個別お話し会_受付" }],
   category: "SALES_OPEN",
   date: "2026-06-11",
   start: "21:00",
@@ -27,7 +28,7 @@ export const meta: EventMetaDescriptor = {
 export const content = /* md */ `
   ## 開催情報
 
-  **販売開始:** 2026年06月11日 (火) 21:00 〜 順次
+  **販売開始:** 2026年06月11日 (木) 21:00 〜 順次
 
   - 21:00 〜 🩷橋本桃呼
   - 21:10 〜 🧡東山恵里沙

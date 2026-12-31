@@ -6,6 +6,12 @@ export const meta: EventMetaDescriptor = {
   title:
     "2nd シングル「I’M YOUR IDOL / アドレナリンゲーム」リリースイベント ファン大感謝祭！オンライントーク会 振替日",
   keywords: ["I’M YOUR IDOL / アドレナリンゲーム"],
+  makeupFrom: [
+    {
+      slug: "2024-12-15_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント ファン大感謝祭",
+      member: ["城月菜央", "東山恵里沙"],
+    },
+  ],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン お話し会"],
   date: "2024-12-21",
