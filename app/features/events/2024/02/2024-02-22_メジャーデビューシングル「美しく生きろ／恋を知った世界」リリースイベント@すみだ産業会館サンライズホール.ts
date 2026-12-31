@@ -1,8 +1,7 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary:
-    "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント@すみだ産業会館サンライズホール",
+  summary: "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント",
   keywords: ["美しく生きろ / 恋を知った世界"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["撮影会"],

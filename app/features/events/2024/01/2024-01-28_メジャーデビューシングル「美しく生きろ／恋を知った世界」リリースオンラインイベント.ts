@@ -1,7 +1,7 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースオンラインイベント",
+  summary: "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント",
   keywords: ["美しく生きろ / 恋を知った世界"],
   category: "RELEASE_EVENT",
   meetAndGreetTypes: ["オンライン お話し会", "オンライン サイン会"],

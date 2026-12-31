@@ -1,8 +1,7 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary:
-    "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント@ダイバーシティ東京",
+  summary: "メジャーデビューシングル「美しく生きろ / 恋を知った世界」リリースイベント",
   keywords: ["美しく生きろ / 恋を知った世界"],
   title:
     "高嶺のなでしこ「美しく生きろ / 恋を知った世界」 & Devil ANTHEM. Blue Youth合同リリースイベント@ダイバーシティ東京 フェスティバル広場",
