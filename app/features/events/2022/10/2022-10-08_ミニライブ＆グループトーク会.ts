@@ -1,7 +1,7 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "ミニライブ＆グループトーク会",
+  summary: "1st シングル「アンチファン」リリースイベント",
   keywords: ["アンチファン"],
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
@@ -17,18 +17,37 @@ export const meta: EventMetaDescriptor = {
       ref: "",
     },
   ],
-  acts: {
-    types: ["LIVE"],
-    setlist: [
-      "衣装:アンチファン衣装",
-      "[撮影可能]誇り高きアイドル",
-      "[撮影可能]アンチファン",
-      "MC",
-      "[撮影可能]ユメムスビ",
-      "[撮影可能]ファンサ",
-    ],
-    url: "https://x.com/Mikuru_hositani/status/1578682063292506112",
-  },
+  acts: [
+    {
+      types: ["LIVE"],
+      setlist: [
+        "衣装:アンチファン衣装",
+        "[撮影可能]誇り高きアイドル",
+        "[撮影可能]アンチファン",
+        "MC",
+        "[撮影可能]ユメムスビ",
+        "[撮影可能]ファンサ",
+      ],
+      url: "https://x.com/Mikuru_hositani/status/1578682063292506112",
+    },
+    {
+      title: "グループトーク会",
+      types: ["MEET_AND_GREET"],
+      meetAndGreet: {
+        costume: "アンチファン衣装",
+        lanes: [
+          {
+            label: "A",
+            members: ["城月菜央", "橋本桃呼", "東山恵里沙", "星谷美来", "籾山ひめり"],
+          },
+          {
+            label: "B",
+            members: ["涼海すう", "葉月紗蘭", "春野莉々", "日向端ひな", "松本ももな"],
+          },
+        ],
+      },
+    },
+  ],
   updatedAt: "2024-11-04",
 };
 

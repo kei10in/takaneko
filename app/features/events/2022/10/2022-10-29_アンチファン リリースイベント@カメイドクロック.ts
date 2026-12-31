@@ -1,9 +1,8 @@
 import { EventMetaDescriptor } from "../../eventMeta.ts";
 
 export const meta: EventMetaDescriptor = {
-  summary: "アンチファン リリースイベント@カメイドクロック",
+  summary: "1st シングル「アンチファン」リリースイベント",
   keywords: ["アンチファン"],
-  title: "1st シングル「アンチファン」リリースイベント@カメイドクロック カメクロステージ",
   category: "RELEASE_EVENT",
   liveType: "RELEASE_EVENT",
   meetAndGreetTypes: ["対面お話し会"],
