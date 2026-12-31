@@ -9,6 +9,12 @@ export const Ogp2026: OgpMediaDescriptor[] = [
     officialTwitter: "https://x.com/takanenofficial/status/2138613646477381763",
   },
   {
+    mediaUrl: "https://ray-web.jp/543651",
+    publishedAt: "2026-12-29",
+    category: "article",
+    presents: ["橋本桃呼", "松本ももな", "籾山ひめり"],
+  },
+  {
     mediaUrl: "https://entamenext.com/articles/detail/49505",
     siteName: "ENTAME next",
     publishedAt: "2026-12-24",

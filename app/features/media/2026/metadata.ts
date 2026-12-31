@@ -14,6 +14,17 @@ export const metadata2026: MediaDetails[] = [
   },
   {
     kind: "ogp",
+    key: "https://ray-web.jp/543651",
+    title: "アイドルとして幸せを感じた瞬間とは？【高嶺のなでしこ】が語る「2026年の思い出」をCHECK♡",
+    authorName: "Ray Web",
+    publishedAt: "2026-12-29",
+    mediaUrl: "https://ray-web.jp/543651",
+    imageUrl: "https://cdn.ray-web.jp/images/80/18/14/46/jpg/ranbabnavdihjw8wycemmsxfjkw4pm.webp",
+    category: "article",
+    presents: ["橋本桃呼", "松本ももな", "籾山ひめり"],
+  },
+  {
+    kind: "ogp",
     key: "https://entamenext.com/articles/detail/49505",
     title:
       "高嶺のなでしこ・松本ももな、SNSのプロフ“可愛いは作れる”への思い「最初から完璧じゃなかった」 | ENTAME next - アイドル情報総合ニュースサイト",
