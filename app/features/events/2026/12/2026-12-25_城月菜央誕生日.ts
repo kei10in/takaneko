@@ -15,7 +15,7 @@ export const meta: EventMetaDescriptor = {
       ref: "https://x.com/takanenofficial/status/2136431765438767593",
     },
   ],
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-31",
 };
 
 export const content = /* md */ `
@@ -23,6 +23,7 @@ export const content = /* md */ `
 
   - [💛城月菜央 X 1](https://x.com/nao_kizuki/status/2136114684512059599)
   - [💛城月菜央 X 2](https://x.com/nao_kizuki/status/2136472275063021846)
+  - [💛城月菜央 X 3](https://x.com/nao_kizuki/status/2137723052557554021)
   - [💛城月菜央 Instagram 1](https://www.instagram.com/nao_kizuki_/p/DhYDD9ZmEQ8/)
 
   ## 公式 X
