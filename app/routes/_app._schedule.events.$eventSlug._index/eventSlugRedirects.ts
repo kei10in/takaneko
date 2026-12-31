@@ -5,4 +5,12 @@ export const eventSlugRedirects: ReadonlyArray<readonly [oldSlug: string, curren
     "2024-10-23_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」発売記念オンライントーク会",
     "2024-10-23_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」発売記念オンラインサイン会",
   ],
+  [
+    "2024-12-15_大オンライントーク会",
+    "2024-12-15_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント ファン大感謝祭",
+  ],
+  [
+    "2024-12-15_大抽選会 YouTuve Live",
+    "2024-12-15_2ndシングル「I’M YOUR IDOL／アドレナリンゲーム」リリースイベント ファン大感謝祭",
+  ],
 ];

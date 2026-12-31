@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { FaCrown, FaHandshake, FaPenNib, FaSignature, FaTiktok } from "react-icons/fa6";
-import { GiCompactDisc, GiMicrophone } from "react-icons/gi";
+import { GiCompactDisc, GiMicrophone, GiPartyPopper } from "react-icons/gi";
 import {
   HiBuildingStorefront,
   HiCamera,
@@ -164,6 +164,8 @@ export const MeetAndGreetChip: React.FC<MeetAndGreetChipProps> = ({
         return { icon: FaSignature, text: "オンライン サイン会" };
       case MeetAndGreetType["オンライン お話し会"]:
         return { icon: HiChatBubbleLeftRight, text: "オンライン お話し会" };
+      case MeetAndGreetType["オンライン 抽選会"]:
+        return { icon: GiPartyPopper, text: "オンライン 抽選会" };
       case MeetAndGreetType.対面お話し会:
         return { icon: HiChatBubbleLeftRight, text: "対面お話し会" };
       case MeetAndGreetType.お渡し会:
