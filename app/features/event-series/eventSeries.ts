@@ -220,15 +220,10 @@ export const eventTours: EventSeries[] = [
 
 export const allEventSeries: readonly EventSeries[] = [...eventSeries, ...eventTours];
 
-type EventSeriesEntry = {
+export type EventSeriesEntry = {
   slug: string;
   date: string;
   title: string;
   location?: string;
   imagePath?: string;
-};
-
-export type EventSeriesYear = {
-  year: string;
-  events: EventSeriesEntry[];
 };

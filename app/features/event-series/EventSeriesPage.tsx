@@ -3,18 +3,20 @@ import { href, Link, useLocation } from "react-router";
 import { Breadcrumb } from "~/components/Breadcrumb.tsx";
 import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
-import { eventSeriesIndexTitle, type EventSeriesYear } from "./eventSeries.ts";
+import { eventSeriesIndexTitle, type EventSeriesEntry } from "./eventSeries.ts";
+import { groupEventSeriesEntriesByYear } from "./groupEventSeriesEntriesByYear.ts";
 
 interface Props {
   title: string;
   keyword: string;
-  years: EventSeriesYear[];
+  entries: EventSeriesEntry[];
 }
 
 export function EventSeriesPage(props: Props) {
-  const { title, keyword, years } = props;
+  const { title, keyword, entries } = props;
 
   const { pathname } = useLocation();
+  const entriesByYear = groupEventSeriesEntriesByYear(entries);
 
   return (
     <div className="container mx-auto lg:max-w-4xl">
@@ -30,7 +32,7 @@ export function EventSeriesPage(props: Props) {
       <div className="page-box space-y-10 px-4">
         <h1 className="page-heading">{title}</h1>
 
-        {years.map(({ year, events }) => (
+        {entriesByYear.map(([year, events]) => (
           <section key={year} aria-labelledby={`year-${year}`} className="space-y-4">
             <h2 id={`year-${year}`} className="section-heading">
               {year}年

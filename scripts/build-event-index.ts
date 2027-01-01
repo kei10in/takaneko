@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { buildEventSeriesYears } from "~/features/event-indexes/buildEventSeriesYears.ts";
+import { buildEventSeriesEntries } from "~/features/event-indexes/buildEventSeriesEntries.ts";
 import { buildLivesForSongs } from "~/features/event-indexes/buildLivesForSongs.ts";
 import { buildSetlistEvents } from "~/features/event-indexes/buildSetlistEvents.ts";
 import { makeLivesForCostumes } from "~/features/event-indexes/costumeActivities.ts";
@@ -95,8 +95,8 @@ const buildEventSeriesIndexes = (events: EventModule[]) => {
   const outputDir = "./public/data/events/series";
   mkdirSync(outputDir, { recursive: true });
   allEventSeries.forEach(({ slug, keyword }) => {
-    const years = buildEventSeriesYears(events, keyword);
-    writeFileSync(`${outputDir}/${slug}.json`, JSON.stringify(years));
+    const entries = buildEventSeriesEntries(events, keyword);
+    writeFileSync(`${outputDir}/${slug}.json`, JSON.stringify(entries));
   });
 };
 
