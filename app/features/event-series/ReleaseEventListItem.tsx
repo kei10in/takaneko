@@ -10,6 +10,14 @@ interface Props {
 
 export const ReleaseEventListItem = (props: Props) => {
   const { event } = props;
+
+  const isLive = event.category === "LIVE" || event.liveType != undefined;
+
+  const title =
+    event.category === "RELEASE_EVENT"
+      ? [...(isLive ? ["ライブ"] : []), ...(event.meetAndGreetTypes ?? [])].join(" / ")
+      : event.title;
+
   return (
     <Link
       className="inset-focus flex items-center gap-3 rounded-lg px-4 py-3 hover:bg-zinc-50"
@@ -33,7 +41,7 @@ export const ReleaseEventListItem = (props: Props) => {
         <time dateTime={event.date} className="block text-sm text-zinc-600">
           {displayDateWithDayOfWeek(event.date)}
         </time>
-        <span className="block font-semibold text-zinc-900">{event.title}</span>
+        <span className="block font-semibold text-zinc-900">{title}</span>
         {event.location && <span className="block text-sm text-zinc-600">{event.location}</span>}
       </div>
     </Link>
