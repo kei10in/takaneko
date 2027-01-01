@@ -12,7 +12,7 @@ interface Props {
   sessions: MeetAndGreetSession[];
 }
 
-export const MeetAndGreetTimeSchedule: React.FC<Props> = (props: Props) => {
+export const MeetAndGreetTimeSchedule = (props: Props) => {
   const { date, title, sessions } = props;
 
   const [currentTime, setCurrentTime] = useState(() => Date.now());

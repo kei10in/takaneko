@@ -4,7 +4,7 @@ type Props = React.ComponentProps<"img"> & {
   clip: { x: number; y: number; width: number; height: number };
 };
 
-export const ClippedImage: React.FC<Props> = (props: Props) => {
+export const ClippedImage = (props: Props) => {
   const { clip, src, ...rest } = props;
 
   const [clippedSrc, setClippedSrc] = useState<string | undefined>(undefined);

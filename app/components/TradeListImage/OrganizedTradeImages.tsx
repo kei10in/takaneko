@@ -34,7 +34,7 @@ const TradeListPreview = (props: TradeListPreviewProps) => {
   return <img ref={setImageSource} alt={alt} className="block text-xs text-gray-100" />;
 };
 
-export const OrganizedTradeImages: React.FC<Props> = (props: Props) => {
+export const OrganizedTradeImages = (props: Props) => {
   const { title, images } = props;
 
   const showShareButton = shouldUseWebShareApi();

@@ -25,7 +25,7 @@ interface IconChipProps {
   large?: boolean;
 }
 
-export const IconChip: React.FC<IconChipProps> = (props: IconChipProps) => {
+export const IconChip = (props: IconChipProps) => {
   const { icon: Icon, text, backgroundColor, iconColor, textColor, large = false } = props;
 
   const sizeClass = large ? "h-5 px-1.5 text-sm" : "h-4 px-1 text-xs";
@@ -49,7 +49,7 @@ interface LiveChipProps {
   large?: boolean;
 }
 
-export const LiveChip: React.FC<LiveChipProps> = (props: LiveChipProps) => {
+export const LiveChip = (props: LiveChipProps) => {
   const { iconColor, large = false } = props;
 
   const backgroundColor = "bg-zinc-100";
@@ -72,7 +72,7 @@ interface LiveCategoryChipProps {
   large?: boolean;
 }
 
-export const LiveCategoryChip: React.FC<LiveCategoryChipProps> = (props) => {
+export const LiveCategoryChip = (props: LiveCategoryChipProps) => {
   const { liveCategory, large = false } = props;
 
   const icons = {
@@ -95,7 +95,7 @@ export const LiveCategoryChip: React.FC<LiveCategoryChipProps> = (props) => {
   );
 };
 
-export const FirstPerformanceBadge: React.FC = () => {
+export const FirstPerformanceBadge = () => {
   return (
     <IconChip
       icon={HiSparkles}
@@ -107,7 +107,7 @@ export const FirstPerformanceBadge: React.FC = () => {
   );
 };
 
-export const CameraCaptureAllowedBadge: React.FC = () => {
+export const CameraCaptureAllowedBadge = () => {
   return (
     <IconChip
       icon={HiCamera}
@@ -123,7 +123,7 @@ interface CoverBadgeProps {
   originalArtist: string;
 }
 
-export const CoverBadge: React.FC<CoverBadgeProps> = (props: CoverBadgeProps) => {
+export const CoverBadge = (props: CoverBadgeProps) => {
   const { originalArtist } = props;
 
   return (
@@ -143,7 +143,7 @@ interface MeetAndGreetChipProps {
   large?: boolean;
 }
 
-export const MeetAndGreetChip: React.FC<MeetAndGreetChipProps> = (props: MeetAndGreetChipProps) => {
+export const MeetAndGreetChip = (props: MeetAndGreetChipProps) => {
   const { meetAndGreetType, iconColor = "text-zinc-700", large } = props;
 
   const backgroundColor = "bg-zinc-100";

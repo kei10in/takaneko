@@ -16,7 +16,7 @@ interface Props {
  * TradeStatusStamp コンポーネントはトレードのステータスを示すスタンプを表示します。
  * スタンプを押したり、消したりしたときのアニメーションも含まれています。
  */
-export const TradeStatusStamp: React.FC<Props> = (props: Props) => {
+export const TradeStatusStamp = (props: Props) => {
   // 全てのスタンプを React 上で描画して、アニメーションを実現しています。
   // Headless UI の `Transition` コンポーネントは `Transition` コンポーネントが
   // React で描画されているときに  `show` プロパティが変更されることでアニメー

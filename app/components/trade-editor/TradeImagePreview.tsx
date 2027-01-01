@@ -12,7 +12,7 @@ interface Props {
   tradeDescriptions: Record<number, TradeDescription>;
 }
 
-export const TradeImagePreview: React.FC<Props> = (props: Props) => {
+export const TradeImagePreview = (props: Props) => {
   const { productImage, tradeDescriptions } = props;
 
   const [dataUrl, setDataUrl] = useState<string | undefined>(undefined);

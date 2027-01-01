@@ -15,7 +15,7 @@ interface Props {
   classNameForDate?: string;
 }
 
-export const EventList: React.FC<Props> = (props: Props) => {
+export const EventList = (props: Props) => {
   const { events, month, today, classNameForDate } = props;
 
   const eventsByDate = useMemo(() => {

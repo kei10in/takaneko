@@ -7,7 +7,7 @@ interface Props {
   Content: MDXContent;
 }
 
-export const Mdx: React.FC<Props> = (props: Props) => {
+export const Mdx = (props: Props) => {
   const { Content, components = markdownComponents } = props;
 
   return (

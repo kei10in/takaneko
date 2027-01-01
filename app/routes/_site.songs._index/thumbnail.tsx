@@ -6,7 +6,7 @@ interface Props {
   track: SongMetaDescriptor;
 }
 
-export const Thumbnail: React.FC<Props> = (props: Props) => {
+export const Thumbnail = (props: Props) => {
   const { track } = props;
 
   const youtubeImage = SongMeta.youtubeImage(track);

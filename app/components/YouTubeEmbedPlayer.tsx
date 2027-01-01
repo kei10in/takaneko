@@ -26,7 +26,7 @@ interface Props {
   widget_referrer?: string;
 }
 
-export const YouTubeEmbedPlayer: React.FC<Props> = (props: Props) => {
+export const YouTubeEmbedPlayer = (props: Props) => {
   const { videoId, ...parameters } = props;
 
   const id = extractYouTubeVideoId(videoId);

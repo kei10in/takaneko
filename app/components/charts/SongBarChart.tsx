@@ -12,7 +12,7 @@ interface Props {
   }[];
 }
 
-export const SongBarChart: React.FC<Props> = (props: Props) => {
+export const SongBarChart = (props: Props) => {
   const { songs } = props;
 
   const maxValue = Math.max(...songs.map((item) => item.value));

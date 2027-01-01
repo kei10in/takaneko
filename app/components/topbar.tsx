@@ -142,7 +142,7 @@ const TopBarMenu: TopBarMenuItem[] = [
   },
 ];
 
-export const Topbar: React.FC = () => {
+export const Topbar = () => {
   return (
     <div className="@container sticky top-0 z-20 h-(--header-height) bg-white">
       <div className="h-full px-4 @lg:px-6">

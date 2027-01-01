@@ -22,7 +22,7 @@ interface Props {
   hrefNextMonth: To;
 }
 
-export const MonthlyCalendarController: React.FC<Props> = (props: Props) => {
+export const MonthlyCalendarController = (props: Props) => {
   const {
     month,
     filter = EventFilterType.all,

@@ -7,7 +7,7 @@ interface Props {
   onChange?: (emoji: string) => void;
 }
 
-export const EmojiPanel: React.FC<Props> = (props: Props) => {
+export const EmojiPanel = (props: Props) => {
   const { selected, onChange } = props;
 
   return (

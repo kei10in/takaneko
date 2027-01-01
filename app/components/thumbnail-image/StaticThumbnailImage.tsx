@@ -5,7 +5,7 @@ type Props = Omit<React.ComponentProps<"img">, "src" | "srcSet" | "alt"> & {
   alt: string;
 };
 
-export const StaticThumbnailImage: React.FC<Props> = (props: Props) => {
+export const StaticThumbnailImage = (props: Props) => {
   const { src, alt, ...rest } = props;
   const thumbnail = thumbnailSrcSet(src);
 

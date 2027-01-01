@@ -9,7 +9,7 @@ const thumbnailUrl = (src: string, size: number): string => {
   return `/cdn-cgi/image/width=${size},height=${size},fit=contain,format=webp,quality=80/${source}`;
 };
 
-export const DevThumbnailImage: React.FC<Props> = (props: Props) => {
+export const DevThumbnailImage = (props: Props) => {
   const { src, alt, ...rest } = props;
   const srcSet = [240, 480, 720]
     .map((size, index) => `${thumbnailUrl(src, size)} ${index + 1}x`)

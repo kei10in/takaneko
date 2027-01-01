@@ -9,7 +9,7 @@ type Props = Omit<React.ComponentProps<"button">, "value" | "onClick"> & {
   onClick?: (v: TradeStatus) => void;
 };
 
-export const TradeStateButton: React.FC<Props> = (props: Props) => {
+export const TradeStateButton = (props: Props) => {
   const { children, value, forValue, onClick, ref: _, ...rest } = props;
 
   const selected = equal(value, forValue);

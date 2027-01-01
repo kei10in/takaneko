@@ -35,7 +35,7 @@ const SocialMedia = [
   },
 ];
 
-export const Footer: React.FC<Props> = (props: Props) => {
+export const Footer = (props: Props) => {
   const { className } = props;
 
   return (

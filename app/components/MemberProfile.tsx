@@ -9,7 +9,7 @@ interface Props {
   children?: React.ReactNode;
 }
 
-export const MemberProfile: React.FC<Props> = (props: Props) => {
+export const MemberProfile = (props: Props) => {
   const { profile, children } = props;
   const {
     name,

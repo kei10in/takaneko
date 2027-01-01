@@ -9,7 +9,7 @@ interface Props {
   children: string | undefined;
 }
 
-export const Markdown: React.FC<Props> = (props: Props) => {
+export const Markdown = (props: Props) => {
   const { children, components = markdownComponents } = props;
 
   return (

@@ -19,7 +19,7 @@ const getDisplayUrl = (url: string) => {
   return u.hostname;
 };
 
-export const LinkCard: React.FC<Props> = (props: Props) => {
+export const LinkCard = (props: Props) => {
   const { to, large = false } = props;
   const displayUrl = getDisplayUrl(to);
 
@@ -56,7 +56,7 @@ interface InnerProps {
   isLoading: boolean;
 }
 
-const SmallLinkCard: React.FC<InnerProps> = (props: InnerProps) => {
+const SmallLinkCard = (props: InnerProps) => {
   const { to, displayUrl, data, error, isLoading } = props;
 
   if (error) {
@@ -104,7 +104,7 @@ const SmallLinkCard: React.FC<InnerProps> = (props: InnerProps) => {
   );
 };
 
-const LargeLinkCard: React.FC<InnerProps> = (props: InnerProps) => {
+const LargeLinkCard = (props: InnerProps) => {
   const { to, displayUrl, data, error, isLoading } = props;
 
   if (error) {

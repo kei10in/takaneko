@@ -7,7 +7,7 @@ interface Props {
   name?: string;
 }
 
-export const Switch: React.FC<Props> = (props: Props) => {
+export const Switch = (props: Props) => {
   const { checked, onChange, name } = props;
 
   return (

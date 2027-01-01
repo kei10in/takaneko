@@ -23,7 +23,7 @@ interface Props {
   onChangeTradeState?: (id: number, ts: TradeStatus) => void;
 }
 
-export const TradeEditorDetail: React.FC<Props> = (props: Props) => {
+export const TradeEditorDetail = (props: Props) => {
   const { productImage, tradeDescriptions, index, onClickPrev, onClickNext, onChangeTradeState } =
     props;
 

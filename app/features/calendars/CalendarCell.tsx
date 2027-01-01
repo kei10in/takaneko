@@ -15,7 +15,7 @@ interface Props {
  * このコンポーネント自体の最小サイズが実質的に存在しています。
  * そのため、カレンダー自体の最小の高さは、このコンポーネントの最小の高さに依存します。
  */
-export const CalendarCell: React.FC<Props> = (props: Props) => {
+export const CalendarCell = (props: Props) => {
   const { date, day, events, currentMonth, today = false, selected = false } = props;
 
   const regions = uniqueEventRegions(events);

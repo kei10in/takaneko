@@ -308,7 +308,7 @@ interface SetlistFilterFormProps {
   onFilterChange: (changes: Partial<SetlistPageFilters>) => void;
 }
 
-const SetlistFilterForm: React.FC<SetlistFilterFormProps> = (props: SetlistFilterFormProps) => {
+const SetlistFilterForm = (props: SetlistFilterFormProps) => {
   const { filters, onFilterChange } = props;
 
   const sortedPerformedSongs = useMemo(
@@ -381,7 +381,7 @@ interface BooleanFilterGroupProps {
   options: BooleanFilterOption[];
 }
 
-const BooleanFilterGroup: React.FC<BooleanFilterGroupProps> = (props: BooleanFilterGroupProps) => {
+const BooleanFilterGroup = (props: BooleanFilterGroupProps) => {
   const { label, options } = props;
 
   return (
@@ -426,7 +426,7 @@ interface SelectFilterOptionGroup {
   options: SelectFilterOption[];
 }
 
-const SelectFilter: React.FC<SelectFilterProps> = (props: SelectFilterProps) => {
+const SelectFilter = (props: SelectFilterProps) => {
   const { label, value, onChange, options, optionGroups, includeAll = true } = props;
 
   return (

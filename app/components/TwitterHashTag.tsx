@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 
 interface Props {
@@ -6,7 +5,7 @@ interface Props {
   hashTag: string;
 }
 
-export const TwitterHashTag: React.FC<Props> = (props: Props) => {
+export const TwitterHashTag = (props: Props) => {
   const { className, hashTag } = props;
 
   const query = hashTag.endsWith("。") ? hashTag.slice(0, -1) : hashTag;

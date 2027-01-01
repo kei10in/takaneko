@@ -7,7 +7,7 @@ interface Props {
   costume: Costume;
 }
 
-export const CostumeCard: React.FC<Props> = (props: Props) => {
+export const CostumeCard = (props: Props) => {
   const { costume } = props;
   const image = costume.images?.[0]?.path;
 

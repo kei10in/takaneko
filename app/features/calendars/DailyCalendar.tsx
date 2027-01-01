@@ -16,7 +16,7 @@ interface Props {
   events: CalendarEvent[];
 }
 
-export const DailyCalendar: React.FC<Props> = (props: Props) => {
+export const DailyCalendar = (props: Props) => {
   const { year, month, day, events } = props;
 
   const d = new NaiveDate(year, month, day);

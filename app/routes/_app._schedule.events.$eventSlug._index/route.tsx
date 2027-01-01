@@ -466,7 +466,7 @@ interface Props {
   children?: React.ReactNode;
 }
 
-const FieldWithIcon: React.FC<Props> = (props: Props) => {
+const FieldWithIcon = (props: Props) => {
   const { className, icon: Icon, children } = props;
 
   return (

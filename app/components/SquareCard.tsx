@@ -8,7 +8,7 @@ interface Props {
   description?: string | undefined;
 }
 
-export const SquareCard: React.FC<Props> = (props: Props) => {
+export const SquareCard = (props: Props) => {
   const {
     image,
     fallback = <img src="icon.svg" alt="サムネイルがありません" />,

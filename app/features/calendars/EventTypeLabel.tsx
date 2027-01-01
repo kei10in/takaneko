@@ -19,7 +19,7 @@ interface Props {
   category: EventType;
 }
 
-export const EventTypeLabel: React.FC<Props> = (props: Props) => {
+export const EventTypeLabel = (props: Props) => {
   const { category } = props;
   const colors = eventTypeColors(category);
 
@@ -65,7 +65,7 @@ interface IconLabelProps {
   colors: UiColors;
 }
 
-const IconLabel: React.FC<IconLabelProps> = (props: IconLabelProps) => {
+const IconLabel = (props: IconLabelProps) => {
   const { icon: Icon, text, colors } = props;
 
   return (

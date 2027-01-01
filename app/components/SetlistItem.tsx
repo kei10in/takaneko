@@ -58,7 +58,7 @@ const formatCoPerformers = (song: SongSegment, members: MemberId[]): string => {
   return [...coPerformerTexts, `高嶺のなでしこ (${members.join("、")})`].join("、");
 };
 
-export const SetlistItem: React.FC<Props> = (props: Props) => {
+export const SetlistItem = (props: Props) => {
   const { part } = props;
 
   if (part.kind == "costume") {
@@ -196,7 +196,7 @@ interface SectionListItemProps {
   text: string;
 }
 
-const SectionListItem: React.FC<SectionListItemProps> = (props: SectionListItemProps) => {
+const SectionListItem = (props: SectionListItemProps) => {
   const { text } = props;
 
   return (
@@ -214,7 +214,7 @@ interface SimpleListItemProps {
   subtext: string;
 }
 
-const SimpleListItem: React.FC<SimpleListItemProps> = (props: SimpleListItemProps) => {
+const SimpleListItem = (props: SimpleListItemProps) => {
   const { icon, text, subtext } = props;
 
   const iconMap = {
