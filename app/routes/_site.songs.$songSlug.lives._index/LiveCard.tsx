@@ -13,7 +13,9 @@ interface Props {
   segment: SimpleSongActivity["segments"][number];
 }
 
-export const LiveCard: React.FC<Props> = ({ event, segment }: Props) => {
+export const LiveCard: React.FC<Props> = (props: Props) => {
+  const { event, segment } = props;
+
   const liveCategory = event.liveType == undefined ? undefined : getLiveCategory(event.liveType);
   const members =
     segment.members

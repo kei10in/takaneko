@@ -46,11 +46,9 @@ interface LiveCategoryBadgeProps {
   color?: string;
 }
 
-export const LiveCategoryBadge: React.FC<LiveCategoryBadgeProps> = ({
-  liveCategory,
-  large,
-  color,
-}) => {
+export const LiveCategoryBadge: React.FC<LiveCategoryBadgeProps> = (props) => {
+  const { liveCategory, large, color } = props;
+
   const styles = {
     solo: { icon: FaCrown, color: Nadeshiko },
     hosted: { icon: FaPenNib, color: LightBlue },
@@ -75,7 +73,9 @@ interface LiveBadgeProps {
   color?: string;
 }
 
-export const LiveBadge: React.FC<LiveBadgeProps> = ({ large, color }: LiveBadgeProps) => {
+export const LiveBadge: React.FC<LiveBadgeProps> = (props: LiveBadgeProps) => {
+  const { large, color } = props;
+
   return <Badge icon={GiMicrophone} text="ライブ" color={color ?? Nadeshiko} large={large} />;
 };
 
@@ -83,7 +83,9 @@ interface TextBadgeProps {
   text: string;
 }
 
-export const TextBadge: React.FC<TextBadgeProps> = ({ text }: TextBadgeProps) => {
+export const TextBadge: React.FC<TextBadgeProps> = (props: TextBadgeProps) => {
+  const { text } = props;
+
   return (
     <div className="flex h-4 items-center rounded-full bg-zinc-100 px-2 text-xs text-zinc-600">
       {text}

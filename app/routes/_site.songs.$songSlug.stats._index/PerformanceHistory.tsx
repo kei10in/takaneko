@@ -22,7 +22,9 @@ interface Props {
   firstYear: number | undefined;
 }
 
-export const PerformanceHistory = ({ lives, today, firstYear }: Props) => {
+export const PerformanceHistory = (props: Props) => {
+  const { lives, today, firstYear } = props;
+
   const [period, setPeriod] = useState<"monthly" | "yearly" | "career">("monthly");
   const [selectedYear, setSelectedYear] = useState<number>();
   const yearly = yearlyPerformanceChartData(yearlyPerformanceCounts(lives, today), today);

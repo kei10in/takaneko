@@ -15,7 +15,9 @@ interface Props {
   data: MonthlyHistoryData;
 }
 
-export const MonthlyHistory = ({ data }: Props) => {
+export const MonthlyHistory = (props: Props) => {
+  const { data } = props;
+
   const currentYear = Number(data.aggregatedOn.slice(0, 4));
   const [selection, setSelection] = useState<MonthlyHistorySelection>(currentYear);
   const [filter, setFilter] = useState<StageHistoryFilter>("all");

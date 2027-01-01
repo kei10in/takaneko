@@ -37,7 +37,9 @@ type RowTooltipProps = Pick<Props, "data" | "series" | "unit"> & {
   active: boolean | undefined;
 };
 
-const RowTooltip = ({ data, series, unit, trigger, active }: RowTooltipProps) => {
+const RowTooltip = (props: RowTooltipProps) => {
+  const { data, series, unit, trigger, active } = props;
+
   const plotArea = usePlotArea();
   const coordinate = useActiveTooltipCoordinate();
 
@@ -59,14 +61,9 @@ const RowTooltip = ({ data, series, unit, trigger, active }: RowTooltipProps) =>
   );
 };
 
-export const PercentStackedBarChart = ({
-  data,
-  series,
-  name,
-  xAxisLabel,
-  yAxisLabel,
-  unit,
-}: Props) => {
+export const PercentStackedBarChart = (props: Props) => {
+  const { data, series, name, xAxisLabel, yAxisLabel, unit } = props;
+
   const [trigger, setTrigger] = useState<"hover" | "click">("click");
   const isTapInput = useRef(false);
   const [tappedIndex, setTappedIndex] = useState<string>();

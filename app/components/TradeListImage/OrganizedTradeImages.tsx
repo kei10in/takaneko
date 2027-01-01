@@ -15,7 +15,9 @@ interface TradeListPreviewProps {
   alt: string;
 }
 
-const TradeListPreview = ({ blob, alt }: TradeListPreviewProps) => {
+const TradeListPreview = (props: TradeListPreviewProps) => {
+  const { blob, alt } = props;
+
   const setImageSource = useCallback(
     (image: HTMLImageElement | null) => {
       if (image == null) {

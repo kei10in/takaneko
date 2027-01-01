@@ -250,7 +250,9 @@ interface Props {
   to?: string;
 }
 
-const Statistic = ({ className, label, value, unit, detail, to }: Props) => {
+const Statistic = (props: Props) => {
+  const { className, label, value, unit, detail, to } = props;
+
   const card = (
     <div
       className={clsx(

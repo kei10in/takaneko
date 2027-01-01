@@ -20,12 +20,9 @@ interface Props {
   onScrollPositionChange: (slug: string, scrollTop: number) => void;
 }
 
-export const SetlistEventDetail = memo(function SetlistEventDetail({
-  event,
-  highlightedActIndexes,
-  scrollTop,
-  onScrollPositionChange,
-}: Props) {
+export const SetlistEventDetail = memo(function SetlistEventDetail(props: Props) {
+  const { event, highlightedActIndexes, scrollTop, onScrollPositionChange } = props;
+
   const liveCategory = getLiveCategory(event.liveType);
   const scrollContainerRef = useRef<HTMLElement>(null);
   // 保存位置の変更で再描画されても、マウント中のスクロールを巻き戻さない。

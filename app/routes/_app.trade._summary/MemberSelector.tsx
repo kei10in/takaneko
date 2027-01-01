@@ -8,7 +8,9 @@ interface Props {
   onSelect: (member: MemberDescription | undefined) => void;
 }
 
-export function MemberSelector({ selectedMember, onSelect }: Props) {
+export function MemberSelector(props: Props) {
+  const { selectedMember, onSelect } = props;
+
   const items = [
     {
       displayName: "全メンバー",

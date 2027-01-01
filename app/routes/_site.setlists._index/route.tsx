@@ -308,10 +308,9 @@ interface SetlistFilterFormProps {
   onFilterChange: (changes: Partial<SetlistPageFilters>) => void;
 }
 
-const SetlistFilterForm: React.FC<SetlistFilterFormProps> = ({
-  filters,
-  onFilterChange,
-}: SetlistFilterFormProps) => {
+const SetlistFilterForm: React.FC<SetlistFilterFormProps> = (props: SetlistFilterFormProps) => {
+  const { filters, onFilterChange } = props;
+
   const sortedPerformedSongs = useMemo(
     () => [...PerformedSongs].toSorted((a, b) => a.name.localeCompare(b.name)),
     [],
@@ -382,10 +381,9 @@ interface BooleanFilterGroupProps {
   options: BooleanFilterOption[];
 }
 
-const BooleanFilterGroup: React.FC<BooleanFilterGroupProps> = ({
-  label,
-  options,
-}: BooleanFilterGroupProps) => {
+const BooleanFilterGroup: React.FC<BooleanFilterGroupProps> = (props: BooleanFilterGroupProps) => {
+  const { label, options } = props;
+
   return (
     <fieldset className="space-y-2">
       <legend className="block font-semibold text-gray-600">{label}</legend>
@@ -428,14 +426,9 @@ interface SelectFilterOptionGroup {
   options: SelectFilterOption[];
 }
 
-const SelectFilter: React.FC<SelectFilterProps> = ({
-  label,
-  value,
-  onChange,
-  options,
-  optionGroups,
-  includeAll = true,
-}: SelectFilterProps) => {
+const SelectFilter: React.FC<SelectFilterProps> = (props: SelectFilterProps) => {
+  const { label, value, onChange, options, optionGroups, includeAll = true } = props;
+
   return (
     <label className="block space-y-2">
       <span className="block font-semibold text-gray-600">{label}</span>

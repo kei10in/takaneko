@@ -11,7 +11,9 @@ interface Props {
   years: EventSeriesYear[];
 }
 
-export function EventSeriesPage({ title, keyword, years }: Props) {
+export function EventSeriesPage(props: Props) {
+  const { title, keyword, years } = props;
+
   const { pathname } = useLocation();
 
   return (

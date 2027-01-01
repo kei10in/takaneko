@@ -26,15 +26,9 @@ interface Props extends TooltipDataProps {
 type GroupedBarChartTooltipContentProps = Partial<TooltipContentProps> &
   TooltipDataProps & { ref?: Ref<HTMLDivElement> };
 
-const TooltipContent = ({
-  active,
-  label: position,
-  payload = [],
-  series,
-  data,
-  unit,
-  ref,
-}: GroupedBarChartTooltipContentProps) => {
+const TooltipContent = (props: GroupedBarChartTooltipContentProps) => {
+  const { active, label: position, payload = [], series, data, unit, ref } = props;
+
   if (!active || payload.length === 0) {
     return undefined;
   }
@@ -54,15 +48,9 @@ const TooltipContent = ({
   );
 };
 
-export const GroupedBarChartTooltip = ({
-  data,
-  series,
-  unit,
-  trigger,
-  active,
-  containerRef,
-  groupWidth,
-}: Props) => {
+export const GroupedBarChartTooltip = (props: Props) => {
+  const { data, series, unit, trigger, active, containerRef, groupWidth } = props;
+
   const contentRef = useRef<HTMLDivElement>(null);
   const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y: number }>();
   const position = useActiveTooltipLabel();

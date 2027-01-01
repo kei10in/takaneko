@@ -11,7 +11,9 @@ interface Props {
   items: BreadcrumbItem[];
 }
 
-export function Breadcrumb({ items }: Props) {
+export function Breadcrumb(props: Props) {
+  const { items } = props;
+
   return (
     <p className="flex items-center gap-1.5 text-sm">
       {items.map((item, index) => (

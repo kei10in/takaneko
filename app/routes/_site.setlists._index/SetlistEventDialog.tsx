@@ -23,33 +23,41 @@ interface Props extends SetlistEventDialogContentProps {
   onClose: () => void;
 }
 
-export const SetlistEventDialog = ({ onClose, ...props }: Props) => (
-  <Drawer.Root
-    open={props.selection != undefined}
-    swipeDirection="down"
-    onOpenChange={(nextOpen) => {
-      if (!nextOpen) {
-        onClose();
-      }
-    }}
-  >
-    <Drawer.Portal className="relative z-50">
-      <Drawer.Backdrop className="dialog-backdrop" />
-      <Drawer.Viewport className="fixed inset-0 flex justify-center overflow-hidden">
-        <SetlistEventDialogContent {...props} />
-      </Drawer.Viewport>
-    </Drawer.Portal>
-  </Drawer.Root>
-);
+export const SetlistEventDialog = (props: Props) => {
+  const { onClose, ...contentProps } = props;
+
+  return (
+    <Drawer.Root
+      open={contentProps.selection != undefined}
+      swipeDirection="down"
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) {
+          onClose();
+        }
+      }}
+    >
+      <Drawer.Portal className="relative z-50">
+        <Drawer.Backdrop className="dialog-backdrop" />
+        <Drawer.Viewport className="fixed inset-0 flex justify-center overflow-hidden">
+          <SetlistEventDialogContent {...contentProps} />
+        </Drawer.Viewport>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+};
 
 // Drawerが閉じ終わると内容もアンマウントされ、次回は選んだカードから初期化する。
-const SetlistEventDialogContent = memo(function SetlistEventDialogContent({
-  selection,
-  scrollRestoreKey,
-  scrollTopsBySlug,
-  onScrollPositionChange,
-  onSelectedEventChange,
-}: SetlistEventDialogContentProps) {
+const SetlistEventDialogContent = memo(function SetlistEventDialogContent(
+  props: SetlistEventDialogContentProps,
+) {
+  const {
+    selection,
+    scrollRestoreKey,
+    scrollTopsBySlug,
+    onScrollPositionChange,
+    onSelectedEventChange,
+  } = props;
+
   const [lastOpenSlides, setLastOpenSlides] = useState(selection?.slides ?? []);
   // 選択を解除した後も、閉じるアニメーションには開いていた詳細を使う。
   if (selection != undefined && lastOpenSlides !== selection.slides) {

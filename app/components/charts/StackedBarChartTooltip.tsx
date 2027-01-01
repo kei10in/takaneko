@@ -8,14 +8,9 @@ type Props = Partial<TooltipContentProps> & {
   unit: string;
 };
 
-export const StackedBarChartTooltip = ({
-  active,
-  label: position,
-  payload = [],
-  stacks,
-  data,
-  unit,
-}: Props) => {
+export const StackedBarChartTooltip = (props: Props) => {
+  const { active, label: position, payload = [], stacks, data, unit } = props;
+
   if (!active || payload.length === 0) {
     return undefined;
   }

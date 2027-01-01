@@ -49,7 +49,9 @@ interface LiveChipProps {
   large?: boolean;
 }
 
-export const LiveChip: React.FC<LiveChipProps> = ({ iconColor, large = false }: LiveChipProps) => {
+export const LiveChip: React.FC<LiveChipProps> = (props: LiveChipProps) => {
+  const { iconColor, large = false } = props;
+
   const backgroundColor = "bg-zinc-100";
   const textColor = "text-zinc-600";
 
@@ -70,10 +72,9 @@ interface LiveCategoryChipProps {
   large?: boolean;
 }
 
-export const LiveCategoryChip: React.FC<LiveCategoryChipProps> = ({
-  liveCategory,
-  large = false,
-}) => {
+export const LiveCategoryChip: React.FC<LiveCategoryChipProps> = (props) => {
+  const { liveCategory, large = false } = props;
+
   const icons = {
     solo: FaCrown,
     hosted: FaPenNib,
@@ -122,7 +123,9 @@ interface CoverBadgeProps {
   originalArtist: string;
 }
 
-export const CoverBadge: React.FC<CoverBadgeProps> = ({ originalArtist }: CoverBadgeProps) => {
+export const CoverBadge: React.FC<CoverBadgeProps> = (props: CoverBadgeProps) => {
+  const { originalArtist } = props;
+
   return (
     <IconChip
       icon={HiUser}
@@ -140,11 +143,9 @@ interface MeetAndGreetChipProps {
   large?: boolean;
 }
 
-export const MeetAndGreetChip: React.FC<MeetAndGreetChipProps> = ({
-  meetAndGreetType,
-  iconColor = "text-zinc-700",
-  large,
-}: MeetAndGreetChipProps) => {
+export const MeetAndGreetChip: React.FC<MeetAndGreetChipProps> = (props: MeetAndGreetChipProps) => {
+  const { meetAndGreetType, iconColor = "text-zinc-700", large } = props;
+
   const backgroundColor = "bg-zinc-100";
   const textColor = "text-zinc-600";
 

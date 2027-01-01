@@ -8,7 +8,9 @@ interface Props {
   homeLink: { to: string; label: string };
 }
 
-export function MenuContents({ items, homeLink }: Props) {
+export function MenuContents(props: Props) {
+  const { items, homeLink } = props;
+
   const { filterProps, matches } = useRandomGoodsFilter(items);
   const filteredItems = items.filter(matches);
   const groups = filterProps.yearOptions

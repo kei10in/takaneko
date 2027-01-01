@@ -8,7 +8,9 @@ interface Props {
   onClick?: (() => void) | undefined;
 }
 
-export function RandomGoodsCardLink({ item, onClick }: Props) {
+export function RandomGoodsCardLink(props: Props) {
+  const { item, onClick } = props;
+
   return (
     <NavLink to={`/trade/${item.slug}`} onClick={onClick} className="block">
       <div className="group overflow-hidden rounded-2xl border border-zinc-100 shadow-md outline-nadeshiko-800 data-selected:outline-2">

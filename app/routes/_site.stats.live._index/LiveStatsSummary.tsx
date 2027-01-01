@@ -7,7 +7,9 @@ interface Props {
   name?: string;
 }
 
-export const LiveStatsSummary = ({ summary, name = "期間の概要" }: Props) => {
+export const LiveStatsSummary = (props: Props) => {
+  const { summary, name = "期間の概要" } = props;
+
   const metrics = [
     { label: "出演イベント数", value: summary.events, unit: "件" },
     { label: "出演日数", value: summary.days, unit: "日" },

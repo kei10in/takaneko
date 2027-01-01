@@ -11,14 +11,9 @@ type Props = {
   sourceLabel?: string;
 };
 
-export function ImagePreviewDialog({
-  open,
-  onClose,
-  imageSrc,
-  imageAlt,
-  sourceUrl,
-  sourceLabel = "画像の引用元",
-}: Props) {
+export function ImagePreviewDialog(props: Props) {
+  const { open, onClose, imageSrc, imageAlt, sourceUrl, sourceLabel = "画像の引用元" } = props;
+
   return (
     <Dialog open={open} onClose={onClose} className="relative z-50">
       <DialogBackdrop className="fixed inset-0 bg-black/70 backdrop-blur-xs" />

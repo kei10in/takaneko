@@ -9,7 +9,9 @@ interface Props {
   }[];
 }
 
-export const CostumeBarChart: React.FC<Props> = ({ costume }: Props) => {
+export const CostumeBarChart: React.FC<Props> = (props: Props) => {
+  const { costume } = props;
+
   const maxValue = Math.max(...costume.map((item) => item.value));
 
   const { limit } = calculateChartDimensions(maxValue);

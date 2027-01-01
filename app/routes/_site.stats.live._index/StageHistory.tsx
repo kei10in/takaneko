@@ -11,7 +11,9 @@ interface Props {
   data: StageHistoryData & EventHistoryData;
 }
 
-export const StageHistory = ({ data }: Props) => {
+export const StageHistory = (props: Props) => {
+  const { data } = props;
+
   const [basis, setBasis] = useState<YearBasis>("career");
   const [filter, setFilter] = useState<StageHistoryFilter>("all");
   const history = useMemo(

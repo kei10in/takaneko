@@ -15,7 +15,9 @@ interface Props {
   to: string;
 }
 
-export const SetlistEventCard = ({ event, to }: Props) => {
+export const SetlistEventCard = (props: Props) => {
+  const { event, to } = props;
+
   const liveCategory = getLiveCategory(event.liveType);
   const date = NaiveDate.parseUnsafe(event.date);
   const noSetlist = event.acts.every((act) => act.songCount == 0);

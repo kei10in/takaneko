@@ -7,11 +7,13 @@ interface Props {
   name?: string;
 }
 
-export const Switch: React.FC<Props> = ({ checked, onChange, name }: Props) => {
+export const Switch: React.FC<Props> = (props: Props) => {
+  const { checked, onChange, name } = props;
+
   return (
     <BaseSwitch.Root
       nativeButton
-      render={(props) => <button {...props} type="button" />}
+      render={(buttonProps) => <button {...buttonProps} type="button" />}
       className={clsx(
         "flex w-9.5 flex-none cursor-pointer overflow-hidden rounded-full p-0.5 transition-colors ease-in-out",
         "focus:outline-none focus-visible:outline focus-visible:outline-white",

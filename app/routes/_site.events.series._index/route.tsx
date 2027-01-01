@@ -63,7 +63,9 @@ interface Props {
   series: { slug: string; title: string }[];
 }
 
-function SeriesLinks({ series }: Props) {
+function SeriesLinks(props: Props) {
+  const { series } = props;
+
   return (
     <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
       {series.map(({ slug, title }) => (

@@ -12,7 +12,9 @@ interface Props {
   yAxisScale: { limit: number; step: number };
 }
 
-export const RepertoireHistory = ({ data, chartNames, yAxisScale }: Props) => {
+export const RepertoireHistory = (props: Props) => {
+  const { data, chartNames, yAxisScale } = props;
+
   const [basis, setBasis] = useState<YearBasis>("career");
   if (data[basis].length === 0) {
     return <p>集計対象の楽曲はありません。</p>;

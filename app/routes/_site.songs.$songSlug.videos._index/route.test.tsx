@@ -10,7 +10,11 @@ interface Props {
 }
 
 vi.mock("./YouTubeCard.tsx", () => ({
-  YouTubeCard: ({ videoId }: Props) => <a href={`https://youtu.be/${videoId}`}>{videoId}</a>,
+  YouTubeCard: (props: Props) => {
+    const { videoId } = props;
+
+    return <a href={`https://youtu.be/${videoId}`}>{videoId}</a>;
+  },
 }));
 
 afterEach(cleanup);

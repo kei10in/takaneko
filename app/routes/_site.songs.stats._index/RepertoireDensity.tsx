@@ -36,7 +36,9 @@ interface CalendarYearMarksProps {
   monthOffsets: number[];
 }
 
-const CalendarYearMarks = ({ monthOffsets }: CalendarYearMarksProps) => {
+const CalendarYearMarks = (props: CalendarYearMarksProps) => {
+  const { monthOffsets } = props;
+
   const plot = usePlotArea();
   const scale = useXAxisScale();
   if (plot == undefined || scale == undefined) {
@@ -62,7 +64,9 @@ interface Props {
   yAxisScale: { limit: number; step: number };
 }
 
-export const RepertoireDensity = ({ data, chartName, yAxisScale }: Props) => {
+export const RepertoireDensity = (props: Props) => {
+  const { data, chartName, yAxisScale } = props;
+
   const first = data[0];
   const last = data.at(-1);
   if (first == undefined || last == undefined) {
