@@ -6,7 +6,7 @@ interface Props {
   url: string;
 }
 
-export const ProductCard: React.FC<Props> = (props: Props) => {
+export const ProductCard = (props: Props) => {
   const { id, name, series, year, url } = props;
 
   return (

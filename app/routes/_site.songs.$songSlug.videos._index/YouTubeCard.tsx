@@ -99,7 +99,7 @@ const fetchCardProps = async (videoId: string): Promise<CardProps> => {
   };
 };
 
-export const YouTubeCard: React.FC<Props> = (props: Props) => {
+export const YouTubeCard = (props: Props) => {
   const { videoId, publishedAt } = props;
   const { data: yt, error, isLoading } = useSWR(videoId, fetchCardProps);
 

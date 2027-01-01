@@ -460,13 +460,13 @@ export default function EventPage() {
   );
 }
 
-interface FieldWithIconProps {
+interface Props {
   className?: string;
   icon: IconType;
   children?: React.ReactNode;
 }
 
-const FieldWithIcon: React.FC<FieldWithIconProps> = (props: FieldWithIconProps) => {
+const FieldWithIcon = (props: Props) => {
   const { className, icon: Icon, children } = props;
 
   return (

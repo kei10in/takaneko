@@ -27,10 +27,14 @@ import { SiteName } from "~/constants.ts";
 import { eventSeriesIndexTitle } from "~/features/event-series/eventSeries.ts";
 import { iconButton } from "./styles/buttons";
 
+interface TopBarIconProps {
+  className?: string;
+}
+
 type TopBarLink = {
   title: string;
   url: string;
-  Icon?: React.ComponentType<{ className?: string }>;
+  Icon?: React.ComponentType<TopBarIconProps>;
 };
 
 type TopBarLinkCollection = {
@@ -138,7 +142,7 @@ const TopBarMenu: TopBarMenuItem[] = [
   },
 ];
 
-export const Topbar: React.FC = () => {
+export const Topbar = () => {
   return (
     <div className="@container sticky top-0 z-20 h-(--header-height) bg-white">
       <div className="h-full px-4 @lg:px-6">

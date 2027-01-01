@@ -12,7 +12,7 @@ const thumbnailUrl = (origin: string, src: string, size: number): string => {
   return `https://${DomainName}/cdn-cgi/image/width=${size},height=${size},fit=contain,format=webp,quality=80/${origin}/${source}`;
 };
 
-export const CloudflareThumbnailImage: React.FC<Props> = (props: Props) => {
+export const CloudflareThumbnailImage = (props: Props) => {
   const { src, alt, ...rest } = props;
   const data = useRouteLoaderData<typeof loader>("root");
   if (data == undefined) {

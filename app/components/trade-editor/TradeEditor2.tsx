@@ -48,7 +48,7 @@ interface Props {
   onClearTradeDescriptions?: (id: string) => void;
 }
 
-export const TradeEditor2: React.FC<Props> = (props: Props) => {
+export const TradeEditor2 = (props: Props) => {
   const {
     productImage,
     tradeDescriptions,

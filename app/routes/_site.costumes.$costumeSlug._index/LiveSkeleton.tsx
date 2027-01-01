@@ -1,4 +1,4 @@
-export const LiveSkeleton: React.FC = () => {
+export const LiveSkeleton = () => {
   return (
     <div className="flex animate-pulse items-stretch gap-2 p-1">
       <div className="w-1 flex-none rounded-full bg-gray-200" />

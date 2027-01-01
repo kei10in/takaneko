@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import { BsBoxArrowUpRight, BsCart3, BsClock } from "react-icons/bs";
 import { Link } from "react-router";
 
@@ -13,7 +13,7 @@ interface Props {
     | undefined;
 }
 
-export const EventOverview: React.FC<Props> = (props: Props) => {
+export const EventOverview = (props: Props) => {
   const { timetables = [], goods } = props;
   if (timetables.length === 0 && !showMerchandise(goods)) {
     return null;

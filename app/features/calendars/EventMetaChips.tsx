@@ -9,7 +9,7 @@ interface Props {
   meetAndGreetTypes: MeetAndGreetType[];
 }
 
-export const EventMetaChips: React.FC<Props> = (props: Props) => {
+export const EventMetaChips = (props: Props) => {
   const { className, category, liveType, meetAndGreetTypes } = props;
 
   if (category == EventType.LIVE) {

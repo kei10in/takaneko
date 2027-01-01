@@ -11,7 +11,7 @@ interface Props {
   event: CalendarEvent;
 }
 
-export const CalendarEventItem: React.FC<Props> = (props: Props) => {
+export const CalendarEventItem = (props: Props) => {
   const { event } = props;
   const { category, summary } = event;
   const backgroundColor = eventTypeBackgroundColor(category);
@@ -72,7 +72,7 @@ export const CalendarEventItem: React.FC<Props> = (props: Props) => {
   );
 };
 
-const Live: React.FC<Props> = (props: Props) => {
+const Live = (props: Props) => {
   const { event } = props;
   const { summary, location, region } = event;
   const place = location || region;
@@ -101,7 +101,7 @@ const Live: React.FC<Props> = (props: Props) => {
   );
 };
 
-const ReleaseEvent: React.FC<Props> = (props: Props) => {
+const ReleaseEvent = (props: Props) => {
   const { event } = props;
   const { summary, location, region } = event;
   const place = location || region;
@@ -130,7 +130,7 @@ const ReleaseEvent: React.FC<Props> = (props: Props) => {
   );
 };
 
-const OfflineEvent: React.FC<Props> = (props: Props) => {
+const OfflineEvent = (props: Props) => {
   const { event } = props;
   const { summary, location, region } = event;
   const place = location || region;
@@ -159,7 +159,7 @@ const OfflineEvent: React.FC<Props> = (props: Props) => {
   );
 };
 
-const MediaAppearance: React.FC<Props> = (props: Props) => {
+const MediaAppearance = (props: Props) => {
   const { event } = props;
   const { category, summary } = event;
   const time =
@@ -187,7 +187,7 @@ const MediaAppearance: React.FC<Props> = (props: Props) => {
   );
 };
 
-const SimpleEvent: React.FC<Props> = (props: Props) => {
+const SimpleEvent = (props: Props) => {
   const { event } = props;
   const { summary } = event;
 

@@ -25,7 +25,9 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
   return { track };
 };
 
-export default function Component({ loaderData }: Pick<Route.ComponentProps, "loaderData">) {
+export default function Component(props: Pick<Route.ComponentProps, "loaderData">) {
+  const { loaderData } = props;
+
   const { track } = loaderData;
   const { data: performances, isLoading } = useSongLives(track.slug);
   const outletContext: SongOutletContext = { track, performances, isLoading };

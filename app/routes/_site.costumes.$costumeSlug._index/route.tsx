@@ -42,7 +42,9 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
   throw new Response("", { status: 404 });
 };
 
-export default function Component({ loaderData }: Route.ComponentProps) {
+export default function Component(props: Route.ComponentProps) {
+  const { loaderData } = props;
+
   const { costume } = loaderData;
   const image = costume.images?.[0];
   const galleryImages = costume.images?.slice(1) ?? [];

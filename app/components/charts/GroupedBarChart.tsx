@@ -35,15 +35,9 @@ interface Props {
 // shape を明示し、高さ0の矩形も Recharts のアニメーション対象に残す。
 const barShape = <Rectangle />;
 
-export const GroupedBarChart = ({
-  data,
-  series,
-  name,
-  xAxisLabel,
-  yAxisLabel,
-  unit,
-  yAxisScale,
-}: Props) => {
+export const GroupedBarChart = (props: Props) => {
+  const { data, series, name, xAxisLabel, yAxisLabel, unit, yAxisScale } = props;
+
   const containerRef = useRef<HTMLElement>(null);
   const [containerWidth, setContainerWidth] = useState(0);
   const measureContainer = useCallback((element: HTMLElement | null) => {

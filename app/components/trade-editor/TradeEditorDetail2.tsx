@@ -40,7 +40,7 @@ const TradeStateButtonLines = [
   ],
 ] satisfies { value: TradeStatus; src: string; alt: string }[][];
 
-export const TradeEditorDetail2: React.FC<Props> = (props: Props) => {
+export const TradeEditorDetail2 = (props: Props) => {
   const { productImage, tradeDescriptions, index, onChangeItem, onChangeTradeState } = props;
 
   const photos = productImage.variants;

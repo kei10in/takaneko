@@ -5,7 +5,7 @@ interface Props {
   children?: React.ReactNode;
 }
 
-export const SecondaryTopbar: React.FC<Props> = (props: Props) => {
+export const SecondaryTopbar = (props: Props) => {
   const { className, children } = props;
 
   return (

@@ -7,7 +7,7 @@ interface Props {
   image: string;
 }
 
-export const PublicationCard: React.FC<Props> = (props: Props) => {
+export const PublicationCard = (props: Props) => {
   const { name, date, image } = props;
 
   return (

@@ -41,15 +41,9 @@ const formatLabel = (value: RenderableText) =>
 // shape を明示し、高さ0の矩形も Recharts のアニメーション対象に残す。
 const barShape = <Rectangle />;
 
-export const StackedBarChart = ({
-  data,
-  stacks,
-  name,
-  xAxisLabel,
-  yAxisLabel,
-  unit,
-  yAxisScale,
-}: Props) => {
+export const StackedBarChart = (props: Props) => {
+  const { data, stacks, name, xAxisLabel, yAxisLabel, unit, yAxisScale } = props;
+
   const [containerWidth, setContainerWidth] = useState(0);
   const measureContainer = useCallback((element: HTMLElement | null) => {
     if (element != undefined) {

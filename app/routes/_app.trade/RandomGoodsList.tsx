@@ -7,7 +7,7 @@ interface Props {
   onClickLink?: () => void;
 }
 
-export const RandomGoodsList: React.FC<Props> = (props: Props) => {
+export const RandomGoodsList = (props: Props) => {
   const { items, onClickLink } = props;
 
   return (

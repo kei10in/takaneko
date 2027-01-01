@@ -4,7 +4,9 @@ interface Props {
   data: { key: string; value: number }[];
 }
 
-export const BarChart: React.FC<Props> = ({ data }: Props) => {
+export const BarChart = (props: Props) => {
+  const { data } = props;
+
   const maxValue = Math.max(...data.map((item) => item.value));
 
   const { limit } = calculateChartDimensions(maxValue);

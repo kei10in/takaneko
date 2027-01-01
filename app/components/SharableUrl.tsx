@@ -9,7 +9,7 @@ interface Props {
   className?: string;
 }
 
-export const SharableUrl: React.FC<Props> = (props: Props) => {
+export const SharableUrl = (props: Props) => {
   const { url, title, shareButton, className } = props;
 
   return (

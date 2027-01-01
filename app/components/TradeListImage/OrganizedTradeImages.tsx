@@ -10,7 +10,14 @@ interface Props {
   images: (Blob | undefined)[];
 }
 
-const TradeListPreview = ({ blob, alt }: { blob: Blob; alt: string }) => {
+interface TradeListPreviewProps {
+  blob: Blob;
+  alt: string;
+}
+
+const TradeListPreview = (props: TradeListPreviewProps) => {
+  const { blob, alt } = props;
+
   const setImageSource = useCallback(
     (image: HTMLImageElement | null) => {
       if (image == null) {
@@ -27,7 +34,7 @@ const TradeListPreview = ({ blob, alt }: { blob: Blob; alt: string }) => {
   return <img ref={setImageSource} alt={alt} className="block text-xs text-gray-100" />;
 };
 
-export const OrganizedTradeImages: React.FC<Props> = (props: Props) => {
+export const OrganizedTradeImages = (props: Props) => {
   const { title, images } = props;
 
   const showShareButton = shouldUseWebShareApi();

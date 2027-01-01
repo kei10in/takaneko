@@ -24,7 +24,7 @@ export const meta = {
   ],
 };
 
-const Content: React.FC = () => {
+const Content = () => {
   return (
     <>
       <h2>セットリスト</h2>

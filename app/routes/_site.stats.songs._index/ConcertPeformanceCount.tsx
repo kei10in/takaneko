@@ -28,7 +28,9 @@ const findStartDate = (term: string): NaiveDate => {
   }
 };
 
-export const ConcertPerformanceCount: React.FC<Props> = ({ term, range }: Props) => {
+export const ConcertPerformanceCount = (props: Props) => {
+  const { term, range } = props;
+
   const { data, error, isLoading } = useSWR(`/data/stats/${term}/songs.json`, async () => {
     const start = findStartDate(term);
     const response = await fetch("/data/stats/songs.json");

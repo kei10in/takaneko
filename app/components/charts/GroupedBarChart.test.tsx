@@ -219,9 +219,13 @@ it("先頭の未集計行が増減しても、バーは同じ横軸位置で高�
       ]}
     />,
     {
-      wrapper: ({ children }) => (
-        <AnimationControllerProvider value={controller}>{children}</AnimationControllerProvider>
-      ),
+      wrapper: (wrapperProps) => {
+        const { children } = wrapperProps;
+
+        return (
+          <AnimationControllerProvider value={controller}>{children}</AnimationControllerProvider>
+        );
+      },
     },
   );
   act(() => frames.forEach((frame) => frame(1)));

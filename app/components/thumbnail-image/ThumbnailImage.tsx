@@ -3,7 +3,7 @@ import { DevThumbnailImage } from "~/components/thumbnail-image/DevThumbnailImag
 
 type Props = React.ComponentProps<typeof DevThumbnailImage>;
 
-export const ThumbnailImage: React.FC<Props> = (props: Props) => {
+export const ThumbnailImage = (props: Props) => {
   if (import.meta.env.DEV) {
     return <DevThumbnailImage {...props} />;
   }

@@ -13,7 +13,7 @@ interface Props {
   }[];
 }
 
-export const ImageCarousel: React.FC<Props> = (props: Props) => {
+export const ImageCarousel = (props: Props) => {
   const { images } = props;
 
   return (

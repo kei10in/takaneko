@@ -9,7 +9,7 @@ interface Props {
   images: { path: string; ref: string; alt: string }[];
 }
 
-export const ImageSlide2: React.FC<Props> = (props: Props) => {
+export const ImageSlide2 = (props: Props) => {
   const { images } = props;
 
   const location = useLocation();

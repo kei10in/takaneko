@@ -241,21 +241,18 @@ export default function Component() {
   );
 }
 
-const Statistic = ({
-  className,
-  label,
-  value,
-  unit,
-  detail,
-  to,
-}: {
+interface Props {
   className?: string;
   label: string;
   value: ReactNode;
   unit?: string;
   detail?: ReactNode;
   to?: string;
-}) => {
+}
+
+const Statistic = (props: Props) => {
+  const { className, label, value, unit, detail, to } = props;
+
   const card = (
     <div
       className={clsx(

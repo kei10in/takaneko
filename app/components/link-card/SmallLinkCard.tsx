@@ -8,7 +8,7 @@ interface Props {
   image: string;
 }
 
-export const SmallLinkCard: React.FC<Props> = (props: Props) => {
+export const SmallLinkCard = (props: Props) => {
   const { to, displayUrl, title, description, image } = props;
 
   return (

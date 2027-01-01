@@ -5,10 +5,16 @@ import { SongVideo, SongVideoType } from "~/features/songs/types.ts";
 import { SongOutletContext } from "~/routes/_site.songs.$songSlug/useSongOutletContext.ts";
 import Component from "./route.tsx";
 
+interface Props {
+  videoId: string;
+}
+
 vi.mock("./YouTubeCard.tsx", () => ({
-  YouTubeCard: ({ videoId }: { videoId: string }) => (
-    <a href={`https://youtu.be/${videoId}`}>{videoId}</a>
-  ),
+  YouTubeCard: (props: Props) => {
+    const { videoId } = props;
+
+    return <a href={`https://youtu.be/${videoId}`}>{videoId}</a>;
+  },
 }));
 
 afterEach(cleanup);

@@ -1,4 +1,3 @@
-import React from "react";
 import { GiAmpleDress } from "react-icons/gi";
 import { Markdown } from "~/components/Markdown.tsx";
 import { Setlist } from "~/components/Setlist.tsx";
@@ -9,7 +8,7 @@ interface Props {
   acts: Act[];
 }
 
-export const EventDetails: React.FC<Props> = (props: Props) => {
+export const EventDetails = (props: Props) => {
   const { acts } = props;
 
   if (acts.length == 0 || acts.every((act) => isEmptyAct(act))) {

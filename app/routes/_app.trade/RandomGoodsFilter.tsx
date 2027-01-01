@@ -44,7 +44,9 @@ interface Props {
   yearOptions: { value: number; label: string }[];
 }
 
-export function RandomGoodsFilter({ filters, onChange, yearOptions }: Props) {
+export function RandomGoodsFilter(props: Props) {
+  const { filters, onChange, yearOptions } = props;
+
   return (
     <Popover.Root>
       <Popover.Trigger className="ml-auto flex h-10 graceful-button items-center justify-center gap-1 rounded-xl px-4">

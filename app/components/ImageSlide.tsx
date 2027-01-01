@@ -16,7 +16,7 @@ interface Props {
   }[];
 }
 
-export const ImageSlide: React.FC<Props> = (props: Props) => {
+export const ImageSlide = (props: Props) => {
   const { images } = props;
 
   const swiperRef = useRef<SwiperType>(null);

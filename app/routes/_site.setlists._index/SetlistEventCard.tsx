@@ -10,12 +10,14 @@ import type { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 
-interface SetlistEventCardProps {
+interface Props {
   event: SetlistEvent;
   to: string;
 }
 
-export const SetlistEventCard = ({ event, to }: SetlistEventCardProps) => {
+export const SetlistEventCard = (props: Props) => {
+  const { event, to } = props;
+
   const liveCategory = getLiveCategory(event.liveType);
   const date = NaiveDate.parseUnsafe(event.date);
   const noSetlist = event.acts.every((act) => act.songCount == 0);

@@ -21,7 +21,7 @@ const Amber = "text-amber-500";
 
 const Violet = "text-violet-400";
 
-const Badge: React.FC<BadgeProps> = (props: BadgeProps) => {
+const Badge = (props: BadgeProps) => {
   const { icon: Icon, text, color, large = false } = props;
 
   const sizeClass = large ? "h-5 text-sm px-1.5" : "h-4 text-xs px-1";
@@ -46,11 +46,9 @@ interface LiveCategoryBadgeProps {
   color?: string;
 }
 
-export const LiveCategoryBadge: React.FC<LiveCategoryBadgeProps> = ({
-  liveCategory,
-  large,
-  color,
-}) => {
+export const LiveCategoryBadge = (props: LiveCategoryBadgeProps) => {
+  const { liveCategory, large, color } = props;
+
   const styles = {
     solo: { icon: FaCrown, color: Nadeshiko },
     hosted: { icon: FaPenNib, color: LightBlue },
@@ -75,7 +73,9 @@ interface LiveBadgeProps {
   color?: string;
 }
 
-export const LiveBadge: React.FC<LiveBadgeProps> = ({ large, color }: LiveBadgeProps) => {
+export const LiveBadge = (props: LiveBadgeProps) => {
+  const { large, color } = props;
+
   return <Badge icon={GiMicrophone} text="ライブ" color={color ?? Nadeshiko} large={large} />;
 };
 
@@ -83,7 +83,9 @@ interface TextBadgeProps {
   text: string;
 }
 
-export const TextBadge: React.FC<TextBadgeProps> = ({ text }: TextBadgeProps) => {
+export const TextBadge = (props: TextBadgeProps) => {
+  const { text } = props;
+
   return (
     <div className="flex h-4 items-center rounded-full bg-zinc-100 px-2 text-xs text-zinc-600">
       {text}

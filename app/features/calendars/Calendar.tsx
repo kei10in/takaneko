@@ -23,7 +23,7 @@ interface Props {
   filter?: EventFilterType | undefined;
 }
 
-export const Calendar: React.FC<Props> = (props: Props) => {
+export const Calendar = (props: Props) => {
   const { events, month, today, filter } = props;
 
   const currentMonth = today.naiveMonth();

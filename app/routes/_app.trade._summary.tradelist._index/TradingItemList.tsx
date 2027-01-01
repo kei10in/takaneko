@@ -4,7 +4,7 @@ import { RandomGoods } from "~/features/products/product.ts";
 import { TradeListImage } from "~/features/products/productImages.ts";
 import type { TradingItemDetail } from "~/features/tradeSummaries/tradingItemDetails.ts";
 
-type TradingItemListProps = {
+type Props = {
   productImage: RandomGoods;
 
   /** トレード対象アイテムの詳細情報の配列です */
@@ -15,7 +15,7 @@ type TradingItemListProps = {
  * トレード希望アイテムの一覧を表示するコンポーネントです。
  * アイテムごとに切り抜かれた画像、アイテム名、ID、シリーズ名を表示します。
  */
-export function TradingItemList(props: TradingItemListProps) {
+export function TradingItemList(props: Props) {
   const { productImage, tradingItemDetails } = props;
 
   const shadow = (productImage.withFrame ?? false) ? undefined : true;

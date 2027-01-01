@@ -16,7 +16,7 @@ interface Props {
   links: LinkDescription[];
 }
 
-export const Setlist: React.FC<Props> = (props: Props) => {
+export const Setlist = (props: Props) => {
   const { setlist, links } = props;
   const songCount = setlist.filter((segment) => segment.kind == "song").length;
 

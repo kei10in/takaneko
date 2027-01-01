@@ -8,7 +8,7 @@ interface Props {
   text?: boolean;
 }
 
-export const CopyButton: React.FC<Props> = (props: Props) => {
+export const CopyButton = (props: Props) => {
   const { className, data, text = false } = props;
 
   const [state, setState] = useState<"ready" | "copied">("ready");

@@ -5,7 +5,7 @@ interface Props {
   member: MemberDescription;
 }
 
-export const MemberIdCard: React.FC<Props> = (props: Props) => {
+export const MemberIdCard = (props: Props) => {
   const { member } = props;
 
   return (

@@ -1,19 +1,16 @@
 import { Checkbox } from "@base-ui/react/checkbox";
 import { clsx } from "clsx";
 
-interface CheckboxFilterProps<T extends string | number> {
+interface Props<T extends string | number> {
   label: string;
   values: T[];
   onChange: (values: T[]) => void;
   options: { value: T; label: string }[];
 }
 
-export function CheckboxFilter<T extends string | number>({
-  label,
-  values,
-  onChange,
-  options,
-}: CheckboxFilterProps<T>) {
+export function CheckboxFilter<T extends string | number>(props: Props<T>) {
+  const { label, values, onChange, options } = props;
+
   const updateValue = (value: T, checked: boolean) => {
     if (checked) {
       onChange(values.includes(value) ? values : [...values, value]);

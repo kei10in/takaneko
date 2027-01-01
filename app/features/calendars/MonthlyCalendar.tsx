@@ -13,7 +13,7 @@ interface Props {
   disabled?: boolean;
 }
 
-export const MonthlyCalendar: React.FC<Props> = (props: Props) => {
+export const MonthlyCalendar = (props: Props) => {
   const { month, events, disabled = false } = props;
 
   const dates = useMemo(

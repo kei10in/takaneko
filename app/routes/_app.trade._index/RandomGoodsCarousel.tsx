@@ -14,7 +14,9 @@ interface Props {
   items: readonly RandomGoods[];
 }
 
-export function RandomGoodsCarousel({ items }: Props) {
+export function RandomGoodsCarousel(props: Props) {
+  const { items } = props;
+
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const mouseDragHandlers = useMouseDragScroll();
@@ -205,7 +207,9 @@ interface IndicatorProps {
   trackRef: RefObject<HTMLUListElement | null>;
 }
 
-function CarouselPositionIndicator({ viewportRef, trackRef }: IndicatorProps) {
+function CarouselPositionIndicator(props: IndicatorProps) {
+  const { viewportRef, trackRef } = props;
+
   const [visibleRatio, setVisibleRatio] = useState(1);
   const barRef = useRef<HTMLDivElement>(null);
   const meterRef = useRef<HTMLMeterElement>(null);

@@ -231,9 +231,11 @@ const renderAnimatedPage = () => {
     frames.add(frame);
     return () => frames.delete(frame);
   };
-  renderPage(({ children }) => (
-    <AnimationControllerProvider value={controller}>{children}</AnimationControllerProvider>
-  ));
+  renderPage((props) => {
+    const { children } = props;
+
+    return <AnimationControllerProvider value={controller}>{children}</AnimationControllerProvider>;
+  });
 
   return (progress: number) => act(() => frames.forEach((frame) => frame(progress)));
 };
