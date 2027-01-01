@@ -30,7 +30,10 @@ export function ReleaseEventSeriesPage(props: Props) {
       </nav>
 
       <div className="page-box space-y-10 px-4">
-        <h1 className="page-heading">{title}</h1>
+        <div>
+          <p className="text-base font-semibold text-zinc-400">リリース イベント</p>
+          <h1 className="page-heading mt-1">{title}</h1>
+        </div>
 
         {entriesByYear.map(([year, events]) => (
           <section key={year} aria-labelledby={`year-${year}`} className="space-y-4">
