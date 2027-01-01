@@ -32,16 +32,12 @@ interface Props {
   unit: string;
 }
 
-const RowTooltip = ({
-  data,
-  series,
-  unit,
-  trigger,
-  active,
-}: Pick<Props, "data" | "series" | "unit"> & {
+type RowTooltipProps = Pick<Props, "data" | "series" | "unit"> & {
   trigger: "hover" | "click";
   active: boolean | undefined;
-}) => {
+};
+
+const RowTooltip = ({ data, series, unit, trigger, active }: RowTooltipProps) => {
   const plotArea = usePlotArea();
   const coordinate = useActiveTooltipCoordinate();
 

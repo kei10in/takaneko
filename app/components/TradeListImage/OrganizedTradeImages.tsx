@@ -10,7 +10,12 @@ interface Props {
   images: (Blob | undefined)[];
 }
 
-const TradeListPreview = ({ blob, alt }: { blob: Blob; alt: string }) => {
+interface TradeListPreviewProps {
+  blob: Blob;
+  alt: string;
+}
+
+const TradeListPreview = ({ blob, alt }: TradeListPreviewProps) => {
   const setImageSource = useCallback(
     (image: HTMLImageElement | null) => {
       if (image == null) {

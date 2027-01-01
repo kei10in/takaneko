@@ -32,7 +32,11 @@ const careerAxisHeight = 20;
 
 const formatRate = (value: number) => value.toLocaleString("ja-JP", { maximumFractionDigits: 2 });
 
-const CalendarYearMarks = ({ monthOffsets }: { monthOffsets: number[] }) => {
+interface CalendarYearMarksProps {
+  monthOffsets: number[];
+}
+
+const CalendarYearMarks = ({ monthOffsets }: CalendarYearMarksProps) => {
   const plot = usePlotArea();
   const scale = useXAxisScale();
   if (plot == undefined || scale == undefined) {
@@ -52,15 +56,13 @@ const CalendarYearMarks = ({ monthOffsets }: { monthOffsets: number[] }) => {
   );
 };
 
-export const RepertoireDensity = ({
-  data,
-  chartName,
-  yAxisScale,
-}: {
+interface RepertoireDensityProps {
   data: RepertoireDensityPoint[];
   chartName: string;
   yAxisScale: { limit: number; step: number };
-}) => {
+}
+
+export const RepertoireDensity = ({ data, chartName, yAxisScale }: RepertoireDensityProps) => {
   const first = data[0];
   const last = data.at(-1);
   if (first == undefined || last == undefined) {

@@ -23,6 +23,9 @@ interface Props extends TooltipDataProps {
   groupWidth: number;
 }
 
+type GroupedBarChartTooltipContentProps = Partial<TooltipContentProps> &
+  TooltipDataProps & { ref?: Ref<HTMLDivElement> };
+
 const TooltipContent = ({
   active,
   label: position,
@@ -31,7 +34,7 @@ const TooltipContent = ({
   data,
   unit,
   ref,
-}: Partial<TooltipContentProps> & TooltipDataProps & { ref?: Ref<HTMLDivElement> }) => {
+}: GroupedBarChartTooltipContentProps) => {
   if (!active || payload.length === 0) {
     return undefined;
   }

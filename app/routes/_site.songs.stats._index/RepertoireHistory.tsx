@@ -6,15 +6,13 @@ import { repertoireSeries, type RepertoireHistoryData } from "./repertoireHistor
 
 const stacks = repertoireSeries.map(({ category, color }) => ({ label: category.name, color }));
 
-export const RepertoireHistory = ({
-  data,
-  chartNames,
-  yAxisScale,
-}: {
+interface RepertoireHistoryProps {
   data: RepertoireHistoryData;
   chartNames: RepertoireHistoryChartNames;
   yAxisScale: { limit: number; step: number };
-}) => {
+}
+
+export const RepertoireHistory = ({ data, chartNames, yAxisScale }: RepertoireHistoryProps) => {
   const [basis, setBasis] = useState<YearBasis>("career");
   if (data[basis].length === 0) {
     return <p>集計対象の楽曲はありません。</p>;

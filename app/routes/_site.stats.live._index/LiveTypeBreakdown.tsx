@@ -44,7 +44,11 @@ const series: LiveTypeSeries[] = [
   },
 ];
 
-export const LiveTypeBreakdown = ({ data }: { data: EventHistoryData }) => {
+interface LiveTypeBreakdownProps {
+  data: EventHistoryData;
+}
+
+export const LiveTypeBreakdown = ({ data }: LiveTypeBreakdownProps) => {
   const [basis, setBasis] = useState<"career" | "calendar">("career");
   const history = useMemo(() => buildEventHistory(data), [data]);
   const chartData = useMemo(
