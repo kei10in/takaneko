@@ -2,7 +2,7 @@ import type { TooltipContentProps } from "recharts";
 import { ChartTooltip } from "./ChartTooltip.tsx";
 import type { ChartRow, ChartStack } from "./types.ts";
 
-type StackedBarChartTooltipProps = Partial<TooltipContentProps> & {
+type Props = Partial<TooltipContentProps> & {
   stacks: ChartStack[];
   data: ChartRow[];
   unit: string;
@@ -15,7 +15,7 @@ export const StackedBarChartTooltip = ({
   stacks,
   data,
   unit,
-}: StackedBarChartTooltipProps) => {
+}: Props) => {
   if (!active || payload.length === 0) {
     return undefined;
   }

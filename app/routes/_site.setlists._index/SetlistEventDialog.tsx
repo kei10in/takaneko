@@ -19,11 +19,11 @@ interface SetlistEventDialogContentProps {
   onSelectedEventChange: (slug: string) => void;
 }
 
-interface SetlistEventDialogProps extends SetlistEventDialogContentProps {
+interface Props extends SetlistEventDialogContentProps {
   onClose: () => void;
 }
 
-export const SetlistEventDialog = ({ onClose, ...props }: SetlistEventDialogProps) => (
+export const SetlistEventDialog = ({ onClose, ...props }: Props) => (
   <Drawer.Root
     open={props.selection != undefined}
     swipeDirection="down"

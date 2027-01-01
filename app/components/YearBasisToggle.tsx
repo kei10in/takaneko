@@ -9,12 +9,12 @@ const options: { value: YearBasis; label: string }[] = [
   { value: "calendar", label: "西暦" },
 ];
 
-interface YearBasisToggleProps {
+interface Props {
   value: YearBasis;
   onChange: (value: YearBasis) => void;
 }
 
-export const YearBasisToggle = ({ value, onChange }: YearBasisToggleProps) => (
+export const YearBasisToggle = ({ value, onChange }: Props) => (
   <ToggleGroup
     aria-label="集計基準"
     value={[value]}

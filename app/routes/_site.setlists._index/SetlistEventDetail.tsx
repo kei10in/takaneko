@@ -13,7 +13,7 @@ import type { SetlistEvent } from "~/features/setlists/searchData.ts";
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 import { NaiveDate } from "~/utils/datetime/NaiveDate.ts";
 
-interface SetlistEventDetailProps {
+interface Props {
   event: SetlistEvent;
   highlightedActIndexes: readonly number[];
   scrollTop: number | undefined;
@@ -25,7 +25,7 @@ export const SetlistEventDetail = memo(function SetlistEventDetail({
   highlightedActIndexes,
   scrollTop,
   onScrollPositionChange,
-}: SetlistEventDetailProps) {
+}: Props) {
   const liveCategory = getLiveCategory(event.liveType);
   const scrollContainerRef = useRef<HTMLElement>(null);
   // 保存位置の変更で再描画されても、マウント中のスクロールを巻き戻さない。

@@ -2,12 +2,12 @@ import { Statistic } from "~/components/Statistic.tsx";
 import { liveCategories } from "~/features/events/LiveCategory.ts";
 import type { LiveStatsSummary as SummaryData } from "~/features/stats/lives/liveStatsData.ts";
 
-interface LiveStatsSummaryProps {
+interface Props {
   summary: SummaryData;
   name?: string;
 }
 
-export const LiveStatsSummary = ({ summary, name = "期間の概要" }: LiveStatsSummaryProps) => {
+export const LiveStatsSummary = ({ summary, name = "期間の概要" }: Props) => {
   const metrics = [
     { label: "出演イベント数", value: summary.events, unit: "件" },
     { label: "出演日数", value: summary.days, unit: "日" },

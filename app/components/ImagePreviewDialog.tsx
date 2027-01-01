@@ -2,7 +2,7 @@ import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { BsBoxArrowUpRight } from "react-icons/bs";
 import { Link } from "react-router";
 
-type ImagePreviewDialogProps = {
+type Props = {
   open: boolean;
   onClose: (value: boolean) => void;
   imageSrc: string;
@@ -18,7 +18,7 @@ export function ImagePreviewDialog({
   imageAlt,
   sourceUrl,
   sourceLabel = "画像の引用元",
-}: ImagePreviewDialogProps) {
+}: Props) {
   return (
     <Dialog open={open} onClose={onClose} className="relative z-50">
       <DialogBackdrop className="fixed inset-0 bg-black/70 backdrop-blur-xs" />

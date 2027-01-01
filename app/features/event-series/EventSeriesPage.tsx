@@ -5,13 +5,13 @@ import { ThumbnailImage } from "~/components/thumbnail-image/ThumbnailImage.tsx"
 import { displayDateWithDayOfWeek } from "~/utils/dateDisplay.ts";
 import { eventSeriesIndexTitle, type EventSeriesYear } from "./eventSeries.ts";
 
-interface EventSeriesPageProps {
+interface Props {
   title: string;
   keyword: string;
   years: EventSeriesYear[];
 }
 
-export function EventSeriesPage({ title, keyword, years }: EventSeriesPageProps) {
+export function EventSeriesPage({ title, keyword, years }: Props) {
   const { pathname } = useLocation();
 
   return (

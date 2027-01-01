@@ -1,7 +1,7 @@
 import type { TooltipContentProps } from "recharts";
 import type { ChartRow, ChartSeries } from "./types.ts";
 
-type PercentStackedBarChartTooltipProps = Partial<TooltipContentProps> & {
+type Props = Partial<TooltipContentProps> & {
   series: ChartSeries[];
   data: ChartRow[];
   unit: string;
@@ -14,7 +14,7 @@ export const PercentStackedBarChartTooltip = ({
   series,
   data,
   unit,
-}: PercentStackedBarChartTooltipProps) => {
+}: Props) => {
   if (!active || payload.length === 0) {
     return undefined;
   }

@@ -59,11 +59,11 @@ export default function EventSeriesIndex() {
   );
 }
 
-interface SeriesLinksProps {
+interface Props {
   series: { slug: string; title: string }[];
 }
 
-function SeriesLinks({ series }: SeriesLinksProps) {
+function SeriesLinks({ series }: Props) {
   return (
     <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
       {series.map(({ slug, title }) => (

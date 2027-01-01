@@ -16,11 +16,11 @@ export const loader = ({ request }: Route.LoaderArgs) => {
   return { url: request.url };
 };
 
-interface LayoutProps {
+interface Props {
   children: React.ReactNode;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children }: Props) {
   return (
     <html lang="ja">
       <head>

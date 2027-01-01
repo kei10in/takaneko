@@ -7,11 +7,11 @@ import { buildStageHistory, type StageHistoryData } from "~/features/live-stats/
 import { buildStageHistoryChartData } from "./stageHistoryChartData.ts";
 import { stageHistorySeries, type StageHistoryFilter } from "./stageHistorySeries.ts";
 
-interface StageHistoryProps {
+interface Props {
   data: StageHistoryData & EventHistoryData;
 }
 
-export const StageHistory = ({ data }: StageHistoryProps) => {
+export const StageHistory = ({ data }: Props) => {
   const [basis, setBasis] = useState<YearBasis>("career");
   const [filter, setFilter] = useState<StageHistoryFilter>("all");
   const history = useMemo(

@@ -136,11 +136,11 @@ export default function Component() {
   );
 }
 
-interface DistributorIconProps {
+interface Props {
   className?: string;
 }
 
-const DistributorIcon = ({ className }: DistributorIconProps) => {
+const DistributorIcon = ({ className }: Props) => {
   return (
     <div className={`flex items-center justify-center ${className}`}>
       <HiLink className="size-80/100 text-zinc-500" />

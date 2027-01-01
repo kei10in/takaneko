@@ -16,13 +16,13 @@ import {
 } from "./performanceHistoryChartData.ts";
 import { StatisticsBarChart } from "./StatisticsBarChart.tsx";
 
-interface PerformanceHistoryProps {
+interface Props {
   lives: SimpleSongActivity[];
   today: NaiveDate;
   firstYear: number | undefined;
 }
 
-export const PerformanceHistory = ({ lives, today, firstYear }: PerformanceHistoryProps) => {
+export const PerformanceHistory = ({ lives, today, firstYear }: Props) => {
   const [period, setPeriod] = useState<"monthly" | "yearly" | "career">("monthly");
   const [selectedYear, setSelectedYear] = useState<number>();
   const yearly = yearlyPerformanceChartData(yearlyPerformanceCounts(lives, today), today);

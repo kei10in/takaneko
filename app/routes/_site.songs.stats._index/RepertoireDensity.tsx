@@ -56,13 +56,13 @@ const CalendarYearMarks = ({ monthOffsets }: CalendarYearMarksProps) => {
   );
 };
 
-interface RepertoireDensityProps {
+interface Props {
   data: RepertoireDensityPoint[];
   chartName: string;
   yAxisScale: { limit: number; step: number };
 }
 
-export const RepertoireDensity = ({ data, chartName, yAxisScale }: RepertoireDensityProps) => {
+export const RepertoireDensity = ({ data, chartName, yAxisScale }: Props) => {
   const first = data[0];
   const last = data.at(-1);
   if (first == undefined || last == undefined) {

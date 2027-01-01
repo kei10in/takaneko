@@ -11,11 +11,11 @@ import {
 import { buildStageHistoryChartData } from "./stageHistoryChartData.ts";
 import { stageHistorySeries, type StageHistoryFilter } from "./stageHistorySeries.ts";
 
-interface MonthlyHistoryProps {
+interface Props {
   data: MonthlyHistoryData;
 }
 
-export const MonthlyHistory = ({ data }: MonthlyHistoryProps) => {
+export const MonthlyHistory = ({ data }: Props) => {
   const currentYear = Number(data.aggregatedOn.slice(0, 4));
   const [selection, setSelection] = useState<MonthlyHistorySelection>(currentYear);
   const [filter, setFilter] = useState<StageHistoryFilter>("all");

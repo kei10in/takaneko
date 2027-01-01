@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { Link } from "react-router";
 
-interface StatisticProps {
+interface Props {
   label: string;
   value: ReactNode;
   unit?: string;
@@ -10,7 +10,7 @@ interface StatisticProps {
   to?: string;
 }
 
-export const Statistic = ({ label, value, unit, detail, to }: StatisticProps) => {
+export const Statistic = ({ label, value, unit, detail, to }: Props) => {
   const card = (
     <div className="relative space-y-1 rounded-2xl bg-zinc-50 p-4 in-[a:hover]:bg-zinc-100">
       <dt className="text-xs text-zinc-500">{label}</dt>

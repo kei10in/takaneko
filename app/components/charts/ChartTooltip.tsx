@@ -1,12 +1,12 @@
 import type { ReactNode, Ref } from "react";
 
-interface ChartTooltipProps {
+interface Props {
   title: ReactNode;
   entries: { label: string; color: string; value: string }[];
   ref?: Ref<HTMLDivElement>;
 }
 
-export const ChartTooltip = ({ title, entries, ref }: ChartTooltipProps) => (
+export const ChartTooltip = ({ title, entries, ref }: Props) => (
   <div
     ref={ref}
     role="tooltip"

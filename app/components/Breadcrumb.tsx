@@ -7,11 +7,11 @@ export interface BreadcrumbItem {
   to: string;
 }
 
-export interface BreadcrumbProps {
+interface Props {
   items: BreadcrumbItem[];
 }
 
-export function Breadcrumb({ items }: BreadcrumbProps) {
+export function Breadcrumb({ items }: Props) {
   return (
     <p className="flex items-center gap-1.5 text-sm">
       {items.map((item, index) => (
