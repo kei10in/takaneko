@@ -8,6 +8,8 @@ export const meta: EventMetaDescriptor = {
   date: "2024-11-14",
   location: "WWW X",
   region: "東京",
+  present: ["高嶺のなでしこ"],
+  absent: ["橋本桃呼"],
   images: [
     {
       path: "/events/2024/2024-11-14_超 明星現象.jpg",
