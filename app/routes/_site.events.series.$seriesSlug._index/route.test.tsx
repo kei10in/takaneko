@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import {
   createMemoryRouter,
   isRouteErrorResponse,
@@ -6,7 +6,8 @@ import {
   useRouteError,
 } from "react-router";
 import { afterEach, expect, it } from "vitest";
-import { eventSeriesTestContext } from "~/utils/tests/eventSeries.ts";
+import type { EventSeriesEntry } from "~/features/event-series/eventSeries.ts";
+import { eventSeriesAssetContext, eventSeriesTestContext } from "~/utils/tests/eventSeries.ts";
 import SeriesPage, { loader } from "./route.tsx";
 
 afterEach(cleanup);
@@ -126,6 +127,49 @@ it.each(seriesPages)(
     expect(decodeURIComponent(link.pathname)).toBe(`/events/${eventSlug}`);
   },
 );
+
+it("リリースイベントを年をまたいで新しい順に表示し、各開催回へ移動できる", async () => {
+  const slug = "anti-fan";
+  const entries: EventSeriesEntry[] = [
+    {
+      slug: "2026-08-02_青空ホール",
+      date: "2026-08-02",
+      title: "テスト作品のリリースイベント",
+      location: "青空ホール",
+      category: "RELEASE_EVENT",
+      meetAndGreetTypes: ["握手会"],
+      isMakeup: false,
+    },
+    {
+      slug: "2026-08-01_西町ホール",
+      date: "2026-08-01",
+      title: "詳細なしのリリースイベント",
+      location: "西町ホール",
+      category: "RELEASE_EVENT",
+    },
+    {
+      slug: "2025-12-31_南町ホール",
+      date: "2025-12-31",
+      title: "前年のリリースイベント",
+      category: "RELEASE_EVENT",
+    },
+  ];
+  renderSeries(slug, eventSeriesAssetContext(slug, entries));
+
+  const list = within(await screen.findByRole("list"));
+  const links = list.getAllByRole<HTMLAnchorElement>("link");
+  expect(links).toEqual([
+    list.getByRole("link", { name: /テスト作品のリリースイベント.*青空ホール/u }),
+    list.getByRole("link", { name: /詳細なしのリリースイベント.*西町ホール/u }),
+    list.getByRole("link", { name: /前年のリリースイベント/u }),
+  ]);
+  expect(links.map((link) => decodeURIComponent(link.pathname))).toEqual([
+    "/events/2026-08-02_青空ホール",
+    "/events/2026-08-01_西町ホール",
+    "/events/2025-12-31_南町ホール",
+  ]);
+  expect(screen.queryByRole("heading", { name: "握手会" })).toBeNull();
+});
 
 it.each(["unregistered", "constructor"])("未登録のシリーズ %s は404になる", async (slug) => {
   renderSeries(slug);

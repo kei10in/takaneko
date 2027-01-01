@@ -4,7 +4,7 @@ import type { EventSeriesEntry } from "./eventSeries.ts";
 
 export const loadEventSeriesEntries = async (
   slug: string,
-  { request, context }: Pick<LoaderFunctionArgs, "request" | "context">,
+  { request, context }: LoaderFunctionArgs,
 ): Promise<EventSeriesEntry[]> => {
   const url = new URL(`/data/events/series/${slug}.json`, request.url).toString();
   const response = await context.get(cloudflareContext).env.ASSETS.fetch(url);
