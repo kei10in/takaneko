@@ -1,8 +1,8 @@
 import { RouterContextProvider } from "react-router";
 import { assert, vi } from "vitest";
 import { cloudflareContext } from "~/cloudflare-context.ts";
-import { buildEventSeriesYears } from "~/features/event-indexes/buildEventSeriesYears.ts";
-import { allEventSeries } from "~/features/event-series/eventSeries.ts";
+import { buildEventSeriesEntries } from "~/features/event-indexes/buildEventSeriesEntries.ts";
+import { allEventSeries, type EventSeriesEntry } from "~/features/event-series/eventSeries.ts";
 import { Events } from "~/features/events/events.ts";
 
 export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: string[]) => {
@@ -16,8 +16,10 @@ export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: str
       return event;
     }),
   );
-  const years = buildEventSeriesYears(events, series.keyword);
+  return eventSeriesAssetContext(seriesSlug, buildEventSeriesEntries(events, series));
+};
 
+export const eventSeriesAssetContext = (seriesSlug: string, entries: EventSeriesEntry[]) => {
   return () => {
     const context = new RouterContextProvider();
     context.set(cloudflareContext, {
@@ -25,7 +27,7 @@ export const eventSeriesTestContext = async (seriesSlug: string, eventSlugs: str
         ASSETS: {
           fetch: async (url) =>
             url === `http://localhost/data/events/series/${seriesSlug}.json`
-              ? Response.json(years)
+              ? Response.json(entries)
               : new Response(null, { status: 404 }),
           connect: vi.fn<Fetcher["connect"]>(),
         },

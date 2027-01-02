@@ -11,7 +11,7 @@ const args = {
     keyword: "キーワードのサンプル",
     pageTitle: "検索用タイトルのサンプル",
     pageDescription: "紹介文のサンプル",
-    years: [],
+    entries: [],
   },
 } satisfies Parameters<typeof meta>[0];
 

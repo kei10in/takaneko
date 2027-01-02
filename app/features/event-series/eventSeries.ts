@@ -1,3 +1,6 @@
+import type { EventStatus } from "~/features/events/eventMeta.ts";
+import type { EventType, LiveType, MeetAndGreetType } from "~/features/events/EventType.ts";
+
 export const eventSeriesIndexTitle = "ライブ・イベントまとめ (β)";
 
 type EventSeries = {
@@ -156,6 +159,9 @@ export const eventReleaseSeries: EventSeries[] = [
   },
 ];
 
+export const isReleaseEventSeries = (slug: string | undefined): boolean =>
+  eventReleaseSeries.some((series) => series.slug === slug);
+
 export const eventSeries: EventSeries[] = [
   ...eventHostedSeries,
   ...eventFesSeries,
@@ -220,15 +226,17 @@ export const eventTours: EventSeries[] = [
 
 export const allEventSeries: readonly EventSeries[] = [...eventSeries, ...eventTours];
 
-type EventSeriesEntry = {
+export type EventSeriesEntry = {
   slug: string;
-  date: string;
   title: string;
+  status?: EventStatus;
+  category: EventType;
+  liveType?: LiveType;
+  date: string;
+  start?: string;
+  region?: string;
   location?: string;
+  isMakeup?: boolean;
   imagePath?: string;
-};
-
-export type EventSeriesYear = {
-  year: string;
-  events: EventSeriesEntry[];
+  meetAndGreetTypes?: MeetAndGreetType[];
 };

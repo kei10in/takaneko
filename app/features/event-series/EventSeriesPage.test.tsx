@@ -10,7 +10,7 @@ it("パンくずリストで長いシリーズ名もリンクの名前として�
 
   render(
     <MemoryRouter initialEntries={["/events/series/example?ref=list#year-2026"]}>
-      <EventSeriesPage title="テストシリーズ" keyword={keyword} years={[]} />
+      <EventSeriesPage title="テストシリーズ" keyword={keyword} entries={[]} />
     </MemoryRouter>,
   );
 

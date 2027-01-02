@@ -1,8 +1,9 @@
-import { LoaderFunctionArgs, MetaFunction, useLoaderData } from "react-router";
-import { eventSeries } from "~/features/event-series/eventSeries.ts";
+import { LoaderFunctionArgs, MetaFunction, useLoaderData, useParams } from "react-router";
+import { eventSeries, isReleaseEventSeries } from "~/features/event-series/eventSeries.ts";
 import { eventSeriesPageMeta } from "~/features/event-series/eventSeriesMeta.ts";
 import { EventSeriesPage } from "~/features/event-series/EventSeriesPage.tsx";
-import { loadEventSeriesYears } from "~/features/event-series/loadEventSeriesYears.server.ts";
+import { loadEventSeriesEntries } from "~/features/event-series/loadEventSeriesEntries.server.ts";
+import { ReleaseEventSeriesPage } from "~/features/event-series/ReleaseEventSeriesPage.tsx";
 
 export const loader = async (args: LoaderFunctionArgs) => {
   const { seriesSlug } = args.params;
@@ -16,7 +17,7 @@ export const loader = async (args: LoaderFunctionArgs) => {
     keyword: series.keyword,
     pageTitle: series.pageTitle,
     pageDescription: series.pageDescription,
-    years: await loadEventSeriesYears(series.slug, args),
+    entries: await loadEventSeriesEntries(series.slug, args),
   };
 };
 
@@ -29,7 +30,12 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData, location }) => {
 };
 
 export default function SeriesPage() {
-  const { title, keyword, years } = useLoaderData<typeof loader>();
+  const { title, keyword, entries } = useLoaderData<typeof loader>();
+  const { seriesSlug } = useParams();
 
-  return <EventSeriesPage title={title} keyword={keyword} years={years} />;
+  if (isReleaseEventSeries(seriesSlug)) {
+    return <ReleaseEventSeriesPage title={title} keyword={keyword} entries={entries} />;
+  }
+
+  return <EventSeriesPage title={title} keyword={keyword} entries={entries} />;
 }
