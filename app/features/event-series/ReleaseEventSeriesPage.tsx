@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { href, useLocation } from "react-router";
 import { Breadcrumb } from "~/components/Breadcrumb.tsx";
 import { eventSeriesIndexTitle, type EventSeriesEntry } from "./eventSeries.ts";
-import { groupEventSeriesEntriesByYear } from "./groupEventSeriesEntriesByYear.ts";
 import { ReleaseEventListItem } from "./ReleaseEventListItem.tsx";
 
 interface Props {
@@ -15,8 +14,9 @@ export function ReleaseEventSeriesPage(props: Props) {
   const { title, keyword, entries } = props;
 
   const { pathname } = useLocation();
-  const entriesByYear = useMemo(
-    () => groupEventSeriesEntriesByYear(entries.toReversed()),
+
+  const sortedEntries = useMemo(
+    () => entries.toSorted((a, b) => a.date.localeCompare(b.date)),
     [entries],
   );
 
@@ -31,15 +31,15 @@ export function ReleaseEventSeriesPage(props: Props) {
         />
       </nav>
 
-      <div className="page-box space-y-10 px-4">
-        <div>
+      <div className="page-box space-y-10">
+        <div className="px-4">
           <p className="text-base font-semibold text-zinc-400">リリース イベント</p>
           <h1 className="page-heading mt-1">{title}</h1>
         </div>
 
-        <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
-          {entries.map((event) => (
-            <li key={event.slug}>
+        <ul className="rounded-xl bg-white px-4">
+          {sortedEntries.map((event) => (
+            <li key={event.slug} className="group/timeline-item">
               <ReleaseEventListItem event={event} />
             </li>
           ))}
