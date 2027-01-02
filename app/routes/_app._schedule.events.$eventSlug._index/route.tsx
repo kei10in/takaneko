@@ -222,15 +222,19 @@ export default function EventPage() {
 
             {eventMeta.location && (
               <FieldWithIcon className="px-5" icon={HiOutlineMapPin}>
-                <Link
-                  className="block space-x-1"
-                  to={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(eventMeta.location)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span className="underline">{eventMeta.location}</span>
-                  <HiOutlineArrowTopRightOnSquare className="inline-block size-4" />
-                </Link>
+                {eventMeta.region === "Web" || eventMeta.region === "配信" ? (
+                  <span>{eventMeta.location}</span>
+                ) : (
+                  <Link
+                    className="block space-x-1"
+                    to={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(eventMeta.location)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span className="underline">{eventMeta.location}</span>
+                    <HiOutlineArrowTopRightOnSquare className="inline-block size-4" />
+                  </Link>
+                )}
               </FieldWithIcon>
             )}
 

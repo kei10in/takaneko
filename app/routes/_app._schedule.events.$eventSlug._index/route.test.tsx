@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, assert, expect, it, vi } from "vitest";
+import type { EventMeta } from "~/features/events/eventMeta.ts";
 import { Events } from "~/features/events/events.ts";
 import { makeEventMetaForTest } from "~/features/events/testUtils.ts";
 import EventPage, { loader } from "./route.tsx";
@@ -45,12 +46,12 @@ const renderEventPage = (eventPath: string) => {
   return router;
 };
 
-const renderEventPageWithKeywords = (keywords: string[]) => {
+const renderTestEventPage = (meta: Partial<EventMeta>) => {
   const slug = "2025-08-01_test-event";
   vi.spyOn(Events, "importEventModuleBySlug").mockResolvedValue({
     slug,
     filename: `./2025/08/${slug}.ts`,
-    meta: makeEventMetaForTest({ keywords }),
+    meta: makeEventMetaForTest(meta),
     Content: () => null,
   });
   vi.spyOn(Events, "importAdjacentEvents").mockResolvedValue({
@@ -62,7 +63,7 @@ const renderEventPageWithKeywords = (keywords: string[]) => {
 };
 
 it("カレンダー登録の下に掲載先のライブ・イベントまとめへのリンクを表示する", async () => {
-  renderEventPageWithKeywords(["フェスのキーワード", "ツアーのキーワード"]);
+  renderTestEventPage({ keywords: ["フェスのキーワード", "ツアーのキーワード"] });
 
   const series = await screen.findByRole("region", { name: "関連イベント" });
   const links = within(series).getAllByRole("link");
@@ -78,10 +79,37 @@ it("カレンダー登録の下に掲載先のライブ・イベントまとめ�
 });
 
 it("掲載先のライブ・イベントまとめがない場合はブロックを表示しない", async () => {
-  renderEventPageWithKeywords(["フェスのキーワードを含む別のキーワード"]);
+  renderTestEventPage({ keywords: ["フェスのキーワードを含む別のキーワード"] });
 
   await screen.findByRole("link", { name: "カレンダーに登録" });
   expect(screen.queryByRole("region", { name: "関連イベント" })).toBeNull();
+});
+
+it.each(["Web", "配信"])("地域が %s のイベントでは会場名をテキストで表示する", async (region) => {
+  renderTestEventPage({ region, location: "オンライン" });
+
+  expect(await screen.findByText("オンライン")).toBeTruthy();
+  expect(screen.queryByRole("link", { name: "オンライン" })).toBeNull();
+});
+
+it.each(["東京都", undefined])("地域が %s のイベントでは会場名から地図を開ける", async (region) => {
+  renderTestEventPage({ region, location: "テスト会場" });
+
+  const link = await screen.findByRole("link", { name: "テスト会場" });
+  expect(link.getAttribute("href")).toBe(
+    "https://www.google.com/maps/search/?api=1&query=%E3%83%86%E3%82%B9%E3%83%88%E4%BC%9A%E5%A0%B4",
+  );
+});
+
+it("会場が空欄のイベントでは地図へのリンクを表示しない", async () => {
+  renderTestEventPage({ region: "東京都", location: "" });
+
+  await screen.findByRole("heading", { level: 1 });
+  expect(
+    screen
+      .getAllByRole("link")
+      .some((link) => link.getAttribute("href")?.includes("google.com/maps")),
+  ).toBe(false);
 });
 
 it("カレンダーに登録するときはイベントの ICS をダウンロード指定なしで開く", async () => {
