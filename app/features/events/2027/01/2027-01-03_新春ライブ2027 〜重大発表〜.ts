@@ -28,7 +28,7 @@ export const meta: EventMetaDescriptor = {
     url: "https://takanenonadeshiko.jp/?p=5901",
   },
   ticket: "https://eplus.jp/takanenonadeshiko/",
-  streamings: undefined,
+  streamings: [{ text: "YouTube Live", url: "https://www.youtube.com/watch?v=9WYofwPIYVw" }],
   goods: {
     time: ["13:00"],
     lineup: [
@@ -62,12 +62,13 @@ export const meta: EventMetaDescriptor = {
       end: "21:00",
     },
   ],
-  updatedAt: "2026-12-31",
+  updatedAt: "2027-01-02",
 };
 
 export const content = /* md */ `
   ## リンク
 
+  - [配信告知 - 公式 X](https://x.com/takanenofficial/status/2139330877041922491)
   - [終演後ハイタッチ会詳細 - 公式ニュース](https://takanenonadeshiko.jp/?p=5963)
   - [終演後ハイタッチ会開催告知 - 公式 X](https://x.com/takanenofficial/status/2138270130035380514)
   - [グッズメニュー公開 - 公式 X](https://x.com/takanenofficial/status/2136650706836959260)
