@@ -44,7 +44,9 @@ export function ReleaseEventListItem(props: Props) {
       <div className="flex min-w-0 flex-1 items-start gap-2 py-3">
         <div className="min-w-0 wrap-anywhere">
           <span className="block text-base leading-6 font-semibold text-zinc-900">{title}</span>
-          <span className="block text-base text-zinc-400">{event.location ?? event.region}</span>
+          <span className="block text-base text-zinc-400">
+            {event.location ? event.location : event.region}
+          </span>
         </div>
       </div>
     </Link>
